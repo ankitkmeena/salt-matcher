@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Search, X, Sparkles, ChevronDown, Check, Filter } from 'lucide-react';
+import { Search, X, Sparkles, ChevronDown, Check, Filter, Mic, ListPlus } from 'lucide-react';
 import { useTranslation } from '../utils/i18n';
+import { useVoiceSearch } from '../utils/useVoiceSearch';
+import { VoiceSearchOverlay } from './VoiceSearchOverlay';
+import { BatchAddModal } from './BatchAddModal';
 
 interface SearchHeaderProps {
   query: string;
@@ -33,7 +36,24 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
 }) => {
   const { t } = useTranslation();
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+  const [isBatchModalOpen, setIsBatchModalOpen] = useState(false);
+  const [voiceOverlayOpen, setVoiceOverlayOpen] = useState(false);
+
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const { isListening, isSupported, transcript, error, startListening, stopListening } = useVoiceSearch({
+    onResult: (resultText) => {
+      onQueryChange(resultText);
+      setTimeout(() => {
+        setVoiceOverlayOpen(false);
+      }, 500);
+    },
+  });
+
+  const handleStartVoice = () => {
+    setVoiceOverlayOpen(true);
+    startListening();
+  };
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -74,7 +94,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
         <div className="max-w-4xl w-full mx-auto">
           <div className="bg-white rounded-2xl sm:rounded-full p-2 sm:p-2.5 shadow-[0_4px_25px_rgb(0,0,0,0.06)] border border-slate-200/80 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             {/* Search Input Box */}
-            <div className="relative flex-1 flex items-center pl-3 pr-2 py-1">
+            <div className="relative flex-1 flex items-center pl-3 pr-2 py-1 gap-1">
               <Search className="w-4 h-4 text-slate-400 shrink-0 pointer-events-none" />
               <input
                 type="search"
@@ -83,6 +103,21 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
                 placeholder={t.searchPlaceholder}
                 className="w-full py-2 px-3 text-xs sm:text-sm text-slate-900 placeholder-slate-400 bg-transparent border-0 focus:outline-hidden"
               />
+              {isSupported && (
+                <button
+                  type="button"
+                  onClick={handleStartVoice}
+                  className={`p-1.5 rounded-full transition-all shrink-0 ${
+                    isListening
+                      ? 'bg-rose-500 text-white animate-pulse'
+                      : 'text-slate-400 hover:text-[#183b28] hover:bg-slate-100'
+                  }`}
+                  title="Search by Voice (English / हिन्दी)"
+                  aria-label="Search by Voice"
+                >
+                  <Mic className="w-4 h-4" />
+                </button>
+              )}
               {query && (
                 <button
                   type="button"
@@ -168,6 +203,17 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
                 <span className={`w-2 h-2 rounded-full transition-colors ${onlyGenerics ? 'bg-emerald-400' : 'bg-slate-300'}`} />
                 <span>Generics Only</span>
               </button>
+
+              {/* Fast Batch Add Button */}
+              <button
+                type="button"
+                onClick={() => setIsBatchModalOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl sm:rounded-full text-xs font-bold transition-all border shrink-0 bg-emerald-50 hover:bg-emerald-100 text-[#183b28] border-emerald-200/60 shadow-2xs active:scale-95"
+                title="Paste multi-medicine prescription list"
+              >
+                <ListPlus className="w-3.5 h-3.5 text-emerald-700" />
+                <span>Batch Add</span>
+              </button>
             </div>
           </div>
 
@@ -249,6 +295,24 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Voice Search Feedback Overlay */}
+      <VoiceSearchOverlay
+        isOpen={voiceOverlayOpen}
+        transcript={transcript}
+        error={error}
+        onClose={() => {
+          stopListening();
+          setVoiceOverlayOpen(false);
+        }}
+        onRetry={handleStartVoice}
+      />
+
+      {/* Batch Add Modal */}
+      <BatchAddModal
+        isOpen={isBatchModalOpen}
+        onClose={() => setIsBatchModalOpen(false)}
+      />
     </section>
   );
 };

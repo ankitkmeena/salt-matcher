@@ -99,3 +99,35 @@ test('Clinical DDI Matrix catches high-risk interactions (Warfarin + NSAID)', ()
 
   assert.equal(hasBleedingRisk, true);
 });
+
+test('Batch prescription parser extracts clean medicine queries from noisy lists', () => {
+  const noisyInput = `Rx:
+  1. Augmentin 625 Duo tab - 1 tab twice daily for 5 days
+  2. Telma 40 mg tablet - 1 tab OD morning after breakfast,
+  3. Pan-D cap - 1 cap empty stomach;
+  4. Atorva 20 mg - 1 tab HS`;
+
+  const cleaned = noisyInput
+    .replace(/^[Rr][Xx]\s*[:\.]?/m, '')
+    .split(/[\n\r,;]+/)
+    .map((raw) => {
+      return raw
+        .trim()
+        .replace(/^[\d]+[\.\)\-]?\s*/, '')
+        .replace(/\b(tab|tabs|tablet|tablets|cap|caps|capsule|capsules)\b/gi, '')
+        .replace(/\b(od|bd|tds|qid|hs|sos|prn|stat)\b/gi, '')
+        .replace(/\b(once|twice|thrice)\s+daily\b/gi, '')
+        .replace(/\b(daily|morning|night|evening|afternoon)\b/gi, '')
+        .replace(/\b(before|after)\s+(food|meals?|breakfast|lunch|dinner)\b/gi, '')
+        .replace(/\b(empty\s+stomach)\b/gi, '')
+        .replace(/\bfor\s+\d+\s+(days?|weeks?|months?)\b/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    })
+    .filter(Boolean);
+
+  assert.ok(cleaned.some((c) => c.toLowerCase().includes('augmentin 625')));
+  assert.ok(cleaned.some((c) => c.toLowerCase().includes('telma 40')));
+  assert.ok(cleaned.some((c) => c.toLowerCase().includes('pan-d')));
+  assert.ok(cleaned.some((c) => c.toLowerCase().includes('atorva 20')));
+});

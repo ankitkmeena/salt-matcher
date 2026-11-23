@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Search, ArrowRight, ShieldCheck, TrendingDown } from 'lucide-react';
+import { Search, ArrowRight, ShieldCheck, TrendingDown, Mic, ListPlus } from 'lucide-react';
 import { SEED_MEDICINES } from '../data/seedData';
 import { useBasket } from '../context/BasketContext';
 import { useTranslation } from '../utils/i18n';
+import { useVoiceSearch } from '../utils/useVoiceSearch';
+import { VoiceSearchOverlay } from '../components/VoiceSearchOverlay';
+import { BatchAddModal } from '../components/BatchAddModal';
 
 const POPULAR_SEARCHES = ['Metformin', 'Amoxicillin', 'Telmisartan', 'Atorvastatin', 'Paracetamol', 'Pantoprazole'];
 
@@ -39,9 +42,27 @@ const FEATURED_SWITCHES = [
 
 export const HomePage: React.FC = () => {
   const [searchInput, setSearchInput] = useState('');
+  const [isBatchModalOpen, setIsBatchModalOpen] = useState(false);
+  const [voiceOverlayOpen, setVoiceOverlayOpen] = useState(false);
+
   const navigate = useNavigate();
   const { openComparison } = useBasket();
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
+
+  const { isListening, isSupported, transcript, error, startListening, stopListening } = useVoiceSearch({
+    onResult: (resultText) => {
+      setSearchInput(resultText);
+      setTimeout(() => {
+        setVoiceOverlayOpen(false);
+        navigate(`/medicines?q=${encodeURIComponent(resultText)}`);
+      }, 600);
+    },
+  });
+
+  const handleStartVoice = () => {
+    setVoiceOverlayOpen(true);
+    startListening();
+  };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -85,9 +106,9 @@ export const HomePage: React.FC = () => {
         {/* Scandinavian Pill Search Bar */}
         <form
           onSubmit={handleSearchSubmit}
-          className="w-full max-w-2xl bg-white rounded-full p-2.5 sm:p-3 shadow-[0_12px_45px_rgb(0,0,0,0.06)] flex items-center gap-3 transition-shadow focus-within:shadow-[0_16px_50px_rgba(24,59,40,0.12)]"
+          className="w-full max-w-2xl bg-white rounded-full p-2 sm:p-2.5 shadow-[0_12px_45px_rgb(0,0,0,0.06)] flex items-center gap-2 transition-shadow focus-within:shadow-[0_16px_50px_rgba(24,59,40,0.12)]"
         >
-          <div className="pl-4 text-slate-400">
+          <div className="pl-3.5 text-slate-400">
             <Search className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
           <input
@@ -97,13 +118,48 @@ export const HomePage: React.FC = () => {
             placeholder={t.searchPlaceholder}
             className="flex-1 bg-transparent border-none text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-hidden font-medium"
           />
+
+          {isSupported && (
+            <button
+              type="button"
+              onClick={handleStartVoice}
+              className={`p-2.5 rounded-full transition-all shrink-0 ${
+                isListening
+                  ? 'bg-rose-500 text-white animate-pulse'
+                  : 'text-slate-400 hover:text-[#183b28] hover:bg-slate-100'
+              }`}
+              title="Search by Voice (English / हिन्दी)"
+              aria-label="Search by Voice"
+            >
+              <Mic className="w-5 h-5" />
+            </button>
+          )}
+
           <button
             type="submit"
-            className="bg-[#183b28] hover:bg-[#122e1f] text-white px-6 sm:px-8 py-3 rounded-full text-xs sm:text-sm font-bold tracking-tight transition-all active:scale-95 shadow-xs"
+            className="bg-[#183b28] hover:bg-[#122e1f] text-white px-5 sm:px-8 py-3 rounded-full text-xs sm:text-sm font-bold tracking-tight transition-all active:scale-95 shadow-xs"
           >
             {t.searchSalts}
           </button>
         </form>
+
+        {/* Action pills: Fast Batch Add & Scan Rx */}
+        <div className="mt-4 flex items-center justify-center flex-wrap gap-2.5">
+          <button
+            type="button"
+            onClick={() => setIsBatchModalOpen(true)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#eef5f1] text-[#183b28] text-xs font-bold border border-emerald-900/10 shadow-2xs hover:shadow-sm transition-all active:scale-95"
+          >
+            <ListPlus className="w-3.5 h-3.5 text-emerald-700" />
+            <span>{lang === 'hi' ? '⚡ एक साथ कई दवाइयां जोड़ें (बैच)' : '⚡ Fast Batch Add (Paste Rx List)'}</span>
+          </button>
+          <Link
+            to="/prescription"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 shadow-2xs transition-all active:scale-95"
+          >
+            <span>{lang === 'hi' ? '📷 पर्चा स्कैन करें (OCR)' : '📷 Scan Prescription (OCR)'}</span>
+          </Link>
+        </div>
 
         {/* Popular searches pills */}
         <div className="mt-5 flex items-center justify-center flex-wrap gap-2 text-xs text-slate-500">
@@ -281,6 +337,24 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Voice Search Feedback Overlay */}
+      <VoiceSearchOverlay
+        isOpen={voiceOverlayOpen}
+        transcript={transcript}
+        error={error}
+        onClose={() => {
+          stopListening();
+          setVoiceOverlayOpen(false);
+        }}
+        onRetry={handleStartVoice}
+      />
+
+      {/* Fast Batch Add Medicines Modal */}
+      <BatchAddModal
+        isOpen={isBatchModalOpen}
+        onClose={() => setIsBatchModalOpen(false)}
+      />
     </div>
   );
 };

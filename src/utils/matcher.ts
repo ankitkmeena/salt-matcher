@@ -220,27 +220,91 @@ export function calculateBasketSummary(
   };
 }
 
+export interface BatchMatchResult {
+  rawQuery: string;
+  matchedMedicine: Medicine;
+  cheapestGeneric: Medicine;
+  brandPrice: number;
+  genericPrice: number;
+  savings: number;
+  savingsPercentage: number;
+}
+
 /**
- * Simple NLP line parser for pasted prescriptions
+ * Robust NLP batch parser for comma-separated, newline-separated, or numbered lists
  */
-export function parsePrescriptionText(
+export function parseBatchMedicines(
   text: string,
   dataset: Medicine[] = SEED_MEDICINES
-): Medicine[] {
-  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  const matched = new Set<number>();
-  const results: Medicine[] = [];
+): BatchMatchResult[] {
+  if (!text || !text.trim()) return [];
 
-  for (const line of lines) {
-    const hits = searchMedicines(line, undefined, dataset);
+  // Remove common prefix noise like "Rx:"
+  const cleanInput = text.replace(/^[Rr][Xx]\s*[:\.]?/m, '');
+
+  // Split by newlines, commas, or semicolons
+  const rawChunks = cleanInput.split(/[\n\r,;]+/);
+  const results: BatchMatchResult[] = [];
+  const seenIds = new Set<number>();
+
+  for (const raw of rawChunks) {
+    let cleaned = raw.trim();
+    if (!cleaned) continue;
+
+    // Remove leading numbering like "1.", "2)", "•", "-"
+    cleaned = cleaned.replace(/^[\d]+[\.\)\-]?\s*/, '').replace(/^[-•*]\s*/, '').trim();
+
+    // Remove common dosage and instruction words that obscure the medicine name
+    const stripped = cleaned
+      .replace(/\b(tab|tabs|tablet|tablets|cap|caps|capsule|capsules)\b/gi, '')
+      .replace(/\b(od|bd|tds|qid|hs|sos|prn|stat)\b/gi, '')
+      .replace(/\b(once|twice|thrice)\s+daily\b/gi, '')
+      .replace(/\b(daily|morning|night|evening|afternoon)\b/gi, '')
+      .replace(/\b(before|after)\s+(food|meals?|breakfast|lunch|dinner)\b/gi, '')
+      .replace(/\b(empty\s+stomach)\b/gi, '')
+      .replace(/\bfor\s+\d+\s+(days?|weeks?|months?)\b/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    const queryToUse = stripped.length >= 3 ? stripped : cleaned;
+    if (queryToUse.length < 2) continue;
+
+    const hits = searchMedicines(queryToUse, undefined, dataset);
     if (hits.length > 0) {
-      const topHit = hits[0];
-      if (!matched.has(topHit.id)) {
-        matched.add(topHit.id);
-        results.push(topHit);
+      const target = hits[0];
+      if (!seenIds.has(target.id)) {
+        seenIds.add(target.id);
+        const altComp = findAlternatives(target, dataset);
+        const cheapest = altComp.cheapest;
+
+        const brandPrice = target.price_inr;
+        const genericPrice = cheapest.price_inr;
+        const savings = Math.max(0, brandPrice - genericPrice);
+        const savingsPercentage = brandPrice > 0 ? Math.round((savings / brandPrice) * 100) : 0;
+
+        results.push({
+          rawQuery: raw.trim(),
+          matchedMedicine: target,
+          cheapestGeneric: cheapest,
+          brandPrice,
+          genericPrice,
+          savings,
+          savingsPercentage,
+        });
       }
     }
   }
 
   return results;
+}
+
+/**
+ * Simple NLP line parser for pasted prescriptions (backward compatibility)
+ */
+export function parsePrescriptionText(
+  text: string,
+  dataset: Medicine[] = SEED_MEDICINES
+): Medicine[] {
+  const batch = parseBatchMedicines(text, dataset);
+  return batch.map((b) => b.matchedMedicine);
 }
