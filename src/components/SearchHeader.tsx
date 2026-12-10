@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Search, X, Sparkles, ChevronDown, Check, Filter, Mic, ListPlus } from 'lucide-react';
+import { Search, X, ChevronDown, Check, Filter, Mic, ListPlus } from 'lucide-react';
 import { useTranslation } from '../utils/i18n';
 import { useVoiceSearch } from '../utils/useVoiceSearch';
 import { VoiceSearchOverlay } from './VoiceSearchOverlay';
@@ -73,26 +73,11 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
   const hasActiveFilters = selectedCategory !== 'All' || onlyGenerics || Boolean(query.trim());
 
   return (
-    <section className="pt-6 pb-2 sm:pt-10 sm:pb-4">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col gap-5 sm:gap-6">
-        {/* Compact Header */}
-        <div className="max-w-3xl mx-auto text-center flex flex-col items-center gap-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#eef5f1] text-[#183b28]">
-            <Sparkles className="w-3.5 h-3.5 text-[#27583d] shrink-0" />
-            <span>150+ {t.verifiedFormulations}</span>
-          </div>
-
-          <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">
-            {t.searchSalts}
-          </h1>
-          <p className="text-slate-500 text-xs sm:text-sm max-w-lg leading-relaxed">
-            {t.heroSubtitle}
-          </p>
-        </div>
-
+    <section className="pt-5 pb-1">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col gap-3">
         {/* Unified Search & Dropdown Filter Toolbar */}
-        <div className="max-w-4xl w-full mx-auto">
-          <div className="bg-white rounded-2xl sm:rounded-full p-2 sm:p-2.5 shadow-[0_4px_25px_rgb(0,0,0,0.06)] border border-slate-200/80 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+        <div className="w-full">
+          <div className="bg-white rounded-2xl sm:rounded-full p-1.5 sm:p-2 shadow-[0_2px_16px_rgb(0,0,0,0.04)] border border-slate-200/80 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             {/* Search Input Box */}
             <div className="relative flex-1 flex items-center pl-3 pr-2 py-1 gap-1">
               <Search className="w-4 h-4 text-slate-400 shrink-0 pointer-events-none" />

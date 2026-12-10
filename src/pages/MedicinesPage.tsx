@@ -25,7 +25,7 @@ const CATEGORIES = [
   'Thyroid',
 ];
 
-const ITEMS_PER_PAGE = 12;
+const ITEMS_PER_PAGE = 16;
 
 export const MedicinesPage: React.FC = () => {
   const { t } = useTranslation();
@@ -149,16 +149,16 @@ export const MedicinesPage: React.FC = () => {
       <div ref={resultsTopRef} className="scroll-mt-24" />
 
       {/* Results Section */}
-      <section className="max-w-7xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-6" aria-label="Medicine catalog results">
+      <section className="max-w-7xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-4" aria-label="Medicine catalog results">
         <div className="flex items-center justify-between">
-          <div className="flex flex-col gap-0.5">
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-              {selectedCategory === 'All' ? t.allFormulations : `${selectedCategory} Formulations`}
+          <div className="flex items-baseline gap-2.5 flex-wrap">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+              {selectedCategory === 'All' ? t.allFormulations : selectedCategory}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">
-              Showing {totalItems} {t.verifiedFormulations}
-              {totalPages > 1 && ` • Page ${validatedPage} of ${totalPages}`}
-            </p>
+            <span className="text-xs text-slate-400 font-medium">
+              {totalItems} {t.verifiedFormulations}
+              {totalPages > 1 && ` • ${validatedPage}/${totalPages}`}
+            </span>
           </div>
 
           {(query || selectedCategory !== 'All' || onlyGenerics) && (
@@ -190,7 +190,7 @@ export const MedicinesPage: React.FC = () => {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {paginatedMedicines.map((medicine) => (
                 <MedicineCard
                   key={medicine.id}

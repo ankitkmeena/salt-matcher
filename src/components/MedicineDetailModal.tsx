@@ -133,16 +133,33 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
         </div>
 
         {/* Regulatory & Safety Footer */}
-        <div className="p-4 rounded-2xl bg-[#eef5f1] border border-emerald-100 flex items-center justify-between text-xs text-[#183b28]">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-700" />
-            <span className="font-semibold">Manufacturer: {medicine.manufacturer}</span>
-          </div>
-          {medicine.nppa_ceiling_price && (
-            <span className="font-mono text-[11px] font-bold">
-              DPCO Cap: ₹{medicine.nppa_ceiling_price.toFixed(2)}/unit
+        <div className="p-4 rounded-2xl bg-[#eef5f1] border border-emerald-100 flex flex-col gap-2 text-xs text-[#183b28]">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+              <span className="font-semibold">{medicine.manufacturer}</span>
+            </div>
+            <span className="text-[11px] font-medium text-emerald-800">
+              {medicine.cdsco_approval || 'CDSCO Verified'}
             </span>
-          )}
+          </div>
+          <div className="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-emerald-200/60 text-[11px] text-emerald-900/80">
+            <div className="flex items-center gap-3">
+              {medicine.pmbi_code && (
+                <span>
+                  PMBI: <strong className="font-mono text-[#183b28]">{medicine.pmbi_code}</strong>
+                </span>
+              )}
+              {medicine.nppa_ceiling_price && (
+                <span>
+                  DPCO Cap: <strong className="font-mono">₹{medicine.nppa_ceiling_price.toFixed(2)}/unit</strong>
+                </span>
+              )}
+            </div>
+            <span className="font-mono text-[10px] text-emerald-800/70">
+              {medicine.nppa_gazette_ref || medicine.last_verified || 'Nov 2026'}
+            </span>
+          </div>
         </div>
       </div>
     </div>

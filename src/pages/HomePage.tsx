@@ -83,47 +83,47 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col gap-20 sm:gap-28 pb-16">
-      {/* Scandinavian Minimalist Hero */}
-      <section className="pt-10 sm:pt-16 pb-8 px-4 sm:px-8 max-w-7xl mx-auto w-full text-center flex flex-col items-center">
+    <div className="flex flex-col gap-12 sm:gap-16 pb-16">
+      {/* Minimalist Hero */}
+      <section className="pt-10 sm:pt-14 pb-4 px-4 sm:px-8 max-w-5xl mx-auto w-full text-center flex flex-col items-center">
         {/* Subtle pill tag */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#eef5f1] text-[#183b28] text-xs font-semibold mb-6 shadow-2xs">
-          <ShieldCheck className="w-4 h-4 text-[#183b28]" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef5f1] text-[#183b28] text-[11px] font-semibold mb-5">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#183b28]" />
           <span>{t.heroTag}</span>
         </div>
 
         {/* Editorial Headline */}
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-slate-900 max-w-4xl leading-[1.08] mb-6">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 max-w-3xl leading-[1.1] mb-4">
           {t.heroTitle} <br className="hidden sm:inline" />
           <span className="text-[#183b28]">{t.heroTitleHighlight}</span>
         </h1>
 
-        {/* Subhead with comfortable line measure */}
-        <p className="text-slate-500 text-base sm:text-xl max-w-[62ch] mx-auto leading-relaxed mb-10">
+        {/* Concise Subhead */}
+        <p className="text-slate-500 text-sm sm:text-base max-w-[54ch] mx-auto leading-relaxed mb-8">
           {t.heroSubtitle}
         </p>
 
-        {/* Scandinavian Pill Search Bar */}
+        {/* Minimal Pill Search Bar */}
         <form
           onSubmit={handleSearchSubmit}
-          className="w-full max-w-2xl bg-white rounded-full p-2 sm:p-2.5 shadow-[0_12px_45px_rgb(0,0,0,0.06)] flex items-center gap-2 transition-shadow focus-within:shadow-[0_16px_50px_rgba(24,59,40,0.12)]"
+          className="w-full max-w-xl bg-white rounded-full p-1.5 sm:p-2 shadow-[0_8px_30px_rgb(0,0,0,0.05)] border border-slate-200/70 flex items-center gap-2 transition-shadow focus-within:shadow-[0_12px_40px_rgba(24,59,40,0.1)]"
         >
-          <div className="pl-3.5 text-slate-400">
-            <Search className="w-5 h-5 sm:w-6 sm:h-6" />
+          <div className="pl-3 text-slate-400">
+            <Search className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <input
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder={t.searchPlaceholder}
-            className="flex-1 bg-transparent border-none text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-hidden font-medium"
+            className="flex-1 bg-transparent border-none text-slate-900 placeholder-slate-400 text-sm focus:outline-hidden font-medium"
           />
 
           {isSupported && (
             <button
               type="button"
               onClick={handleStartVoice}
-              className={`p-2.5 rounded-full transition-all shrink-0 ${
+              className={`p-2 rounded-full transition-all shrink-0 ${
                 isListening
                   ? 'bg-rose-500 text-white animate-pulse'
                   : 'text-slate-400 hover:text-[#183b28] hover:bg-slate-100'
@@ -131,45 +131,41 @@ export const HomePage: React.FC = () => {
               title="Search by Voice (English / हिन्दी)"
               aria-label="Search by Voice"
             >
-              <Mic className="w-5 h-5" />
+              <Mic className="w-4 h-4" />
             </button>
           )}
 
           <button
             type="submit"
-            className="bg-[#183b28] hover:bg-[#122e1f] text-white px-5 sm:px-8 py-3 rounded-full text-xs sm:text-sm font-bold tracking-tight transition-all active:scale-95 shadow-xs"
+            className="bg-[#183b28] hover:bg-[#122e1f] text-white px-5 sm:px-6 py-2.5 rounded-full text-xs font-bold tracking-tight transition-all active:scale-95"
           >
             {t.searchSalts}
           </button>
         </form>
 
-        {/* Action pills: Fast Batch Add & Scan Rx */}
-        <div className="mt-4 flex items-center justify-center flex-wrap gap-2.5">
+        {/* Subtle Secondary Actions & Popular Pills */}
+        <div className="mt-4 flex items-center justify-center flex-wrap gap-2 text-xs">
           <button
             type="button"
             onClick={() => setIsBatchModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#eef5f1] text-[#183b28] text-xs font-bold border border-emerald-900/10 shadow-2xs hover:shadow-sm transition-all active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[#eef5f1] text-[#183b28] font-semibold border border-slate-200/80 transition-colors"
           >
             <ListPlus className="w-3.5 h-3.5 text-emerald-700" />
-            <span>{lang === 'hi' ? '⚡ एक साथ कई दवाइयां जोड़ें (बैच)' : '⚡ Fast Batch Add (Paste Rx List)'}</span>
+            <span>{lang === 'hi' ? 'बैच पेस्ट' : 'Batch Paste Rx'}</span>
           </button>
           <Link
             to="/prescription"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 shadow-2xs transition-all active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-slate-50 text-slate-600 font-medium border border-slate-200/80 transition-colors"
           >
-            <span>{lang === 'hi' ? '📷 पर्चा स्कैन करें (OCR)' : '📷 Scan Prescription (OCR)'}</span>
+            <span>{lang === 'hi' ? 'पर्चा स्कैन' : 'Scan Rx'}</span>
           </Link>
-        </div>
-
-        {/* Popular searches pills */}
-        <div className="mt-5 flex items-center justify-center flex-wrap gap-2 text-xs text-slate-500">
-          <span className="text-slate-400 font-medium mr-1">{t.popularSearches}:</span>
-          {POPULAR_SEARCHES.map((term) => (
+          <span className="text-slate-300 hidden sm:inline">•</span>
+          {POPULAR_SEARCHES.slice(0, 4).map((term) => (
             <button
               key={term}
               type="button"
               onClick={() => navigate(`/medicines?q=${encodeURIComponent(term)}`)}
-              className="px-3 py-1 rounded-full bg-white hover:bg-[#eef5f1] hover:text-[#183b28] text-slate-600 transition-colors shadow-2xs font-medium"
+              className="px-2.5 py-1 rounded-full text-slate-500 hover:text-[#183b28] hover:bg-white transition-colors font-medium"
             >
               {term}
             </button>
@@ -177,164 +173,59 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Metrics Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 w-full">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 p-8 sm:p-10 rounded-[32px] bg-white shadow-[0_4px_30px_rgb(0,0,0,0.02)]">
-          <div className="flex flex-col gap-1.5 text-center sm:text-left">
-            <span className="text-3xl sm:text-4xl font-extrabold text-[#183b28] tracking-tight">70–88%</span>
-            <span className="text-xs sm:text-sm text-slate-500 font-medium">Average Patient Monthly Savings</span>
-          </div>
-          <div className="flex flex-col gap-1.5 text-center sm:text-left">
-            <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">100%</span>
-            <span className="text-xs sm:text-sm text-slate-500 font-medium">CDSCO Bioequivalent Criteria</span>
-          </div>
-          <div className="flex flex-col gap-1.5 text-center sm:text-left">
-            <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">10,000+</span>
-            <span className="text-xs sm:text-sm text-slate-500 font-medium">PMBJP Jan Aushadhi Kendras in India</span>
-          </div>
-          <div className="flex flex-col gap-1.5 text-center sm:text-left">
-            <span className="text-3xl sm:text-4xl font-extrabold text-emerald-600 tracking-tight">₹0</span>
-            <span className="text-xs sm:text-sm text-slate-500 font-medium">Marketing or Brand Surcharges</span>
-          </div>
-        </div>
-      </section>
-
-      {/* 3 Clean Steps: How It Works */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 w-full flex flex-col gap-12">
-        <div className="text-center max-w-2xl mx-auto flex flex-col items-center gap-3">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 bg-white px-4 py-1.5 rounded-full shadow-2xs">
-            Simple 3-Step Protocol
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-            How Salt Matching Works
+      {/* Featured High-Impact Switches (Compact) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-8 w-full flex flex-col gap-5">
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+            {lang === 'hi' ? 'प्रमुख बचत उदाहरण' : 'Common Salt Switches'}
           </h2>
-          <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
-            Switching from expensive branded drugs to verified generic equivalents is safe, legal, and straightforward.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="p-8 sm:p-9 rounded-[32px] bg-white shadow-[0_4px_30px_rgb(0,0,0,0.02)] flex flex-col gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#eef5f1] text-[#183b28] flex items-center justify-center font-bold text-lg">
-              1
-            </div>
-            <h3 className="font-bold text-slate-900 text-xl">Search Active Chemical Salt</h3>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-              Enter your prescribed brand name or upload your prescription slip. SaltMatch extracts the exact Active Pharmaceutical Ingredient (API) and dosage strength.
-            </p>
-          </div>
-
-          <div className="p-8 sm:p-9 rounded-[32px] bg-white shadow-[0_4px_30px_rgb(0,0,0,0.02)] flex flex-col gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#eef5f1] text-[#183b28] flex items-center justify-center font-bold text-lg">
-              2
-            </div>
-            <h3 className="font-bold text-slate-900 text-xl">Compare Bioequivalence</h3>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-              Verify that the release profile (e.g. Immediate Release vs Sustained Release) and chemical strengths match 100%. View safety flags for Narrow Therapeutic Index drugs.
-            </p>
-          </div>
-
-          <div className="p-8 sm:p-9 rounded-[32px] bg-white shadow-[0_4px_30px_rgb(0,0,0,0.02)] flex flex-col gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[#eef5f1] text-[#183b28] flex items-center justify-center font-bold text-lg">
-              3
-            </div>
-            <h3 className="font-bold text-slate-900 text-xl">Print Doctor Transition Slip</h3>
-            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-              Generate a clean, physician-ready transition summary to show your doctor or present directly at your local Jan Aushadhi generic dispensary.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured High-Impact Switches */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 w-full flex flex-col gap-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#183b28]">
-              Proven Price Discrepancies
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-              Real-World Brand vs. Generic Examples
-            </h2>
-          </div>
           <Link
             to="/medicines"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#183b28] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#183b28] hover:underline"
           >
-            Explore all 50+ formulations <ArrowRight className="w-3.5 h-3.5" />
+            {lang === 'hi' ? 'सभी दवाइयां देखें' : 'Browse all 150+ salts'} <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {FEATURED_SWITCHES.map((item, idx) => (
             <div
               key={idx}
-              className="p-7 sm:p-8 rounded-[32px] bg-white shadow-[0_4px_30px_rgb(0,0,0,0.02)] flex flex-col justify-between gap-6"
+              className="p-5 rounded-2xl bg-white border border-slate-100 shadow-[0_2px_12px_rgb(0,0,0,0.02)] flex flex-col justify-between gap-4"
             >
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-100 px-3 py-1 rounded-full">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                     {item.category}
                   </span>
-                  <span className="text-xs font-bold text-[#183b28] bg-[#eef5f1] px-2.5 py-1 rounded-full flex items-center gap-1">
-                    <TrendingDown className="w-3.5 h-3.5" /> Save {item.savings}
+                  <span className="text-[11px] font-bold text-[#183b28] bg-[#eef5f1] px-2 py-0.5 rounded-full flex items-center gap-1">
+                    <TrendingDown className="w-3 h-3" /> {item.savings} off
                   </span>
                 </div>
 
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-baseline justify-between">
-                    <h3 className="font-bold text-slate-900 text-lg">{item.brand}</h3>
-                    <span className="text-slate-400 text-sm line-through font-semibold">{item.brandPrice}</span>
+                <div>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-bold text-slate-900 text-sm">{item.brand}</h3>
+                    <span className="text-slate-400 text-xs line-through font-medium">{item.brandPrice}</span>
                   </div>
-                  <p className="text-xs text-slate-400 font-mono">{item.salt}</p>
+                  <p className="text-[11px] text-slate-400 truncate mt-0.5">{item.salt}</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#f7f8f6] flex flex-col gap-1">
-                  <span className="text-[10px] font-bold uppercase text-slate-400">Equivalent Generic</span>
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-xs font-semibold text-slate-800">{item.generic}</span>
-                    <span className="text-base font-extrabold text-[#183b28]">{item.genericPrice}</span>
-                  </div>
+                <div className="px-3 py-2 rounded-xl bg-[#f8f9fa] flex items-baseline justify-between gap-2">
+                  <span className="text-xs font-medium text-slate-700 truncate">{item.generic}</span>
+                  <span className="text-sm font-extrabold text-[#183b28] shrink-0">{item.genericPrice}</span>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => handleInspectSwitch(item.brand)}
-                className="w-full py-2.5 rounded-full bg-slate-100 hover:bg-[#eef5f1] hover:text-[#183b28] text-xs font-bold text-slate-700 transition-colors"
+                className="w-full py-2 rounded-full bg-slate-100 hover:bg-[#eef5f1] hover:text-[#183b28] text-xs font-bold text-slate-700 transition-colors"
               >
-                Inspect Chemical Equivalence
+                {t.compare}
               </button>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Quiet Minimalist Exploration Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 w-full">
-        <div className="p-8 sm:p-12 rounded-[36px] bg-[#f7f8f6] flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex flex-col gap-1.5 text-center sm:text-left">
-            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-              Have a doctor&apos;s prescription slip?
-            </h3>
-            <p className="text-slate-500 text-xs sm:text-sm">
-              Scan with camera OCR or paste doctor notes to find exact generic equivalents.
-            </p>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              to="/prescription"
-              className="px-6 py-3 rounded-full bg-[#183b28] text-white font-bold text-xs hover:bg-[#122e1f] transition-all shadow-xs"
-            >
-              Scan Prescription
-            </Link>
-            <Link
-              to="/medicines"
-              className="px-6 py-3 rounded-full bg-white text-slate-800 font-bold text-xs hover:bg-slate-100 transition-colors shadow-2xs"
-            >
-              Browse All Salts
-            </Link>
-          </div>
         </div>
       </section>
 
