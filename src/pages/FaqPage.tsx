@@ -105,9 +105,9 @@ export const FaqPage: React.FC = () => {
       </div>
 
       {/* FAQ Accordion List */}
-      <div className="max-w-4xl w-full mx-auto flex flex-col gap-3">
+      <div className="max-w-4xl w-full mx-auto flex flex-col gap-4 sm:gap-5">
         {filteredFaqs.length === 0 ? (
-          <div className="p-10 text-center bg-white rounded-3xl border border-[#e6eae3] text-[#5f6c64] flex flex-col items-center gap-3 shadow-card">
+          <div className="p-12 text-center bg-white rounded-3xl border border-[#edf0ea] text-[#5f6c64] flex flex-col items-center gap-4 shadow-card">
             <HelpCircle className="w-8 h-8 text-[#8c9790]" />
             <p className="text-sm font-semibold">No questions matched your search term.</p>
             <button
@@ -126,19 +126,19 @@ export const FaqPage: React.FC = () => {
             <details
               key={idx}
               name="faq-accordion"
-              className="group rounded-2xl sm:rounded-3xl bg-white p-5 sm:p-6 border border-[#e6eae3] shadow-card open:shadow-card-hover open:border-[#cdd8cc] transition-all"
+              className="group rounded-3xl bg-white p-6 sm:p-7 border border-[#edf0ea] shadow-card open:shadow-card-hover open:border-[#d5ddd2] transition-all"
             >
-              <summary className="font-bold text-[#0f1713] text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
-                <span className="leading-snug">{faq.q}</span>
-                <span className="w-8 h-8 rounded-full bg-[#f5f6f2] group-open:bg-[#ebf4ee] text-[#163825] flex items-center justify-center shrink-0 transition-transform duration-200 group-open:rotate-180">
+              <summary className="font-bold text-[#0f1713] text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-5">
+                <span className="leading-relaxed">{faq.q}</span>
+                <span className="w-9 h-9 rounded-full bg-[#f5f6f2] group-open:bg-[#ebf4ee] text-[#163825] flex items-center justify-center shrink-0 transition-transform duration-200 group-open:rotate-180">
                   <ChevronDown className="w-4 h-4" />
                 </span>
               </summary>
-              <div className="mt-3.5 pt-3.5 border-t border-[#eef0ea] flex flex-col gap-2">
+              <div className="mt-5 pt-5 border-t border-[#f2f4ef] flex flex-col gap-2.5">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#245238]">
                   {faq.category}
                 </span>
-                <p className="text-xs sm:text-sm text-[#5f6c64] leading-relaxed max-w-[68ch]">
+                <p className="text-sm text-[#5f6c64] leading-relaxed max-w-[68ch]">
                   {faq.a}
                 </p>
               </div>

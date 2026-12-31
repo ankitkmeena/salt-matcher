@@ -139,7 +139,7 @@ export const MedicinesPage: React.FC = () => {
   }, [filteredMedicines, validatedPage]);
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-6 pb-8 sm:pb-20">
+    <div className="flex flex-col gap-6 sm:gap-9 pb-14 sm:pb-24">
       <SearchHeader
         query={query}
         onQueryChange={handleQueryChange}
@@ -153,12 +153,12 @@ export const MedicinesPage: React.FC = () => {
         }}
       />
 
-      <div ref={resultsTopRef} className="scroll-mt-20" />
+      <div ref={resultsTopRef} className="scroll-mt-24" />
 
-      <section className="max-w-7xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-4" aria-label="Medicine catalog results">
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-baseline gap-2 flex-wrap">
-            <h1 className="text-lg sm:text-xl font-bold text-[#0f1713] tracking-tight">
+      <section className="max-w-7xl w-full mx-auto px-5 sm:px-8 flex flex-col gap-6 sm:gap-8" aria-label="Medicine catalog results">
+        <div className="flex items-center justify-between gap-4 flex-wrap">
+          <div className="flex items-baseline gap-2.5 flex-wrap">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#0f1713] tracking-tight">
               {selectedCategory === 'All' ? t.allFormulations : selectedCategory}
             </h1>
             <span className="text-xs text-[#5f6c64] font-medium num">
@@ -168,8 +168,8 @@ export const MedicinesPage: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#e6eae3] text-xs font-semibold text-[#3f4b44] shadow-card">
-              <ArrowUpDown className="w-3 h-3 text-[#245238]" />
+            <label className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#edf0ea] text-xs font-semibold text-[#3f4b44] shadow-card">
+              <ArrowUpDown className="w-3.5 h-3.5 text-[#245238]" />
               <select
                 value={sortMode}
                 onChange={(e) => {
@@ -188,8 +188,8 @@ export const MedicinesPage: React.FC = () => {
         </div>
 
         {totalItems === 0 ? (
-          <div className="text-center py-16 sm:py-24 px-6 bg-white rounded-3xl border border-[#e6eae3] shadow-card flex flex-col items-center gap-3.5">
-            <div className="w-14 h-14 rounded-2xl bg-[#ebf4ee] text-[#245238] flex items-center justify-center mb-1">
+          <div className="text-center py-20 sm:py-28 px-6 bg-white rounded-3xl border border-[#edf0ea] shadow-card flex flex-col items-center gap-4">
+            <div className="w-16 h-16 rounded-2xl bg-[#ebf4ee] text-[#245238] flex items-center justify-center mb-1">
               <Sparkles className="w-7 h-7" />
             </div>
             <h2 className="text-xl font-bold text-[#0f1713] tracking-tight">{t.noMedsFound}</h2>
@@ -206,14 +206,14 @@ export const MedicinesPage: React.FC = () => {
                 setCurrentPage(1);
                 setSearchParams({});
               }}
-              className="mt-1 text-xs font-bold text-white bg-[#163825] hover:bg-[#0f281a] px-5 py-2.5 rounded-full transition-colors"
+              className="mt-2 text-xs font-bold text-white bg-[#163825] hover:bg-[#0f281a] px-6 py-3 rounded-full transition-colors"
             >
               {t.resetFilters}
             </button>
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
               {paginatedMedicines.map((medicine) => (
                 <MedicineCard
                   key={medicine.id}
@@ -225,13 +225,15 @@ export const MedicinesPage: React.FC = () => {
               ))}
             </div>
 
-            <Pagination
-              currentPage={validatedPage}
-              totalPages={totalPages}
-              totalItems={totalItems}
-              pageSize={ITEMS_PER_PAGE}
-              onPageChange={handlePageChange}
-            />
+            <div className="pt-4">
+              <Pagination
+                currentPage={validatedPage}
+                totalPages={totalPages}
+                totalItems={totalItems}
+                pageSize={ITEMS_PER_PAGE}
+                onPageChange={handlePageChange}
+              />
+            </div>
           </>
         )}
       </section>

@@ -25,25 +25,25 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl bg-white rounded-t-[28px] sm:rounded-3xl p-5 sm:p-7 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-7 shadow-2xl flex flex-col gap-5 max-h-[90dvh] overflow-y-auto overscroll-contain border border-[#e6eae3] animate-sheet-up"
+        className="relative w-full max-w-2xl bg-white rounded-t-[28px] sm:rounded-3xl p-6 sm:p-8 pb-[calc(1.75rem+env(safe-area-inset-bottom))] sm:pb-8 shadow-2xl flex flex-col gap-6 max-h-[90dvh] overflow-y-auto overscroll-contain border border-[#edf0ea] animate-sheet-up"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-10 h-1 rounded-full bg-[#d9dfd6] mx-auto -mt-1 sm:hidden shrink-0" />
 
         {/* Header */}
         <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-1.5 min-w-0">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11px] font-semibold text-[#5f6c64] bg-[#f5f6f2] px-2.5 py-0.5 rounded-full">
+          <div className="flex flex-col gap-2 min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[11px] font-semibold text-[#5f6c64] bg-[#f5f6f2] px-3 py-1 rounded-full">
                 {medicine.therapeutic_category}
               </span>
               {medicine.is_jan_aushadhi === 1 && (
-                <span className="text-[10px] font-bold text-[#163825] bg-[#ebf4ee] px-2.5 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold text-[#163825] bg-[#ebf4ee] px-3 py-1 rounded-full">
                   Govt Jan Aushadhi
                 </span>
               )}
               {medicine.is_nti === 1 && (
-                <span className="text-[10px] font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                <span className="text-[10px] font-bold text-amber-900 bg-amber-100 px-3 py-1 rounded-full inline-flex items-center gap-1">
                   <ShieldAlert className="w-3 h-3 text-amber-700" /> NTI Caution
                 </span>
               )}
@@ -51,7 +51,7 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f1713] tracking-tight leading-snug">
               {medicine.name}
             </h2>
-            <p className="text-xs sm:text-sm font-medium text-[#5f6c64]">
+            <p className="text-xs sm:text-sm font-medium text-[#5f6c64] leading-relaxed">
               {medicine.composition_summary}
             </p>
           </div>
@@ -67,8 +67,8 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
         </div>
 
         {/* Pricing Banner */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-botanical text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex flex-col num">
+        <div className="p-5 sm:p-6 rounded-2xl bg-botanical text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-col gap-1 num">
             <span className="text-[11px] text-emerald-200/80 font-medium">Retail MRP</span>
             <div className="text-2xl sm:text-3xl font-black text-white flex items-baseline flex-wrap gap-x-2">
               <span>₹{medicine.price_inr.toFixed(2)}</span>
@@ -81,7 +81,7 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
           <button
             type="button"
             onClick={() => onAddToBasket(medicine)}
-            className={`w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-full font-bold text-xs transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 ${
+            className={`w-full sm:w-auto px-5 py-3 rounded-full font-bold text-xs transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 ${
               isInBasket
                 ? 'bg-emerald-400 text-[#0f281a]'
                 : 'bg-white text-[#163825] hover:bg-emerald-50'
@@ -93,9 +93,9 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
         </div>
 
         {/* Pharmacology Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="p-4 rounded-2xl bg-[#f5f6f2] flex flex-col gap-1.5">
-            <div className="flex items-center gap-1.5 font-bold text-[#0f1713]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div className="p-5 rounded-2xl bg-[#f5f6f2] flex flex-col gap-2">
+            <div className="flex items-center gap-2 font-bold text-[#0f1713]">
               <Info className="w-4 h-4 text-[#245238]" />
               <span>Primary Indications</span>
             </div>
@@ -104,8 +104,8 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#f5f6f2] flex flex-col gap-1.5">
-            <div className="flex items-center gap-1.5 font-bold text-[#0f1713]">
+          <div className="p-5 rounded-2xl bg-[#f5f6f2] flex flex-col gap-2">
+            <div className="flex items-center gap-2 font-bold text-[#0f1713]">
               <Clock className="w-4 h-4 text-[#245238]" />
               <span>How to Administer</span>
             </div>
@@ -114,8 +114,8 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#f5f6f2] flex flex-col gap-1.5">
-            <div className="flex items-center gap-1.5 font-bold text-[#0f1713]">
+          <div className="p-5 rounded-2xl bg-[#f5f6f2] flex flex-col gap-2">
+            <div className="flex items-center gap-2 font-bold text-[#0f1713]">
               <Utensils className="w-4 h-4 text-[#245238]" />
               <span>Dietary Instructions</span>
             </div>
@@ -124,8 +124,8 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#f5f6f2] flex flex-col gap-1.5">
-            <div className="flex items-center gap-1.5 font-bold text-[#0f1713]">
+          <div className="p-5 rounded-2xl bg-[#f5f6f2] flex flex-col gap-2">
+            <div className="flex items-center gap-2 font-bold text-[#0f1713]">
               <Thermometer className="w-4 h-4 text-[#245238]" />
               <span>Storage Guidelines</span>
             </div>
@@ -136,7 +136,7 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
         </div>
 
         {/* Regulatory Footer */}
-        <div className="p-4 rounded-2xl bg-[#ebf4ee] border border-[#cde3d5] flex flex-col gap-2 text-xs text-[#163825]">
+        <div className="p-5 rounded-2xl bg-[#ebf4ee] border border-[#dfeae2] flex flex-col gap-3 text-xs text-[#163825]">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#245238] shrink-0" />
@@ -146,8 +146,8 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
               {medicine.cdsco_approval || 'CDSCO Verified'}
             </span>
           </div>
-          <div className="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-[#cde3d5] text-[11px] text-[#245238] num">
-            <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between flex-wrap gap-2 pt-3 border-t border-[#d8e8dd] text-[11px] text-[#245238] num">
+            <div className="flex items-center gap-4">
               {medicine.pmbi_code && (
                 <span>
                   PMBI: <strong className="font-mono text-[#163825]">{medicine.pmbi_code}</strong>

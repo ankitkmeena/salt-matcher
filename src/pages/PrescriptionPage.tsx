@@ -137,32 +137,32 @@ export const PrescriptionPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-5 sm:py-14 flex flex-col gap-6 sm:gap-12">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-16 flex flex-col gap-9 sm:gap-14">
       {/* Quiet Editorial Header */}
-      <div className="md:text-center max-w-2xl md:mx-auto flex flex-col md:items-center gap-2 sm:gap-3">
-        <h1 className="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+      <div className="md:text-center max-w-2xl md:mx-auto flex flex-col md:items-center gap-3.5 sm:gap-4">
+        <h1 className="text-2xl sm:text-4xl font-bold text-[#0f1713] tracking-tight">
           Prescription Molecule Scanner
         </h1>
-        <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
+        <p className="text-[#5f6c64] text-sm sm:text-base leading-relaxed">
           Upload your doctor&apos;s slip or paste text to match exact bioequivalent generic equivalents.
         </p>
 
-        <div className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 bg-white px-3 py-1 rounded-full shadow-2xs border border-slate-200/60 w-fit mt-0.5">
-          <Lock className="w-3 h-3 text-emerald-600 shrink-0" />
+        <div className="inline-flex items-center gap-2 text-xs text-[#5f6c64] bg-white px-3.5 py-1.5 rounded-full shadow-card border border-[#edf0ea] w-fit mt-1">
+          <Lock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
           <span>100% On-Device OCR • Photos never uploaded</span>
         </div>
 
         <button
           type="button"
           onClick={() => setAuditorModalOpen(true)}
-          className="mt-1.5 inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-all border border-amber-200/70 shadow-card w-full sm:w-auto active:scale-[0.98]"
+          className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-all border border-amber-200/60 shadow-card w-full sm:w-auto active:scale-[0.98]"
         >
           <ReceiptText className="w-4 h-4 text-amber-700 shrink-0" />
           <span>Audit Pharmacy Bill vs NPPA Caps</span>
         </button>
 
         {/* Visual 3-Step Flow Indicator */}
-        <div className="grid grid-cols-3 gap-2 w-full max-w-md mt-2">
+        <div className="grid grid-cols-3 gap-3 w-full max-w-md mt-3">
           {[
             { num: '1', label: 'Capture Rx', active: true },
             { num: '2', label: 'Match Salts', active: hasParsed },
@@ -170,10 +170,10 @@ export const PrescriptionPage: React.FC = () => {
           ].map((step) => (
             <div
               key={step.num}
-              className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-full text-[11px] font-bold transition-colors border ${
+              className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-full text-[11px] font-bold transition-colors border ${
                 step.active
-                  ? 'bg-[#ebf4ee] text-[#163825] border-[#cde3d5]'
-                  : 'bg-white text-[#8c9790] border-[#e6eae3]'
+                  ? 'bg-[#ebf4ee] text-[#163825] border-[#dfeae2]'
+                  : 'bg-white text-[#8c9790] border-[#edf0ea]'
               }`}
             >
               <span
@@ -190,18 +190,18 @@ export const PrescriptionPage: React.FC = () => {
       </div>
 
       {/* Main Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-start">
         {/* Left Column: Focused Segmented Input Workspace (7 cols) */}
-        <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-5">
+        <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6">
           {/* Segmented Mode Toggle */}
-          <div className="grid grid-cols-2 sm:inline-flex items-center p-1 rounded-full bg-[#eef0ec] w-full sm:w-fit">
+          <div className="grid grid-cols-2 sm:inline-flex items-center p-1.5 rounded-full bg-[#eef0ea] w-full sm:w-fit">
             <button
               type="button"
               onClick={() => setActiveTab('upload')}
-              className={`px-4 sm:px-5 py-2.5 sm:py-2 rounded-full text-xs font-bold transition-all ${
+              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all ${
                 activeTab === 'upload'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-900'
+                  ? 'bg-white text-[#0f1713] shadow-2xs'
+                  : 'text-[#5f6c64] hover:text-[#0f1713]'
               }`}
             >
               📷 Photo / Scan
@@ -209,17 +209,17 @@ export const PrescriptionPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('text')}
-              className={`px-4 sm:px-5 py-2.5 sm:py-2 rounded-full text-xs font-bold transition-all ${
+              className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all ${
                 activeTab === 'text'
-                  ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-900'
+                  ? 'bg-white text-[#0f1713] shadow-2xs'
+                  : 'text-[#5f6c64] hover:text-[#0f1713]'
               }`}
             >
               ✍️ Paste Text
             </button>
           </div>
 
-          <div className="p-5 sm:p-8 rounded-3xl sm:rounded-[32px] bg-white shadow-[0_4px_30px_rgb(0,0,0,0.02)] border border-slate-100 flex flex-col gap-4 sm:gap-5">
+          <div className="p-6 sm:p-9 rounded-3xl sm:rounded-[32px] bg-white shadow-card border border-[#edf0ea] flex flex-col gap-6">
             {activeTab === 'upload' ? (
               /* TAB 1: Clean Photo Upload */
               <div className="flex flex-col gap-4">

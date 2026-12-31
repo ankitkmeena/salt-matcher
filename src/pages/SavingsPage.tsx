@@ -45,23 +45,23 @@ export const SavingsPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-5 sm:py-16 flex flex-col gap-6 sm:gap-14">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-16 flex flex-col gap-9 sm:gap-14">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 print:hidden">
-        <div className="flex flex-col gap-1.5 sm:gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 print:hidden">
+        <div className="flex flex-col gap-2.5">
           <Link
             to="/medicines"
             className="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 mb-1"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Medicine Catalog
           </Link>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#183b28] bg-[#eef5f1] px-3 sm:px-4 py-1 sm:py-1.5 rounded-full shadow-2xs w-fit">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-[#163825] bg-[#ebf4ee] px-4 py-1.5 rounded-full border border-[#dfeae2] w-fit">
             {t.familyLedger}
           </span>
-          <h1 className="text-2xl sm:text-5xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-5xl font-bold text-[#0f1713] tracking-tight">
             {t.slipTitle}
           </h1>
-          <p className="text-slate-500 text-xs sm:text-base max-w-[56ch] leading-relaxed">
+          <p className="text-[#5f6c64] text-sm sm:text-base max-w-[56ch] leading-relaxed">
             Review your monthly prescription costs versus verified Jan Aushadhi generic equivalents, and print a consultation slip for your doctor.
           </p>
         </div>
@@ -206,36 +206,36 @@ export const SavingsPage: React.FC = () => {
           </div>
 
           {/* High-Impact Botanical Metrics Banner */}
-          <div className="p-5 sm:p-8 rounded-3xl sm:rounded-[32px] bg-botanical text-white shadow-[0_14px_40px_rgba(15,40,26,0.22)] flex flex-col gap-5 sm:gap-6">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 num">
-              <div className="flex flex-col gap-0.5 sm:gap-1">
+          <div className="p-6 sm:p-10 rounded-3xl sm:rounded-[32px] bg-botanical text-white shadow-[0_14px_40px_rgba(15,40,26,0.2)] flex flex-col gap-6 sm:gap-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 num">
+              <div className="flex flex-col gap-1.5">
                 <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.currentSpend}</span>
                 <span className="text-2xl sm:text-4xl font-extrabold tracking-tight">₹{summary.total_current_monthly.toFixed(0)}</span>
-                <span className="text-[10px] sm:text-[11px] text-emerald-200/60 font-medium">per month</span>
+                <span className="text-[11px] text-emerald-200/60 font-medium">per month</span>
               </div>
 
-              <div className="flex flex-col gap-0.5 sm:gap-1">
+              <div className="flex flex-col gap-1.5">
                 <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.genericSpend}</span>
                 <span className="text-2xl sm:text-4xl font-extrabold text-emerald-300 tracking-tight">₹{summary.total_optimized_monthly.toFixed(0)}</span>
-                <span className="text-[10px] sm:text-[11px] text-emerald-200/60 font-medium">per month</span>
+                <span className="text-[11px] text-emerald-200/60 font-medium">per month</span>
               </div>
 
-              <div className="flex flex-col gap-0.5 sm:gap-1 pt-2 md:pt-0 border-t border-white/10 md:border-t-0">
+              <div className="flex flex-col gap-1.5 pt-4 md:pt-0 border-t border-white/10 md:border-t-0">
                 <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.monthlySavings}</span>
                 <span className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">₹{summary.monthly_savings.toFixed(0)}</span>
-                <span className="text-[10px] sm:text-[11px] text-emerald-300 font-semibold">{summary.overall_savings_percentage}% saved</span>
+                <span className="text-[11px] text-emerald-300 font-semibold">{summary.overall_savings_percentage}% saved</span>
               </div>
 
-              <div className="flex flex-col gap-0.5 sm:gap-1 pt-2 md:pt-0 border-t border-white/10 md:border-t-0">
+              <div className="flex flex-col gap-1.5 pt-4 md:pt-0 border-t border-white/10 md:border-t-0">
                 <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.annualSavings}</span>
                 <span className="text-2xl sm:text-4xl font-extrabold text-amber-300 tracking-tight">₹{summary.annual_savings.toFixed(0)}</span>
-                <span className="text-[10px] sm:text-[11px] text-amber-200/80 font-medium">per year</span>
+                <span className="text-[11px] text-amber-200/80 font-medium">per year</span>
               </div>
             </div>
 
             {/* Visual Cost Comparison Bar */}
             {summary.total_current_monthly > 0 && (
-              <div className="pt-4 border-t border-white/12 flex flex-col gap-2 text-[11px] num">
+              <div className="pt-5 border-t border-white/12 flex flex-col gap-3 text-xs num">
                 <div className="flex items-center justify-between text-emerald-100/80 font-medium">
                   <span>Generic vs Branded monthly spend</span>
                   <span className="text-emerald-300 font-bold">
@@ -321,14 +321,14 @@ export const SavingsPage: React.FC = () => {
           )}
 
           {/* Detailed Item List */}
-          <div className="p-5 sm:p-10 rounded-3xl sm:rounded-[32px] bg-white shadow-[0_4px_30px_rgb(0,0,0,0.02)] border border-slate-100 flex flex-col gap-5 sm:gap-8">
-            <h3 className="text-base sm:text-xl font-bold text-slate-900 tracking-tight">
+          <div className="p-6 sm:p-10 rounded-3xl sm:rounded-[32px] bg-white shadow-card border border-[#edf0ea] flex flex-col gap-6 sm:gap-9">
+            <h3 className="text-base sm:text-xl font-bold text-[#0f1713] tracking-tight">
               Medication Comparison &amp; Strip Quantities
             </h3>
 
-            <div className="flex flex-col divide-y divide-slate-100">
+            <div className="flex flex-col divide-y divide-[#f2f4ef]">
               {summary.breakdown.map((row) => (
-                <div key={row.medicine.id} className="py-5 first:pt-0 last:pb-0 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
+                <div key={row.medicine.id} className="py-6 sm:py-7 first:pt-0 last:pb-0 flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-8">
                   {/* Left: Medicine Details */}
                   <div className="flex flex-col gap-1.5 sm:gap-2 max-w-xl">
                     <div className="flex items-center gap-2 flex-wrap">

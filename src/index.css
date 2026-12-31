@@ -13,6 +13,7 @@
   body {
     background-color: #f5f6f2;
     color: #0f1713;
+    line-height: 1.55;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -21,9 +22,11 @@
   }
   h1, h2, h3, h4 {
     text-wrap: balance;
+    letter-spacing: -0.02em;
   }
   p {
     text-wrap: pretty;
+    line-height: 1.65;
   }
   button, a, [role="button"] {
     touch-action: manipulation;

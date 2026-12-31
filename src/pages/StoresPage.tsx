@@ -182,50 +182,50 @@ export const StoresPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-5 sm:py-16 flex flex-col gap-5 sm:gap-10">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-16 flex flex-col gap-8 sm:gap-12">
       {/* Header */}
-      <div className="flex flex-col gap-2 sm:gap-3 max-w-3xl">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#183b28] bg-[#eef5f1] px-3 sm:px-4 py-1 sm:py-1.5 rounded-full shadow-2xs w-fit">
+      <div className="flex flex-col gap-3 sm:gap-4 max-w-3xl">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-[#163825] bg-[#ebf4ee] px-4 py-1.5 rounded-full border border-[#dfeae2] w-fit">
             {t.kendraNetwork}
           </span>
-          <span className="text-[10px] font-bold tracking-tight text-emerald-800 bg-emerald-50 px-2.5 sm:px-3 py-1 rounded-full flex items-center gap-1.5 border border-emerald-200/50">
+          <span className="text-[10px] font-bold tracking-tight text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full flex items-center gap-1.5 border border-emerald-200/40">
             <Database className="w-3 h-3 text-emerald-600" />
             21,663 Kendras Live
           </span>
         </div>
-        <h1 className="text-2xl sm:text-5xl font-bold text-slate-900 tracking-tight">
+        <h1 className="text-2xl sm:text-5xl font-bold text-[#0f1713] tracking-tight">
           {t.findKendrasTitle}
         </h1>
-        <p className="text-slate-500 text-xs sm:text-base leading-relaxed">
+        <p className="text-[#5f6c64] text-sm sm:text-base leading-relaxed">
           {t.kendraSubtitle}
         </p>
       </div>
 
       {/* Search & Location Bar */}
-      <div className="p-3.5 sm:p-8 rounded-2xl sm:rounded-[28px] bg-white shadow-[0_4px_24px_rgb(0,0,0,0.03)] border border-slate-200/70 sm:border-slate-100 flex flex-col md:flex-row items-center justify-between gap-2.5 sm:gap-4">
+      <div className="p-5 sm:p-7 rounded-3xl bg-white shadow-card border border-[#edf0ea] flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Input */}
         <div className="relative flex-1 w-full">
           {isLoading ? (
-            <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 animate-spin" />
+            <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-700 absolute left-4 top-1/2 -translate-y-1/2 animate-spin" />
           ) : (
-            <Search className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400 absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 sm:w-5 sm:h-5 text-[#5f6c64] absolute left-4 top-1/2 -translate-y-1/2" />
           )}
           <input
             type="search"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder={t.pincodePlaceholder}
-            className="w-full pl-10 sm:pl-12 pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-[#f8f9fa] border border-transparent focus:border-[#183b28]/30 focus:bg-white text-slate-800 text-sm font-medium outline-none transition-all"
+            className="w-full pl-11 sm:pl-12 pr-4 py-3.5 rounded-2xl bg-[#f5f6f2] border border-transparent focus:border-[#163825]/30 focus:bg-white text-[#0f1713] text-sm font-medium outline-none transition-all"
           />
         </div>
 
         {/* State Filter */}
-        <div className="flex items-center gap-2 w-full md:w-auto">
+        <div className="flex items-center gap-3 w-full md:w-auto">
           <select
             value={selectedState}
             onChange={(e) => setSelectedState(e.target.value)}
-            className="flex-1 md:flex-none px-3 sm:px-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-[#f8f9fa] border border-transparent focus:border-[#183b28]/30 text-slate-700 text-xs font-bold outline-none cursor-pointer min-w-0 md:min-w-[150px]"
+            className="flex-1 md:flex-none px-4 py-3.5 rounded-2xl bg-[#f5f6f2] border border-transparent focus:border-[#163825]/30 text-[#0f1713] text-xs font-bold outline-none cursor-pointer min-w-0 md:min-w-[160px]"
           >
             {ALL_INDIAN_STATES.map((st) => (
               <option key={st} value={st}>
@@ -237,7 +237,7 @@ export const StoresPage: React.FC = () => {
           <button
             type="button"
             onClick={handleUseLocation}
-            className="px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-[#183b28] hover:bg-[#122e1f] text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap active:scale-95 shadow-sm shrink-0"
+            className="px-5 py-3.5 rounded-2xl bg-[#163825] hover:bg-[#0f281a] text-white text-xs font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap active:scale-95 shadow-sm shrink-0"
           >
             <Navigation className="w-3.5 h-3.5 text-emerald-300" />
             {t.nearMe}
@@ -288,7 +288,7 @@ export const StoresPage: React.FC = () => {
         </div>
       ) : (
         <div className="flex flex-col gap-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {currentStores.map((store) => {
               const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                 `${store.name}, ${store.address}, ${store.city} ${store.pincode}`
@@ -302,7 +302,7 @@ export const StoresPage: React.FC = () => {
               return (
                 <div
                   key={store.id}
-                  className="bg-white rounded-2xl sm:rounded-[28px] p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-6 shadow-[0_4px_24px_rgb(0,0,0,0.02)] hover:shadow-[0_15px_40px_rgb(0,0,0,0.06)] transition-all duration-300 border border-slate-200/70 sm:border-slate-100"
+                  className="bg-white rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-5 sm:gap-6 shadow-card hover:shadow-card-hover transition-all duration-300 border border-[#edf0ea]"
                 >
                   <div className="flex flex-col gap-4">
                     {/* Top Badge */}
