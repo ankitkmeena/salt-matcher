@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, HelpCircle, ArrowRight, MessageSquare, CheckCircle2 } from 'lucide-react';
+import { Search, HelpCircle, ArrowRight, MessageSquare, CheckCircle2, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const FAQS = [
@@ -36,7 +36,7 @@ const FAQS = [
   {
     category: 'Jan Aushadhi Logistics',
     q: 'Where can I find the nearest Jan Aushadhi generic dispensary?',
-    a: 'There are over 10,000 Pradhan Mantri Bhartiya Janaushadhi Kendras (PMBJK) operating across almost all districts in India. You can locate your nearest store using the official "Jan Aushadhi Sugam" mobile app or at janaushadhi.gov.in.',
+    a: 'There are over 21,000 Pradhan Mantri Bhartiya Janaushadhi Kendras (PMBJK) operating across almost all districts in India. You can locate your nearest store right inside SaltMatch under the Kendras tab or at janaushadhi.gov.in.',
   },
   {
     category: 'Quality & Safety',
@@ -60,51 +60,42 @@ export const FaqPage: React.FC = () => {
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-20 flex flex-col gap-14 sm:gap-20">
-      {/* Editorial Header */}
-      <div className="text-center max-w-3xl mx-auto flex flex-col items-center gap-4">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-[#183b28] bg-[#eef5f1] px-4 py-1.5 rounded-full shadow-2xs">
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-14 flex flex-col gap-8 sm:gap-14">
+      {/* Header */}
+      <div className="md:text-center max-w-3xl md:mx-auto flex flex-col md:items-center gap-3 w-full">
+        <span className="text-[10px] font-bold uppercase tracking-widest text-[#163825] bg-[#ebf4ee] px-3.5 py-1 rounded-full border border-[#d6e7dc] w-fit">
           Patient Knowledge Base
         </span>
-        <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-[1.12]">
+        <h1 className="text-2xl sm:text-5xl font-bold text-[#0f1713] tracking-tight leading-[1.12]">
           Frequently Asked Questions
         </h1>
-        <p className="text-slate-500 text-sm sm:text-base leading-relaxed max-w-[60ch]">
+        <p className="text-[#5f6c64] text-xs sm:text-base leading-relaxed max-w-[60ch]">
           Clear, medically verified answers on generic drug equivalence, patient rights, bioequivalence testing, and how to discuss substitutions with your doctor.
         </p>
 
-        {/* Search input within FAQ */}
-        <div className="w-full max-w-xl mt-4 bg-white rounded-full p-2 pl-5 pr-3 shadow-[0_4px_30px_rgb(0,0,0,0.04)] flex items-center gap-3">
-          <Search className="w-4 h-4 text-slate-400" />
+        {/* Search input */}
+        <div className="w-full max-w-xl mt-2 bg-white rounded-2xl p-2 pl-4 pr-3 shadow-card border border-[#e0e5dd] flex items-center gap-2.5 focus-within:border-[#163825]/40 focus-within:ring-4 focus-within:ring-[#163825]/5">
+          <Search className="w-4 h-4 text-[#5f6c64] shrink-0" />
           <input
-            type="text"
+            type="search"
             value={filterQuery}
             onChange={(e) => setFilterQuery(e.target.value)}
-            placeholder="Search questions (e.g. doctor, Jan Aushadhi, NTI, quality)..."
-            className="flex-1 bg-transparent border-none text-slate-900 placeholder-slate-400 text-sm focus:outline-hidden"
+            placeholder="Search questions (e.g. doctor, Jan Aushadhi, NTI)..."
+            className="flex-1 min-w-0 bg-transparent border-none text-[#0f1713] placeholder-[#8c9790] text-sm py-1 focus:outline-hidden"
           />
-          {filterQuery && (
-            <button
-              type="button"
-              onClick={() => setFilterQuery('')}
-              className="text-xs text-slate-400 hover:text-slate-700 px-2 py-1"
-            >
-              Clear
-            </button>
-          )}
         </div>
 
         {/* Category Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mt-2">
+        <div className="flex items-center md:justify-center gap-2 mt-1 overflow-x-auto no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap w-auto md:w-full pb-1">
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 active:scale-95 ${
                 selectedCategory === cat
-                  ? 'bg-[#183b28] text-white shadow-xs'
-                  : 'bg-white hover:bg-slate-100 text-slate-600 shadow-2xs'
+                  ? 'bg-[#163825] text-white shadow-xs'
+                  : 'bg-white hover:bg-[#ebf4ee] text-[#5f6c64] border border-[#e6eae3]'
               }`}
             >
               {cat}
@@ -114,10 +105,10 @@ export const FaqPage: React.FC = () => {
       </div>
 
       {/* FAQ Accordion List */}
-      <div className="max-w-4xl w-full mx-auto flex flex-col gap-4">
+      <div className="max-w-4xl w-full mx-auto flex flex-col gap-3">
         {filteredFaqs.length === 0 ? (
-          <div className="p-12 text-center bg-white rounded-[32px] text-slate-400 flex flex-col items-center gap-3 shadow-xs">
-            <HelpCircle className="w-8 h-8" />
+          <div className="p-10 text-center bg-white rounded-3xl border border-[#e6eae3] text-[#5f6c64] flex flex-col items-center gap-3 shadow-card">
+            <HelpCircle className="w-8 h-8 text-[#8c9790]" />
             <p className="text-sm font-semibold">No questions matched your search term.</p>
             <button
               type="button"
@@ -125,7 +116,7 @@ export const FaqPage: React.FC = () => {
                 setFilterQuery('');
                 setSelectedCategory('All');
               }}
-              className="text-xs text-[#183b28] font-bold underline"
+              className="text-xs text-[#163825] font-bold underline"
             >
               Reset search
             </button>
@@ -135,19 +126,19 @@ export const FaqPage: React.FC = () => {
             <details
               key={idx}
               name="faq-accordion"
-              className="group rounded-[28px] bg-white p-7 sm:p-8 shadow-[0_4px_30px_rgb(0,0,0,0.02)] open:shadow-xl transition-all"
+              className="group rounded-2xl sm:rounded-3xl bg-white p-5 sm:p-6 border border-[#e6eae3] shadow-card open:shadow-card-hover open:border-[#cdd8cc] transition-all"
             >
-              <summary className="font-bold text-slate-900 text-base sm:text-lg cursor-pointer list-none flex items-center justify-between gap-4">
+              <summary className="font-bold text-[#0f1713] text-sm sm:text-base cursor-pointer list-none flex items-center justify-between gap-4">
                 <span className="leading-snug">{faq.q}</span>
-                <span className="w-8 h-8 rounded-full bg-[#f8f9fa] group-open:bg-[#eef5f1] text-[#183b28] flex items-center justify-center font-black text-sm shrink-0 transition-transform group-open:rotate-180">
-                  ↓
+                <span className="w-8 h-8 rounded-full bg-[#f5f6f2] group-open:bg-[#ebf4ee] text-[#163825] flex items-center justify-center shrink-0 transition-transform duration-200 group-open:rotate-180">
+                  <ChevronDown className="w-4 h-4" />
                 </span>
               </summary>
-              <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-3">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+              <div className="mt-3.5 pt-3.5 border-t border-[#eef0ea] flex flex-col gap-2">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#245238]">
                   {faq.category}
                 </span>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-[68ch]">
+                <p className="text-xs sm:text-sm text-[#5f6c64] leading-relaxed max-w-[68ch]">
                   {faq.a}
                 </p>
               </div>

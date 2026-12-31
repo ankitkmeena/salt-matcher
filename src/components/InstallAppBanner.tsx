@@ -55,7 +55,7 @@ export const InstallAppBanner: React.FC = () => {
       {/* Compact PWA Install Banner */}
       {canShowInstallBanner && (
         <div className="px-4 sm:px-8 max-w-7xl mx-auto w-full pt-3 md:pt-4">
-          <div className="rounded-2xl bg-[#183b28] text-white px-3.5 py-3 sm:px-5 sm:py-3.5 shadow-[0_8px_24px_rgba(24,59,40,0.16)] flex items-center justify-between gap-3">
+          <div className="rounded-2xl bg-botanical text-white px-3.5 py-3 sm:px-5 sm:py-3.5 shadow-[0_8px_24px_rgba(15,40,26,0.18)] flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-[#27583d] border border-emerald-300/30 flex items-center justify-center shrink-0">
                 <Smartphone className="w-5 h-5 text-emerald-300" />

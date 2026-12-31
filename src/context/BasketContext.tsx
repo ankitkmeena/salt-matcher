@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useMemo, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useRef, ReactNode } from 'react';
 import { BasketItem, Medicine, AlternativeComparison } from '../types/medicine';
 import { SEED_MEDICINES } from '../data/seedData';
 import { findAlternatives } from '../utils/matcher';
@@ -13,9 +13,16 @@ interface SavedPrescriptionSlip {
   items: BasketItem[];
 }
 
+export interface ToastNotice {
+  id: number;
+  message: string;
+  actionLabel?: string;
+  actionPath?: string;
+}
+
 interface BasketContextType {
   basket: BasketItem[];
-  addToBasket: (medicine: Medicine) => void;
+  addToBasket: (medicine: Medicine, customLabel?: string) => void;
   updateStrips: (medicineId: number, delta: number) => void;
   removeItem: (medicineId: number) => void;
   clearBasket: () => void;
@@ -23,12 +30,17 @@ interface BasketContextType {
   totalItemsCount: number;
   isInBasket: (medicineId: number) => boolean;
 
+  // Toast feedback
+  toast: ToastNotice | null;
+  showToast: (message: string, actionLabel?: string, actionPath?: string) => void;
+  dismissToast: () => void;
+
   // Saved Slips / Prescription History
   savedSlips: SavedPrescriptionSlip[];
   saveCurrentSlip: (name?: string) => void;
   loadSavedSlip: (slipId: string) => void;
   deleteSavedSlip: (slipId: string) => void;
-  
+
   // Alternative comparison modal state
   selectedComparison: AlternativeComparison | null;
   openComparison: (medicine: Medicine) => void;
@@ -69,6 +81,33 @@ export const BasketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
   });
 
   const [selectedComparison, setSelectedComparison] = useState<AlternativeComparison | null>(null);
+  const [toast, setToast] = useState<ToastNotice | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const showToast = (message: string, actionLabel?: string, actionPath?: string) => {
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToast({ id: Date.now(), message, actionLabel, actionPath });
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+    }, 3000);
+  };
+
+  const dismissToast = () => {
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToast(null);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -95,12 +134,14 @@ export const BasketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       items: [...basket],
     };
     setSavedSlips((prev) => [newSlip, ...prev.slice(0, 9)]);
+    showToast('Saved slip to offline history');
   };
 
   const loadSavedSlip = (slipId: string) => {
     const target = savedSlips.find((s) => s.id === slipId);
     if (target) {
       setBasket([...target.items]);
+      showToast(`Loaded "${target.name}"`);
     }
   };
 
@@ -108,7 +149,7 @@ export const BasketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     setSavedSlips((prev) => prev.filter((s) => s.id !== slipId));
   };
 
-  const addToBasket = (med: Medicine) => {
+  const addToBasket = (med: Medicine, customLabel?: string) => {
     setBasket((prev) => {
       const existing = prev.find((item) => item.medicine.id === med.id);
       if (existing) {
@@ -120,6 +161,8 @@ export const BasketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       }
       return [...prev, { medicine: med, strips_per_month: 1 }];
     });
+    const shortName = med.name.length > 26 ? `${med.name.slice(0, 26)}…` : med.name;
+    showToast(customLabel || `Added ${shortName}`, 'View Slip', '/savings');
   };
 
   const updateStrips = (medicineId: number, delta: number) => {
@@ -138,10 +181,12 @@ export const BasketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
 
   const removeItem = (medicineId: number) => {
     setBasket((prev) => prev.filter((item) => item.medicine.id !== medicineId));
+    showToast('Removed from savings slip');
   };
 
   const clearBasket = () => {
     setBasket([]);
+    showToast('Cleared savings slip');
   };
 
   const importMedicines = (imported: Medicine[]) => {
@@ -157,6 +202,9 @@ export const BasketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
       }
       return newBasket;
     });
+    if (imported.length > 0) {
+      showToast(`Added ${imported.length} medicine${imported.length > 1 ? 's' : ''}`, 'View Slip', '/savings');
+    }
   };
 
   const totalItemsCount = useMemo(() => {
@@ -186,6 +234,9 @@ export const BasketProvider: React.FC<{ children: ReactNode }> = ({ children }) 
         importMedicines,
         totalItemsCount,
         isInBasket,
+        toast,
+        showToast,
+        dismissToast,
         selectedComparison,
         openComparison,
         closeComparison,

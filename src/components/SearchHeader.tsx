@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Search, X, ChevronDown, Check, Filter, Mic, ListPlus } from 'lucide-react';
+import React, { useState } from 'react';
+import { Search, X, Mic, ListPlus } from 'lucide-react';
 import { useTranslation } from '../utils/i18n';
 import { useVoiceSearch } from '../utils/useVoiceSearch';
 import { VoiceSearchOverlay } from './VoiceSearchOverlay';
@@ -34,12 +34,9 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
   onlyGenerics,
   onToggleOnlyGenerics,
 }) => {
-  const { t } = useTranslation();
-  const [isCategoryOpen, setIsCategoryOpen] = useState(false);
+  const { t, lang } = useTranslation();
   const [isBatchModalOpen, setIsBatchModalOpen] = useState(false);
   const [voiceOverlayOpen, setVoiceOverlayOpen] = useState(false);
-
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const { isListening, isSupported, transcript, error, startListening, stopListening } = useVoiceSearch({
     onResult: (resultText) => {
@@ -55,230 +52,134 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
     startListening();
   };
 
-  // Close dropdown on outside click
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsCategoryOpen(false);
-      }
-    };
-    if (isCategoryOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, [isCategoryOpen]);
-
   const hasActiveFilters = selectedCategory !== 'All' || onlyGenerics || Boolean(query.trim());
 
   return (
-    <section className="pt-5 pb-1">
+    <section className="pt-4 sm:pt-6 pb-1">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col gap-3">
-        {/* Unified Search & Dropdown Filter Toolbar */}
-        <div className="w-full">
-          <div className="bg-white rounded-2xl sm:rounded-full p-1.5 sm:p-2 shadow-[0_2px_16px_rgb(0,0,0,0.04)] border border-slate-200/80 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            {/* Search Input Box */}
-            <div className="relative flex-1 flex items-center pl-3 pr-2 py-1 gap-1">
-              <Search className="w-4 h-4 text-slate-400 shrink-0 pointer-events-none" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => onQueryChange(e.target.value)}
-                placeholder={t.searchPlaceholder}
-                className="w-full py-2 px-3 text-xs sm:text-sm text-slate-900 placeholder-slate-400 bg-transparent border-0 focus:outline-hidden"
-              />
-              {isSupported && (
-                <button
-                  type="button"
-                  onClick={handleStartVoice}
-                  className={`p-1.5 rounded-full transition-all shrink-0 ${
-                    isListening
-                      ? 'bg-rose-500 text-white animate-pulse'
-                      : 'text-slate-400 hover:text-[#183b28] hover:bg-slate-100'
-                  }`}
-                  title="Search by Voice (English / हिन्दी)"
-                  aria-label="Search by Voice"
-                >
-                  <Mic className="w-4 h-4" />
-                </button>
-              )}
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => onQueryChange('')}
-                  className="p-1.5 text-slate-400 hover:text-slate-700 rounded-full hover:bg-slate-100 transition-colors"
-                  aria-label="Clear search query"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
-
-            {/* Dropdown Filters Container */}
-            <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-start sm:justify-end pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
-              {/* Category Dropdown Popover */}
-              <div className="relative shrink-0" ref={dropdownRef}>
-                <button
-                  type="button"
-                  onClick={() => setIsCategoryOpen((prev) => !prev)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all active:scale-95 ${
-                    selectedCategory !== 'All'
-                      ? 'bg-[#183b28] text-white border-[#183b28] shadow-xs'
-                      : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/90'
-                  }`}
-                  aria-haspopup="listbox"
-                  aria-expanded={isCategoryOpen}
-                >
-                  <Filter className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate max-w-[130px] sm:max-w-[160px]">
-                    {selectedCategory === 'All' ? 'All Categories' : selectedCategory}
-                  </span>
-                  <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isCategoryOpen ? 'rotate-180' : ''}`} />
-                </button>
-
-                {/* Dropdown Menu List */}
-                {isCategoryOpen && (
-                  <div
-                    className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-56 sm:w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-40 animate-in fade-in zoom-in-95 duration-100"
-                    role="listbox"
-                  >
-                    <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      Therapeutic Category
-                    </div>
-                    <div className="max-h-60 overflow-y-auto space-y-0.5">
-                      {categories.map((cat) => {
-                        const isSelected = selectedCategory === cat;
-                        return (
-                          <button
-                            key={cat}
-                            type="button"
-                            role="option"
-                            aria-selected={isSelected}
-                            onClick={() => {
-                              onCategorySelect(cat);
-                              setIsCategoryOpen(false);
-                            }}
-                            className={`w-full flex items-center justify-between px-3 py-2.5 sm:py-2 rounded-xl text-xs font-medium transition-colors text-left ${
-                              isSelected
-                                ? 'bg-[#eef5f1] text-[#183b28] font-bold'
-                                : 'text-slate-700 hover:bg-slate-50'
-                            }`}
-                          >
-                            <span>{cat === 'All' ? 'All Categories' : cat}</span>
-                            {isSelected && <Check className="w-3.5 h-3.5 text-[#183b28]" />}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Generics Only Toggle Button */}
+        {/* Search Input & Action Toolbar */}
+        <div className="bg-white rounded-2xl p-1.5 sm:p-2 shadow-card border border-[#e0e5dd] flex flex-col sm:flex-row items-stretch sm:items-center gap-2 focus-within:border-[#163825]/40 focus-within:ring-4 focus-within:ring-[#163825]/5 transition-all">
+          <div className="relative flex-1 flex items-center pl-3 pr-1.5 gap-1.5">
+            <Search className="w-4 h-4 text-[#5f6c64] shrink-0 pointer-events-none" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => onQueryChange(e.target.value)}
+              placeholder={t.searchPlaceholder}
+              className="w-full py-2 px-1.5 text-sm text-[#0f1713] placeholder-[#8c9790] bg-transparent border-0 focus:outline-hidden font-medium"
+            />
+            {query && (
               <button
                 type="button"
-                onClick={onToggleOnlyGenerics}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all border shrink-0 active:scale-95 ${
-                  onlyGenerics
-                    ? 'bg-[#183b28] text-white border-[#183b28] shadow-xs'
-                    : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/90'
+                onClick={() => onQueryChange('')}
+                className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors shrink-0"
+                aria-label="Clear search query"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+            {isSupported && (
+              <button
+                type="button"
+                onClick={handleStartVoice}
+                className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all shrink-0 active:scale-95 ${
+                  isListening
+                    ? 'bg-rose-500 text-white animate-pulse'
+                    : 'text-[#5f6c64] hover:text-[#163825] bg-[#f5f6f2] hover:bg-[#ebf4ee]'
                 }`}
+                title="Search by Voice (English / हिन्दी)"
+                aria-label="Search by Voice"
               >
-                <span className={`w-2 h-2 rounded-full transition-colors ${onlyGenerics ? 'bg-emerald-400' : 'bg-slate-300'}`} />
-                <span>Generics Only</span>
+                <Mic className="w-4 h-4" />
               </button>
-
-              {/* Fast Batch Add Button */}
-              <button
-                type="button"
-                onClick={() => setIsBatchModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all border shrink-0 bg-emerald-50 hover:bg-emerald-100 text-[#183b28] border-emerald-200/60 shadow-2xs active:scale-95"
-                title="Paste multi-medicine prescription list"
-              >
-                <ListPlus className="w-3.5 h-3.5 text-emerald-700" />
-                <span>Batch Add</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Clean Dismissible Filter Chips & Quick Suggestions Row */}
-          <div className="mt-2.5 flex items-center gap-2 text-xs overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-2 pb-1">
-            {hasActiveFilters ? (
-              <div className="flex items-center gap-1.5 shrink-0 sm:flex-wrap">
-                <span className="text-slate-400 text-[11px] font-medium shrink-0">Active:</span>
-
-                {selectedCategory !== 'All' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#eef5f1] text-[#183b28] border border-[#d2e7db] shrink-0">
-                    <span>{selectedCategory}</span>
-                    <button
-                      type="button"
-                      onClick={() => onCategorySelect('All')}
-                      className="hover:text-black p-0.5 rounded-full"
-                      aria-label="Remove category filter"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-
-                {onlyGenerics && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#eef5f1] text-[#183b28] border border-[#d2e7db] shrink-0">
-                    <span>Generics Only</span>
-                    <button
-                      type="button"
-                      onClick={onToggleOnlyGenerics}
-                      className="hover:text-black p-0.5 rounded-full"
-                      aria-label="Remove generics only filter"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-
-                {query.trim() && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
-                    <span>&ldquo;{query}&rdquo;</span>
-                    <button
-                      type="button"
-                      onClick={() => onQueryChange('')}
-                      className="hover:text-black p-0.5 rounded-full"
-                      aria-label="Remove search query"
-                    >
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    onQueryChange('');
-                    onCategorySelect('All');
-                    if (onlyGenerics) onToggleOnlyGenerics();
-                  }}
-                  className="text-[11px] font-semibold text-rose-600 hover:text-rose-700 underline ml-1 transition-colors shrink-0"
-                >
-                  Clear all
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-1.5 shrink-0 sm:flex-wrap">
-                <span className="text-slate-400 text-[11px] font-medium shrink-0">Quick:</span>
-                {POPULAR_QUERIES.map((q) => (
-                  <button
-                    key={q}
-                    type="button"
-                    onClick={() => onQueryChange(q)}
-                    className="px-3 py-1 rounded-full bg-white hover:bg-[#eef5f1] hover:text-[#183b28] text-slate-600 font-medium transition-colors border border-slate-200/80 text-[11px] shadow-2xs shrink-0 active:scale-95"
-                  >
-                    {q}
-                  </button>
-                ))}
-              </div>
             )}
           </div>
+
+          <div className="flex items-center gap-2 shrink-0 justify-between sm:justify-end pt-1.5 sm:pt-0 border-t sm:border-t-0 border-[#eef0ea]">
+            <button
+              type="button"
+              onClick={onToggleOnlyGenerics}
+              className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border active:scale-95 ${
+                onlyGenerics
+                  ? 'bg-[#163825] text-white border-[#163825]'
+                  : 'bg-[#f5f6f2] hover:bg-[#ebf4ee] text-[#0f1713] border-transparent'
+              }`}
+            >
+              <span className={`w-2 h-2 rounded-full transition-colors ${onlyGenerics ? 'bg-emerald-400' : 'bg-[#aeb8b1]'}`} />
+              <span>{lang === 'hi' ? 'केवल जन औषधि' : 'Generics Only'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsBatchModalOpen(true)}
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border bg-[#ebf4ee] hover:bg-[#d8ebdf] text-[#163825] border-[#cde3d5] active:scale-95"
+              title="Paste multi-medicine prescription list"
+            >
+              <ListPlus className="w-3.5 h-3.5 text-[#245238]" />
+              <span>{lang === 'hi' ? 'बैच सूची' : 'Batch Add'}</span>
+            </button>
+          </div>
         </div>
+
+        {/* Always-Visible Horizontal Category Pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-0.5">
+          {categories.map((cat) => {
+            const isSelected = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => onCategorySelect(cat)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 active:scale-95 ${
+                  isSelected
+                    ? 'bg-[#163825] text-white shadow-xs'
+                    : 'bg-white text-[#5f6c64] border border-[#e6eae3] hover:border-[#163825]/30 hover:text-[#163825]'
+                }`}
+              >
+                {cat === 'All' ? (lang === 'hi' ? 'सभी' : 'All') : cat}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Quick Suggestions or Active Filter Summary */}
+        {!hasActiveFilters ? (
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 text-[11px]">
+            <span className="text-[#8c9790] font-medium shrink-0">Popular:</span>
+            {POPULAR_QUERIES.map((q) => (
+              <button
+                key={q}
+                type="button"
+                onClick={() => onQueryChange(q)}
+                className="px-2.5 py-1 rounded-full bg-[#eef0ea]/80 hover:bg-[#ebf4ee] text-[#3f4b44] hover:text-[#163825] font-medium transition-colors shrink-0 active:scale-95"
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="flex items-center gap-2 text-[11px] flex-wrap">
+            {query.trim() && (
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-semibold bg-white text-[#0f1713] border border-[#e0e5dd]">
+                <span>&ldquo;{query}&rdquo;</span>
+                <button type="button" onClick={() => onQueryChange('')} aria-label="Remove search query">
+                  <X className="w-3 h-3 text-slate-400 hover:text-slate-700" />
+                </button>
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                onQueryChange('');
+                onCategorySelect('All');
+                if (onlyGenerics) onToggleOnlyGenerics();
+              }}
+              className="font-bold text-rose-600 hover:text-rose-700 underline"
+            >
+              Reset filters
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Voice Search Feedback Overlay */}

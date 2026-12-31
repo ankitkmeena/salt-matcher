@@ -67,7 +67,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#f8f9fa]/92 backdrop-blur-xl border-b border-slate-200/50 pt-safe print:hidden">
+      <header className="sticky top-0 z-40 bg-[#f5f6f2]/92 backdrop-blur-xl border-b border-[#e4e8e0]/80 pt-safe print:hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-14 md:h-16 flex items-center justify-between gap-3">
           {/* Left: Mobile Back/Brand OR Desktop Brand + Links */}
           <div className="flex items-center gap-3 md:gap-6 min-w-0">
@@ -75,7 +75,7 @@ export const Navbar: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate(-1)}
-                className="md:hidden w-9 h-9 -ml-1 rounded-full bg-white border border-slate-200/70 flex items-center justify-center text-slate-700 active:scale-95 transition-transform shrink-0"
+                className="md:hidden w-9 h-9 -ml-1 rounded-full bg-white border border-[#e0e5dd] flex items-center justify-center text-[#0f1713] active:scale-95 transition-transform shrink-0"
                 aria-label="Go back"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -85,10 +85,10 @@ export const Navbar: React.FC = () => {
                 to="/"
                 className="flex items-center gap-2.5 group cursor-pointer transition-opacity hover:opacity-85 shrink-0"
               >
-                <div className="w-8 h-8 rounded-xl bg-[#183b28] flex items-center justify-center text-emerald-300 shadow-xs">
+                <div className="w-8 h-8 rounded-xl bg-[#163825] flex items-center justify-center text-emerald-300 shadow-xs">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
-                <span className="font-bold tracking-tight text-slate-900 text-base">
+                <span className="font-bold tracking-tight text-[#0f1713] text-base">
                   {mobilePageTitle ? (
                     <>
                       <span className="md:hidden">{mobilePageTitle}</span>

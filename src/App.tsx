@@ -14,19 +14,19 @@ import { EducationPage } from './pages/EducationPage';
 import { FaqPage } from './pages/FaqPage';
 import { StoresPage } from './pages/StoresPage';
 import { AlternativeModal } from './components/AlternativeModal';
-import { ShoppingBag } from 'lucide-react';
+import { ShoppingBag, CheckCircle2, ArrowRight } from 'lucide-react';
 
 const AppLayout: React.FC = () => {
-  const { selectedComparison, closeComparison, addToBasket, totalItemsCount } = useBasket();
+  const { selectedComparison, closeComparison, addToBasket, totalItemsCount, toast, dismissToast } = useBasket();
   const location = useLocation();
 
-  const isSavingsPage = location.pathname === '/savings';
+  const hideFloatingSlip = location.pathname === '/savings' || location.pathname === '/';
 
   return (
-    <div className="flex flex-col min-h-[100dvh] bg-[#f8f9fa] text-slate-900 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+    <div className="flex flex-col min-h-[100dvh] bg-[#f5f6f2] text-[#0f1713] pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
       <ScrollToTop />
 
-      {/* Top App Bar (compact on mobile, full nav on desktop) */}
+      {/* Top App Bar (compact on mobile, clean header on desktop) */}
       <Navbar />
 
       {/* Offline pill, update toast & install banner */}
@@ -46,26 +46,51 @@ const AppLayout: React.FC = () => {
         </Routes>
       </main>
 
-      {/* Desktop Floating Quick-Access Savings Pill (Mobile already has live badge in BottomNav) */}
-      {totalItemsCount > 0 && !isSavingsPage && (
+      {/* Live Toast Feedback */}
+      {toast && (
+        <div
+          key={toast.id}
+          role="status"
+          aria-live="polite"
+          className="fixed left-1/2 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] md:bottom-8 z-50 animate-toast-in max-w-[92vw] print:hidden"
+        >
+          <div className="flex items-center gap-2.5 pl-3.5 pr-2 py-2 rounded-full bg-[#0f1713]/95 backdrop-blur-md text-white shadow-float border border-white/10">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span className="text-xs font-semibold truncate">{toast.message}</span>
+            {toast.actionLabel && toast.actionPath && location.pathname !== toast.actionPath && (
+              <Link
+                to={toast.actionPath}
+                onClick={dismissToast}
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-bold shrink-0 hover:bg-emerald-300 transition-colors"
+              >
+                {toast.actionLabel}
+                <ArrowRight className="w-3 h-3" />
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Desktop Floating Quick-Access Savings Pill (hidden on / where live card is shown, on /savings, and during toasts) */}
+      {totalItemsCount > 0 && !hideFloatingSlip && !toast && (
         <aside
           aria-label="Prescription savings floating action"
           className="hidden md:flex fixed bottom-8 right-10 z-30 justify-center print:hidden"
         >
           <Link
             to="/savings"
-            className="flex items-center gap-4 p-2.5 pl-5 pr-6 bg-[#0b111e]/95 backdrop-blur-md text-white rounded-full shadow-[0_20px_50px_rgba(0,0,0,0.3)] hover:bg-black active:scale-95 transition-all min-h-[54px]"
+            className="flex items-center gap-3.5 p-2 pl-3 pr-5 bg-[#0f281a]/95 backdrop-blur-md text-white rounded-full shadow-float border border-white/10 hover:bg-[#163825] active:scale-95 transition-all min-h-[52px]"
           >
-            <div className="w-8 h-8 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center font-black text-sm">
+            <div className="w-8 h-8 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center font-black text-xs num">
               {totalItemsCount}
             </div>
             <div className="flex flex-col text-left">
-              <span className="font-bold text-white text-sm">Review Family Savings Slip</span>
-              <span className="text-emerald-300 font-medium text-[11px]">
-                Tap to view monthly &amp; yearly cost comparison
+              <span className="font-bold text-white text-xs leading-tight">Family Savings Slip</span>
+              <span className="text-emerald-300/90 font-medium text-[11px]">
+                View savings &amp; DDI checks
               </span>
             </div>
-            <ShoppingBag className="w-5 h-5 text-emerald-400 shrink-0 ml-1" />
+            <ShoppingBag className="w-4 h-4 text-emerald-400 shrink-0 ml-1" />
           </Link>
         </aside>
       )}

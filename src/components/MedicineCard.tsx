@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Medicine } from '../types/medicine';
-import { ShieldAlert, CheckCircle2, ArrowRight, Plus, Check, Info } from 'lucide-react';
+import { ShieldAlert, CheckCircle2, ArrowRight, Plus, Check, Info, TrendingDown } from 'lucide-react';
 import { MedicineDetailModal } from './MedicineDetailModal';
 import { useTranslation } from '../utils/i18n';
 import { SEED_MEDICINES } from '../data/seedData';
+import { findAlternatives } from '../utils/matcher';
 
 interface MedicineCardProps {
   medicine: Medicine;
@@ -28,6 +29,18 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
 
   const isJanAushadhi = currentMedicine.is_jan_aushadhi === 1;
 
+  // Compute live generic savings preview for instant discovery while browsing
+  const savingsInfo = useMemo(() => {
+    if (isJanAushadhi) return null;
+    const comp = findAlternatives(currentMedicine, SEED_MEDICINES);
+    if (comp.max_savings_percentage <= 0) return null;
+    return {
+      pct: comp.max_savings_percentage,
+      cheapestPrice: comp.cheapest.price_inr,
+      hasJanAushadhi: comp.cheapest.is_jan_aushadhi === 1,
+    };
+  }, [currentMedicine, isJanAushadhi]);
+
   const handleSwitchStrength = (strength: string) => {
     const cleanStrength = strength.trim().toLowerCase();
     const match = SEED_MEDICINES.find(
@@ -45,19 +58,23 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
   };
 
   return (
-    <article className="group bg-white rounded-2xl p-4 flex flex-col justify-between gap-3 border border-slate-100 shadow-[0_2px_12px_rgb(0,0,0,0.02)] hover:shadow-[0_10px_28px_rgb(0,0,0,0.06)] hover:border-slate-200/80 transition-all duration-200">
-      <div className="flex flex-col gap-2">
-        {/* Top Minimal Meta Row */}
+    <article className="group bg-white rounded-2xl p-4 flex flex-col justify-between gap-3.5 border border-[#e6eae3] shadow-card hover:shadow-card-hover hover:border-[#cdd8cc] transition-all duration-200">
+      <div className="flex flex-col gap-2.5">
+        {/* Top Meta Row */}
         <div className="flex items-center justify-between gap-1.5">
-          <div className="flex items-center gap-1.5 min-w-0">
-            <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider truncate">
+          <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+            <span className="text-[10px] font-bold text-[#5f6c64] uppercase tracking-wider truncate">
               {currentMedicine.therapeutic_category || currentMedicine.dosage_form}
             </span>
-            {isJanAushadhi && (
-              <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#eef5f1] text-[#183b28] shrink-0">
-                <CheckCircle2 className="w-2.5 h-2.5 text-[#27583d]" /> Jan Aushadhi
+            {isJanAushadhi ? (
+              <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ebf4ee] text-[#163825] shrink-0">
+                <CheckCircle2 className="w-2.5 h-2.5 text-[#245238]" /> Jan Aushadhi
               </span>
-            )}
+            ) : savingsInfo ? (
+              <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ebf4ee] text-[#163825] num shrink-0">
+                <TrendingDown className="w-2.5 h-2.5" /> -{savingsInfo.pct}%
+              </span>
+            ) : null}
             {currentMedicine.is_nti === 1 && (
               <span
                 className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 shrink-0"
@@ -71,7 +88,7 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
           <button
             type="button"
             onClick={() => setIsDetailOpen(true)}
-            className="p-1 rounded-full text-slate-300 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
+            className="w-7 h-7 rounded-full text-slate-300 hover:text-[#163825] hover:bg-[#f5f6f2] transition-colors shrink-0 flex items-center justify-center"
             title={t.viewDetails}
             aria-label={t.viewDetails}
           >
@@ -79,23 +96,23 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
           </button>
         </div>
 
-        {/* Medicine Name & Salt */}
+        {/* Medicine Name & Active Salt */}
         <div className="flex flex-col gap-0.5">
           <button
             type="button"
-            onClick={() => setIsDetailOpen(true)}
+            onClick={() => onSelect(currentMedicine)}
             className="text-left focus:outline-hidden"
           >
-            <h3 className="text-[15px] font-bold tracking-tight text-slate-900 group-hover:text-[#183b28] transition-colors leading-snug truncate">
+            <h3 className="text-[15px] font-bold tracking-tight text-[#0f1713] group-hover:text-[#163825] transition-colors leading-snug line-clamp-1">
               {currentMedicine.name}
             </h3>
           </button>
-          <p className="text-[11px] text-slate-500 font-medium truncate">
+          <p className="text-[11px] text-[#5f6c64] font-medium line-clamp-1">
             {currentMedicine.composition_summary}
           </p>
         </div>
 
-        {/* Compact Strength Switcher (only when multiple strengths exist) */}
+        {/* Compact Strength Switcher */}
         {currentMedicine.strength_variants && currentMedicine.strength_variants.length > 1 && (
           <div className="flex items-center gap-1 flex-wrap pt-0.5">
             {currentMedicine.strength_variants.map((st) => {
@@ -108,10 +125,10 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
                   key={st}
                   type="button"
                   onClick={() => handleSwitchStrength(st)}
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-semibold transition-all ${
+                  className={`px-2 py-0.5 rounded-full text-[10px] font-semibold transition-all num ${
                     isCurrent
-                      ? 'bg-[#183b28] text-white'
-                      : 'bg-[#f4f4f2] text-slate-500 hover:bg-[#eef5f1] hover:text-[#183b28]'
+                      ? 'bg-[#163825] text-white'
+                      : 'bg-[#f5f6f2] text-[#5f6c64] hover:bg-[#ebf4ee] hover:text-[#163825]'
                   }`}
                   title={`Switch to ${st}`}
                 >
@@ -123,15 +140,26 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
         )}
       </div>
 
-      {/* Compact Bottom Pricing & Actions */}
-      <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
-        <div className="flex items-baseline gap-1 min-w-0">
-          <span className="text-lg font-extrabold text-slate-900 tracking-tight">
-            ₹{currentMedicine.price_inr.toFixed(0)}
-          </span>
-          <span className="text-[10px] text-slate-400 font-medium truncate">
-            /{currentMedicine.package_size} {currentMedicine.dosage_form.toLowerCase()}s
-          </span>
+      {/* Pricing & Actions Footer */}
+      <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#eef0ea]">
+        <div className="flex flex-col min-w-0 num">
+          <div className="flex items-baseline gap-1">
+            <span className="text-lg font-extrabold text-[#0f1713] tracking-tight leading-none">
+              ₹{currentMedicine.price_inr.toFixed(0)}
+            </span>
+            <span className="text-[10px] text-[#8c9790] font-medium truncate">
+              /{currentMedicine.package_size}s
+            </span>
+          </div>
+          {savingsInfo ? (
+            <span className="text-[10px] font-bold text-[#245238] leading-tight mt-0.5 truncate">
+              Generic from ₹{savingsInfo.cheapestPrice.toFixed(0)}
+            </span>
+          ) : isJanAushadhi ? (
+            <span className="text-[10px] font-semibold text-[#245238] leading-tight mt-0.5">
+              Lowest govt rate
+            </span>
+          ) : null}
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
@@ -140,19 +168,19 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
             onClick={() => onAddToBasket(currentMedicine)}
             className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full transition-all flex items-center justify-center active:scale-90 ${
               isInBasket
-                ? 'bg-[#eef5f1] text-[#183b28]'
-                : 'bg-[#f4f4f2] text-slate-600 hover:text-[#183b28] hover:bg-[#eef5f1]'
+                ? 'bg-[#ebf4ee] text-[#163825]'
+                : 'bg-[#f5f6f2] text-[#5f6c64] hover:text-[#163825] hover:bg-[#ebf4ee]'
             }`}
             aria-label={`${t.addToBasket} ${currentMedicine.name}`}
             title={isInBasket ? t.inBasket : t.addToBasket}
           >
-            {isInBasket ? <Check className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-emerald-700" /> : <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />}
+            {isInBasket ? <Check className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#163825]" /> : <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />}
           </button>
 
           <button
             type="button"
             onClick={() => onSelect(currentMedicine)}
-            className="inline-flex items-center gap-1 px-3.5 sm:px-3 h-9 sm:h-8 text-xs sm:text-[11px] font-bold text-white bg-[#183b28] hover:bg-[#122e1f] active:scale-95 rounded-full transition-all"
+            className="inline-flex items-center gap-1 px-3.5 sm:px-3 h-9 sm:h-8 text-xs sm:text-[11px] font-bold text-white bg-[#163825] hover:bg-[#0f281a] active:scale-95 rounded-full transition-all"
           >
             <span>{t.compare}</span>
             <ArrowRight className="w-3 h-3" />
@@ -160,7 +188,7 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
         </div>
       </div>
 
-      {/* Deep Medicine Details & Instructions Modal */}
+      {/* Deep Medicine Details & Instructions Sheet */}
       <MedicineDetailModal
         medicine={currentMedicine}
         isOpen={isDetailOpen}

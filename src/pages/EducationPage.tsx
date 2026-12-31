@@ -158,23 +158,23 @@ export const EducationPage: React.FC = () => {
       </section>
 
       {/* CTA to search */}
-      <div className="p-10 rounded-[32px] bg-[#183b28] text-white text-center flex flex-col items-center gap-5">
-        <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">
+      <div className="p-8 sm:p-10 rounded-3xl bg-botanical text-white text-center flex flex-col items-center gap-4 shadow-[0_14px_40px_rgba(15,40,26,0.22)]">
+        <h3 className="text-xl sm:text-3xl font-bold tracking-tight">
           Ready to verify your prescription salts?
         </h3>
-        <p className="text-emerald-200 text-sm max-w-xl">
-          Search over 50+ validated chronic formulations across diabetes, cardiology, antibiotics, and pain management.
+        <p className="text-emerald-100/80 text-xs sm:text-sm max-w-xl">
+          Search over 150+ validated chronic formulations across diabetes, cardiology, antibiotics, and pain management.
         </p>
-        <div className="flex items-center gap-3 pt-2">
+        <div className="flex items-center gap-3 pt-2 flex-wrap justify-center">
           <Link
             to="/medicines"
-            className="px-8 py-3.5 rounded-full bg-white text-[#183b28] font-bold text-xs sm:text-sm hover:bg-emerald-50 transition-colors shadow-md"
+            className="px-7 py-3 rounded-full bg-white text-[#163825] font-bold text-xs sm:text-sm hover:bg-emerald-50 transition-colors shadow-md active:scale-95"
           >
             Explore Medicine Catalog
           </Link>
           <Link
             to="/faq"
-            className="px-6 py-3.5 rounded-full bg-[#122e1f] text-emerald-200 font-bold text-xs sm:text-sm hover:text-white transition-colors"
+            className="px-6 py-3 rounded-full bg-white/12 text-emerald-100 font-bold text-xs sm:text-sm hover:bg-white/20 transition-colors active:scale-95"
           >
             Read FAQ
           </Link>

@@ -4,8 +4,8 @@ import { SearchHeader } from '../components/SearchHeader';
 import { MedicineCard } from '../components/MedicineCard';
 import { Pagination } from '../components/Pagination';
 import { SEED_MEDICINES } from '../data/seedData';
-import { searchMedicines } from '../utils/matcher';
-import { Sparkles } from 'lucide-react';
+import { searchMedicines, findAlternatives } from '../utils/matcher';
+import { Sparkles, ArrowUpDown } from 'lucide-react';
 import { useBasket } from '../context/BasketContext';
 import { useTranslation } from '../utils/i18n';
 
@@ -24,10 +24,12 @@ const CATEGORIES = [
   'Thyroid',
 ];
 
+type SortMode = 'default' | 'savings' | 'price_asc';
+
 const ITEMS_PER_PAGE = 16;
 
 export const MedicinesPage: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const queryParam = searchParams.get('q') || '';
   const categoryParam = searchParams.get('category') || 'All';
@@ -36,6 +38,7 @@ export const MedicinesPage: React.FC = () => {
   const [query, setQuery] = useState(queryParam);
   const [selectedCategory, setSelectedCategory] = useState(categoryParam);
   const [onlyGenerics, setOnlyGenerics] = useState(false);
+  const [sortMode, setSortMode] = useState<SortMode>('default');
   const [currentPage, setCurrentPage] = useState(pageParam);
 
   const resultsTopRef = useRef<HTMLDivElement>(null);
@@ -59,20 +62,28 @@ export const MedicinesPage: React.FC = () => {
     setCurrentPage(pageParam);
   }, [pageParam]);
 
-  // Update URL params helper
+  // Precompute max savings lookup map once for fast sorting
+  const savingsMap = useMemo(() => {
+    const map = new Map<number, number>();
+    for (const m of SEED_MEDICINES) {
+      map.set(m.id, findAlternatives(m, SEED_MEDICINES).max_savings_percentage);
+    }
+    return map;
+  }, []);
+
   const updateUrlParams = (updates: { q?: string; category?: string; page?: number; resetPage?: boolean }) => {
     const newParams = new URLSearchParams(searchParams);
-    
+
     if (updates.q !== undefined) {
       if (updates.q.trim()) newParams.set('q', updates.q);
       else newParams.delete('q');
     }
-    
+
     if (updates.category !== undefined) {
       if (updates.category !== 'All') newParams.set('category', updates.category);
       else newParams.delete('category');
     }
-    
+
     if (updates.resetPage) {
       newParams.delete('page');
       setCurrentPage(1);
@@ -97,28 +108,29 @@ export const MedicinesPage: React.FC = () => {
   const handlePageChange = (newPage: number) => {
     setCurrentPage(newPage);
     updateUrlParams({ page: newPage });
-    // Smooth scroll to top of results
     if (resultsTopRef.current) {
       resultsTopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
-      window.scrollTo({ top: 250, behavior: 'smooth' });
+      window.scrollTo({ top: 200, behavior: 'smooth' });
     }
   };
 
-  // Full filtered list
+  // Filtered + sorted list
   const filteredMedicines = useMemo(() => {
     let list = searchMedicines(query, selectedCategory, SEED_MEDICINES);
     if (onlyGenerics) {
       list = list.filter((m) => m.is_jan_aushadhi === 1 || m.is_generic === 1);
     }
+    if (sortMode === 'savings') {
+      list = [...list].sort((a, b) => (savingsMap.get(b.id) || 0) - (savingsMap.get(a.id) || 0));
+    } else if (sortMode === 'price_asc') {
+      list = [...list].sort((a, b) => a.price_inr - b.price_inr);
+    }
     return list;
-  }, [query, selectedCategory, onlyGenerics]);
+  }, [query, selectedCategory, onlyGenerics, sortMode, savingsMap]);
 
-  // Paginated slice
   const totalItems = filteredMedicines.length;
   const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
-
-  // Auto-correct page if current page exceeds total pages
   const validatedPage = Math.min(Math.max(1, currentPage), Math.max(1, totalPages));
 
   const paginatedMedicines = useMemo(() => {
@@ -127,8 +139,7 @@ export const MedicinesPage: React.FC = () => {
   }, [filteredMedicines, validatedPage]);
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-7 pb-8 sm:pb-20">
-      {/* Search Header */}
+    <div className="flex flex-col gap-4 sm:gap-6 pb-8 sm:pb-20">
       <SearchHeader
         query={query}
         onQueryChange={handleQueryChange}
@@ -142,52 +153,67 @@ export const MedicinesPage: React.FC = () => {
         }}
       />
 
-      {/* Anchor for smooth scroll on page change */}
-      <div ref={resultsTopRef} className="scroll-mt-24" />
+      <div ref={resultsTopRef} className="scroll-mt-20" />
 
-      {/* Results Section */}
       <section className="max-w-7xl w-full mx-auto px-4 sm:px-8 flex flex-col gap-4" aria-label="Medicine catalog results">
-        <div className="flex items-center justify-between">
-          <div className="flex items-baseline gap-2.5 flex-wrap">
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <div className="flex items-baseline gap-2 flex-wrap">
+            <h1 className="text-lg sm:text-xl font-bold text-[#0f1713] tracking-tight">
               {selectedCategory === 'All' ? t.allFormulations : selectedCategory}
-            </h2>
-            <span className="text-xs text-slate-400 font-medium">
-              {totalItems} {t.verifiedFormulations}
+            </h1>
+            <span className="text-xs text-[#5f6c64] font-medium num">
+              {totalItems} {lang === 'hi' ? 'दवाइयां' : 'results'}
               {totalPages > 1 && ` • ${validatedPage}/${totalPages}`}
             </span>
           </div>
 
-          {(query || selectedCategory !== 'All' || onlyGenerics) && (
+          <div className="flex items-center gap-2">
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#e6eae3] text-xs font-semibold text-[#3f4b44] shadow-card">
+              <ArrowUpDown className="w-3 h-3 text-[#245238]" />
+              <select
+                value={sortMode}
+                onChange={(e) => {
+                  setSortMode(e.target.value as SortMode);
+                  updateUrlParams({ resetPage: true });
+                }}
+                className="bg-transparent outline-none cursor-pointer text-xs font-semibold text-[#0f1713] pr-1"
+                aria-label="Sort medicines"
+              >
+                <option value="default">{lang === 'hi' ? 'क्रम: सामान्य' : 'Sort: Featured'}</option>
+                <option value="savings">{lang === 'hi' ? 'सबसे अधिक बचत' : 'Biggest Savings'}</option>
+                <option value="price_asc">{lang === 'hi' ? 'सबसे कम कीमत' : 'Lowest Price'}</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        {totalItems === 0 ? (
+          <div className="text-center py-16 sm:py-24 px-6 bg-white rounded-3xl border border-[#e6eae3] shadow-card flex flex-col items-center gap-3.5">
+            <div className="w-14 h-14 rounded-2xl bg-[#ebf4ee] text-[#245238] flex items-center justify-center mb-1">
+              <Sparkles className="w-7 h-7" />
+            </div>
+            <h2 className="text-xl font-bold text-[#0f1713] tracking-tight">{t.noMedsFound}</h2>
+            <p className="text-xs sm:text-sm text-[#5f6c64] max-w-md leading-relaxed">
+              {t.noMedsDesc}
+            </p>
             <button
               type="button"
               onClick={() => {
                 setQuery('');
                 setSelectedCategory('All');
                 setOnlyGenerics(false);
+                setSortMode('default');
                 setCurrentPage(1);
                 setSearchParams({});
               }}
-              className="text-xs font-semibold text-[#183b28] bg-[#eef5f1] hover:bg-[#d8ebd1] px-4 py-2 rounded-full transition-colors"
+              className="mt-1 text-xs font-bold text-white bg-[#163825] hover:bg-[#0f281a] px-5 py-2.5 rounded-full transition-colors"
             >
               {t.resetFilters}
             </button>
-          )}
-        </div>
-
-        {totalItems === 0 ? (
-          <div className="text-center py-24 px-6 bg-white rounded-[32px] shadow-[0_4px_30px_rgb(0,0,0,0.02)] flex flex-col items-center gap-3.5">
-            <div className="w-16 h-16 rounded-3xl bg-slate-100 text-slate-400 flex items-center justify-center mb-1">
-              <Sparkles className="w-8 h-8" />
-            </div>
-            <h3 className="text-2xl font-bold text-slate-900 tracking-tight">{t.noMedsFound}</h3>
-            <p className="text-sm text-slate-500 max-w-md leading-relaxed">
-              {t.noMedsDesc}
-            </p>
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
               {paginatedMedicines.map((medicine) => (
                 <MedicineCard
                   key={medicine.id}
@@ -199,7 +225,6 @@ export const MedicinesPage: React.FC = () => {
               ))}
             </div>
 
-            {/* Scandinavian Numbered Pill Pagination */}
             <Pagination
               currentPage={validatedPage}
               totalPages={totalPages}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   Search,
@@ -10,8 +10,18 @@ import {
   ScanLine,
   MapPin,
   ReceiptText,
+  X,
+  HeartPulse,
+  Droplets,
+  Activity,
+  Pill,
+  Stethoscope,
+  Wind,
+  Sparkles,
+  ChevronRight,
 } from 'lucide-react';
 import { SEED_MEDICINES } from '../data/seedData';
+import { findAlternatives, searchMedicines, calculateBasketSummary } from '../utils/matcher';
 import { useBasket } from '../context/BasketContext';
 import { useTranslation } from '../utils/i18n';
 import { useVoiceSearch } from '../utils/useVoiceSearch';
@@ -19,47 +29,84 @@ import { VoiceSearchOverlay } from '../components/VoiceSearchOverlay';
 import { BatchAddModal } from '../components/BatchAddModal';
 import { ReceiptAuditorModal } from '../components/ReceiptAuditorModal';
 
-const POPULAR_SEARCHES = ['Metformin', 'Amoxicillin', 'Telmisartan', 'Atorvastatin', 'Paracetamol', 'Pantoprazole'];
+const CONDITIONS = [
+  { key: 'Diabetes', label: 'Diabetes', labelHi: 'मधुमेह', icon: Droplets },
+  { key: 'Hypertension', label: 'BP & Heart', labelHi: 'बीपी व दिल', icon: HeartPulse },
+  { key: 'Cardiovascular', label: 'Cardiac', labelHi: 'हृदय रोग', icon: Activity },
+  { key: 'Antibiotic', label: 'Antibiotics', labelHi: 'एंटीबायोटिक', icon: Pill },
+  { key: 'Gastrointestinal', label: 'Gastric', labelHi: 'पेट व गैस', icon: Stethoscope },
+  { key: 'Thyroid', label: 'Thyroid', labelHi: 'थायराइड', icon: Sparkles },
+  { key: 'Respiratory', label: 'Respiratory', labelHi: 'सांस रोग', icon: Wind },
+];
 
 const FEATURED_SWITCHES = [
   {
     brand: 'Augmentin 625 Duo',
-    brandPrice: '₹204.50',
-    generic: 'Amoxyclav 625 (Jan Aushadhi)',
-    genericPrice: '₹58.00',
-    savings: '72%',
+    brandPrice: 224,
+    generic: 'Jan Aushadhi Amoxyclav 625',
+    genericPrice: 62,
+    savings: 72,
     salt: 'Amoxicillin 500mg + Clavulanic Acid 125mg',
     category: 'Antibiotic',
   },
   {
-    brand: 'Glycomet-GP 2 Forte',
-    brandPrice: '₹248.00',
-    generic: 'Glimepiride 2mg + Metformin 1000mg ER',
-    genericPrice: '₹34.50',
-    savings: '86%',
-    salt: 'Metformin 1000mg + Glimepiride 2mg',
+    brand: 'Glycomet-GP 2',
+    brandPrice: 162,
+    generic: 'Glimepiride 2mg + Metformin 500mg SR',
+    genericPrice: 22,
+    savings: 86,
+    salt: 'Metformin 500mg SR + Glimepiride 2mg',
     category: 'Diabetes',
   },
   {
     brand: 'Telma 40',
-    brandPrice: '₹142.00',
-    generic: 'Telmisartan Tablets IP 40mg',
-    genericPrice: '₹18.00',
-    savings: '87%',
+    brandPrice: 245,
+    generic: 'Jan Aushadhi Telmisartan 40mg',
+    genericPrice: 15,
+    savings: 94,
     salt: 'Telmisartan 40mg',
-    category: 'Cardiovascular',
+    category: 'Hypertension',
   },
 ];
 
 export const HomePage: React.FC = () => {
   const [searchInput, setSearchInput] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
   const [isBatchModalOpen, setIsBatchModalOpen] = useState(false);
   const [isAuditorOpen, setIsAuditorOpen] = useState(false);
   const [voiceOverlayOpen, setVoiceOverlayOpen] = useState(false);
+  const searchBoxRef = useRef<HTMLDivElement>(null);
 
   const navigate = useNavigate();
-  const { openComparison } = useBasket();
+  const { basket, openComparison, totalItemsCount } = useBasket();
   const { t, lang } = useTranslation();
+
+  const basketSummary = useMemo(
+    () => calculateBasketSummary(basket, SEED_MEDICINES),
+    [basket]
+  );
+
+  // Instant typeahead matches (top 5)
+  const instantResults = useMemo(() => {
+    const q = searchInput.trim();
+    if (q.length < 2) return [];
+    return searchMedicines(q, 'All', SEED_MEDICINES)
+      .slice(0, 5)
+      .map((med) => {
+        const comp = findAlternatives(med, SEED_MEDICINES);
+        return { med, maxSavings: comp.max_savings_percentage, cheapestPrice: comp.cheapest.price_inr };
+      });
+  }, [searchInput]);
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setSearchFocused(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
 
   const { isListening, isSupported, transcript, error, startListening, stopListening } = useVoiceSearch({
     onResult: (resultText) => {
@@ -78,6 +125,7 @@ export const HomePage: React.FC = () => {
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setSearchFocused(false);
     if (searchInput.trim()) {
       navigate(`/medicines?q=${encodeURIComponent(searchInput.trim())}`);
     } else {
@@ -94,203 +142,407 @@ export const HomePage: React.FC = () => {
     }
   };
 
+  const genericRatioPct =
+    basketSummary.total_current_monthly > 0
+      ? Math.max(8, Math.round((basketSummary.total_optimized_monthly / basketSummary.total_current_monthly) * 100))
+      : 0;
+
   return (
-    <div className="flex flex-col gap-7 sm:gap-14 pb-8 sm:pb-16">
-      {/* App-First Hero */}
-      <section className="pt-5 sm:pt-14 pb-1 sm:pb-4 px-4 sm:px-8 max-w-5xl mx-auto w-full md:text-center flex flex-col md:items-center">
-        {/* Subtle pill tag */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#eef5f1] text-[#183b28] text-[11px] font-semibold mb-3.5 sm:mb-5 w-fit">
-          <ShieldCheck className="w-3.5 h-3.5 text-[#183b28]" />
-          <span>{t.heroTag}</span>
-        </div>
-
-        {/* Headline */}
-        <h1 className="text-[26px] sm:text-5xl md:text-6xl font-bold tracking-tight text-slate-900 max-w-3xl leading-[1.14] mb-2.5 sm:mb-4">
-          {t.heroTitle} <br className="hidden sm:inline" />
-          <span className="text-[#183b28]">{t.heroTitleHighlight}</span>
-        </h1>
-
-        {/* Concise Subhead */}
-        <p className="text-slate-500 text-xs sm:text-base max-w-[54ch] md:mx-auto leading-relaxed mb-5 sm:mb-8">
-          {t.heroSubtitle}
-        </p>
-
-        {/* Thumb-friendly Search Bar */}
-        <form
-          onSubmit={handleSearchSubmit}
-          className="w-full max-w-xl bg-white rounded-2xl sm:rounded-full p-1.5 sm:p-2 shadow-[0_6px_24px_rgb(0,0,0,0.05)] border border-slate-200/80 flex items-center gap-1.5 sm:gap-2 transition-shadow focus-within:shadow-[0_12px_40px_rgba(24,59,40,0.12)] focus-within:border-[#183b28]/30"
-        >
-          <div className="pl-2.5 sm:pl-3 text-slate-400">
-            <Search className="w-4 h-4 sm:w-5 sm:h-5" />
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-4 sm:pt-10 pb-8 sm:pb-16 flex flex-col gap-6 sm:gap-10">
+      {/* Top Split Hero: Search + Live Family Savings Card */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
+        {/* Left: Calm Greeting & Instant Search */}
+        <div className="lg:col-span-7 flex flex-col justify-center gap-4 sm:gap-5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ebf4ee] text-[#163825] text-[11px] font-semibold w-fit border border-[#d6e7dc]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#245238]" />
+            <span>{t.heroTag}</span>
           </div>
-          <input
-            type="search"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            placeholder={t.searchPlaceholder}
-            className="flex-1 min-w-0 bg-transparent border-none text-slate-900 placeholder-slate-400 text-sm py-2 focus:outline-hidden font-medium"
-          />
 
-          {isSupported && (
-            <button
-              type="button"
-              onClick={handleStartVoice}
-              className={`w-9 h-9 sm:w-auto sm:h-auto sm:p-2 rounded-xl sm:rounded-full flex items-center justify-center transition-all shrink-0 active:scale-95 ${
-                isListening
-                  ? 'bg-rose-500 text-white animate-pulse'
-                  : 'text-slate-400 hover:text-[#183b28] bg-slate-50 sm:bg-transparent hover:bg-slate-100'
+          <div className="flex flex-col gap-2">
+            <h1 className="text-[28px] sm:text-5xl font-bold tracking-[-0.025em] text-[#0f1713] leading-[1.1]">
+              {t.heroTitle}{' '}
+              <span className="text-[#163825]">{t.heroTitleHighlight}</span>
+            </h1>
+            <p className="text-[#5f6c64] text-xs sm:text-[15px] max-w-[52ch] leading-relaxed">
+              {t.heroSubtitle}
+            </p>
+          </div>
+
+          {/* Instant Typeahead Search Bar */}
+          <div ref={searchBoxRef} className="relative w-full max-w-2xl z-20">
+            <form
+              onSubmit={handleSearchSubmit}
+              className={`bg-white rounded-2xl p-1.5 sm:p-2 border transition-all flex items-center gap-1.5 sm:gap-2 ${
+                searchFocused
+                  ? 'border-[#163825]/40 shadow-[0_10px_32px_rgba(22,56,37,0.12)] ring-4 ring-[#163825]/5'
+                  : 'border-[#e0e5dd] shadow-card'
               }`}
-              title="Search by Voice (English / हिन्दी)"
-              aria-label="Search by Voice"
             >
-              <Mic className="w-4 h-4" />
-            </button>
-          )}
+              <div className="pl-2.5 sm:pl-3 text-[#5f6c64]">
+                <Search className="w-4 h-4 sm:w-5 sm:h-5" />
+              </div>
+              <input
+                type="search"
+                value={searchInput}
+                onFocus={() => setSearchFocused(true)}
+                onChange={(e) => {
+                  setSearchInput(e.target.value);
+                  setSearchFocused(true);
+                }}
+                placeholder={lang === 'hi' ? 'ब्रांड या साल्ट खोजें (जैसे Telma, Dolo)...' : 'Search brand or salt (e.g. Augmentin, Telma)...'}
+                className="flex-1 min-w-0 bg-transparent border-none text-[#0f1713] placeholder-[#8c9790] text-sm py-2 focus:outline-hidden font-medium"
+                aria-label="Search medicines by brand or salt"
+              />
 
-          <button
-            type="submit"
-            className="bg-[#183b28] hover:bg-[#122e1f] text-white px-4 sm:px-6 h-10 sm:py-2.5 rounded-xl sm:rounded-full text-xs font-bold tracking-tight transition-all active:scale-95 shrink-0"
-          >
-            {lang === 'hi' ? 'खोजें' : 'Find'}
-          </button>
-        </form>
+              {searchInput && (
+                <button
+                  type="button"
+                  onClick={() => setSearchInput('')}
+                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
+                  aria-label="Clear search"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
 
-        {/* Mobile Quick Action App Tiles */}
-        <div className="md:hidden grid grid-cols-4 gap-2.5 mt-4 w-full">
-          <Link
-            to="/prescription"
-            className="flex flex-col items-center gap-1.5 py-3 px-1.5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs active:scale-95 transition-transform"
-          >
-            <div className="w-10 h-10 rounded-xl bg-[#eef5f1] text-[#183b28] flex items-center justify-center">
-              <ScanLine className="w-5 h-5" />
-            </div>
-            <span className="text-[11px] font-semibold text-slate-700 leading-tight text-center">
-              {lang === 'hi' ? 'स्कैन Rx' : 'Scan Rx'}
-            </span>
-          </Link>
+              {isSupported && (
+                <button
+                  type="button"
+                  onClick={handleStartVoice}
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all shrink-0 active:scale-95 ${
+                    isListening
+                      ? 'bg-rose-500 text-white animate-pulse'
+                      : 'text-[#5f6c64] hover:text-[#163825] bg-[#f5f6f2] hover:bg-[#ebf4ee]'
+                  }`}
+                  title="Search by Voice (English / हिन्दी)"
+                  aria-label="Search by Voice"
+                >
+                  <Mic className="w-4 h-4" />
+                </button>
+              )}
 
-          <button
-            type="button"
-            onClick={() => setIsBatchModalOpen(true)}
-            className="flex flex-col items-center gap-1.5 py-3 px-1.5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs active:scale-95 transition-transform"
-          >
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-              <ListPlus className="w-5 h-5" />
-            </div>
-            <span className="text-[11px] font-semibold text-slate-700 leading-tight text-center">
-              {lang === 'hi' ? 'बैच सूची' : 'Batch'}
-            </span>
-          </button>
+              <button
+                type="submit"
+                className="bg-[#163825] hover:bg-[#0f281a] text-white px-4 sm:px-5 h-10 rounded-xl text-xs font-bold tracking-tight transition-all active:scale-95 shrink-0"
+              >
+                {lang === 'hi' ? 'खोजें' : 'Search'}
+              </button>
+            </form>
 
-          <Link
-            to="/stores"
-            className="flex flex-col items-center gap-1.5 py-3 px-1.5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs active:scale-95 transition-transform"
-          >
-            <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center">
-              <MapPin className="w-5 h-5" />
-            </div>
-            <span className="text-[11px] font-semibold text-slate-700 leading-tight text-center">
-              {lang === 'hi' ? 'केंद्र' : 'Kendras'}
-            </span>
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => setIsAuditorOpen(true)}
-            className="flex flex-col items-center gap-1.5 py-3 px-1.5 rounded-2xl bg-white border border-slate-200/70 shadow-2xs active:scale-95 transition-transform"
-          >
-            <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
-              <ReceiptText className="w-5 h-5" />
-            </div>
-            <span className="text-[11px] font-semibold text-slate-700 leading-tight text-center">
-              {lang === 'hi' ? 'बिल जांच' : 'Audit Bill'}
-            </span>
-          </button>
+            {/* Instant Search Results Dropdown */}
+            {searchFocused && instantResults.length > 0 && (
+              <div className="absolute inset-x-0 mt-2 bg-white rounded-2xl border border-[#e0e5dd] shadow-float overflow-hidden divide-y divide-[#eef0ea] animate-page-enter">
+                {instantResults.map(({ med, maxSavings, cheapestPrice }) => (
+                  <button
+                    key={med.id}
+                    type="button"
+                    onClick={() => {
+                      setSearchFocused(false);
+                      openComparison(med);
+                    }}
+                    className="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#f5f6f2] transition-colors active:bg-[#ebf4ee]"
+                  >
+                    <div className="flex flex-col min-w-0">
+                      <span className="text-sm font-bold text-[#0f1713] truncate">{med.name}</span>
+                      <span className="text-[11px] text-[#5f6c64] truncate">{med.composition_summary}</span>
+                    </div>
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      <div className="flex flex-col items-end num">
+                        <span className="text-xs font-bold text-[#0f1713]">₹{med.price_inr.toFixed(0)}</span>
+                        {maxSavings > 0 && (
+                          <span className="text-[10px] font-bold text-[#163825]">
+                            from ₹{cheapestPrice.toFixed(0)}
+                          </span>
+                        )}
+                      </div>
+                      {maxSavings > 0 && (
+                        <span className="px-2 py-0.5 rounded-full bg-[#ebf4ee] text-[#163825] text-[10px] font-extrabold num">
+                          -{maxSavings}%
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={handleSearchSubmit}
+                  className="w-full px-4 py-2.5 text-center text-xs font-bold text-[#163825] bg-[#f5f6f2]/70 hover:bg-[#ebf4ee] transition-colors flex items-center justify-center gap-1"
+                >
+                  <span>{lang === 'hi' ? `"${searchInput}" के सभी परिणाम देखें` : `See all results for "${searchInput}"`}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Popular Search Chips (horizontal swipeable on mobile) */}
-        <div className="mt-4 flex items-center md:justify-center gap-2 text-xs overflow-x-auto no-scrollbar w-full pb-1 -mx-4 px-4 md:mx-0 md:px-0 md:flex-wrap">
-          <button
-            type="button"
-            onClick={() => setIsBatchModalOpen(true)}
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[#eef5f1] text-[#183b28] font-semibold border border-slate-200/80 transition-colors shrink-0"
-          >
-            <ListPlus className="w-3.5 h-3.5 text-emerald-700" />
-            <span>{lang === 'hi' ? 'बैच पेस्ट' : 'Batch Paste Rx'}</span>
-          </button>
-          <Link
-            to="/prescription"
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-slate-50 text-slate-600 font-medium border border-slate-200/80 transition-colors shrink-0"
-          >
-            <span>{lang === 'hi' ? 'पर्चा स्कैन' : 'Scan Rx'}</span>
-          </Link>
-          <span className="text-slate-300 hidden md:inline">•</span>
-          {POPULAR_SEARCHES.map((term) => (
-            <button
-              key={term}
-              type="button"
-              onClick={() => navigate(`/medicines?q=${encodeURIComponent(term)}`)}
-              className="px-3 py-1.5 md:py-1 rounded-full bg-white md:bg-transparent border border-slate-200/70 md:border-transparent text-slate-600 md:text-slate-500 hover:text-[#183b28] hover:bg-white transition-colors font-medium shrink-0 active:scale-95"
+        {/* Right: Live Family Savings Card */}
+        <div className="lg:col-span-5">
+          {basket.length > 0 ? (
+            <Link
+              to="/savings"
+              className="h-full rounded-3xl bg-botanical text-white p-5 sm:p-7 shadow-[0_14px_40px_rgba(15,40,26,0.22)] flex flex-col justify-between gap-5 group transition-transform active:scale-[0.99] hover:shadow-[0_18px_46px_rgba(15,40,26,0.28)]"
             >
-              {term}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {/* Featured High-Impact Switches (Horizontal snap-carousel on mobile, 3-col grid on desktop) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 w-full flex flex-col gap-3.5 sm:gap-5">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-base sm:text-xl font-bold text-slate-900 tracking-tight">
-            {lang === 'hi' ? 'प्रमुख बचत उदाहरण' : 'Common Salt Switches'}
-          </h2>
-          <Link
-            to="/medicines"
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#183b28] hover:underline shrink-0"
-          >
-            {lang === 'hi' ? 'सभी देखें' : 'Browse 150+'} <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-
-        <div className="flex md:grid md:grid-cols-3 gap-3 sm:gap-4 overflow-x-auto md:overflow-visible no-scrollbar snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-1">
-          {FEATURED_SWITCHES.map((item, idx) => (
-            <div
-              key={idx}
-              className="min-w-[82vw] sm:min-w-[300px] md:min-w-0 snap-start p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/70 md:border-slate-100 shadow-[0_2px_12px_rgb(0,0,0,0.025)] flex flex-col justify-between gap-3.5 sm:gap-4"
-            >
-              <div className="flex flex-col gap-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                    {item.category}
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300/90">
+                    {lang === 'hi' ? 'आपकी सक्रिय बचत पर्ची' : 'Your Active Family Slip'}
                   </span>
-                  <span className="text-[11px] font-bold text-[#183b28] bg-[#eef5f1] px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <TrendingDown className="w-3 h-3" /> {item.savings} off
-                  </span>
-                </div>
-
-                <div>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-bold text-slate-900 text-sm">{item.brand}</h3>
-                    <span className="text-slate-400 text-xs line-through font-medium">{item.brandPrice}</span>
+                  <div className="flex items-baseline gap-2 num">
+                    <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                      ₹{basketSummary.monthly_savings.toFixed(0)}
+                    </span>
+                    <span className="text-xs font-medium text-emerald-200/80">/mo saved</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 truncate mt-0.5">{item.salt}</p>
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-emerald-400 text-[#0f281a] text-xs font-black num shrink-0">
+                  -{basketSummary.overall_savings_percentage}%
+                </span>
+              </div>
+
+              {/* Visual Branded vs Generic Spend Ratio Bar */}
+              <div className="flex flex-col gap-2.5">
+                <div className="flex flex-col gap-1.5 text-[11px] num">
+                  <div className="flex items-center justify-between text-white/75">
+                    <span>Branded spend</span>
+                    <span className="font-semibold line-through">₹{basketSummary.total_current_monthly.toFixed(0)}/mo</span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-white/15 overflow-hidden">
+                    <div className="h-full w-full rounded-full bg-white/35" />
+                  </div>
                 </div>
 
-                <div className="px-3 py-2 rounded-xl bg-[#f8f9fa] flex items-baseline justify-between gap-2">
-                  <span className="text-xs font-medium text-slate-700 truncate">{item.generic}</span>
-                  <span className="text-sm font-extrabold text-[#183b28] shrink-0">{item.genericPrice}</span>
+                <div className="flex flex-col gap-1.5 text-[11px] num">
+                  <div className="flex items-center justify-between text-emerald-200 font-semibold">
+                    <span>Jan Aushadhi generic</span>
+                    <span>₹{basketSummary.total_optimized_monthly.toFixed(0)}/mo</span>
+                  </div>
+                  <div className="h-2 w-full rounded-full bg-white/15 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-emerald-400 transition-all duration-500"
+                      style={{ width: `${genericRatioPct}%` }}
+                    />
+                  </div>
                 </div>
               </div>
 
+              <div className="pt-3 border-t border-white/12 flex items-center justify-between text-xs">
+                <span className="text-amber-200 font-bold num">
+                  ₹{basketSummary.annual_savings.toLocaleString('en-IN', { maximumFractionDigits: 0 })}/yr projected • {totalItemsCount} strips
+                </span>
+                <span className="inline-flex items-center gap-1 font-bold text-white group-hover:translate-x-0.5 transition-transform">
+                  {lang === 'hi' ? 'पर्ची देखें' : 'Review'} <ChevronRight className="w-4 h-4 text-emerald-300" />
+                </span>
+              </div>
+            </Link>
+          ) : (
+            <div className="h-full rounded-3xl bg-botanical text-white p-6 sm:p-7 shadow-[0_14px_40px_rgba(15,40,26,0.2)] flex flex-col justify-between gap-5">
+              <div className="flex flex-col gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
+                  150+ Verified Salts
+                </span>
+                <h2 className="text-2xl font-bold tracking-tight">
+                  Cut monthly medicine bills by up to 85%
+                </h2>
+                <p className="text-xs text-emerald-100/75 leading-relaxed">
+                  Add medicines from the catalog or scan your doctor&apos;s slip to calculate exact annual savings and check drug interactions.
+                </p>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Link
+                  to="/prescription"
+                  className="flex-1 py-2.5 px-4 rounded-full bg-emerald-400 text-[#0f281a] text-xs font-bold text-center hover:bg-emerald-300 transition-colors"
+                >
+                  Scan Rx
+                </Link>
+                <Link
+                  to="/medicines"
+                  className="flex-1 py-2.5 px-4 rounded-full bg-white/12 text-white text-xs font-bold text-center hover:bg-white/20 transition-colors"
+                >
+                  Browse Salts
+                </Link>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Quick Action Dock */}
+      <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <Link
+          to="/prescription"
+          className="group p-4 rounded-2xl bg-white border border-[#e6eae3] shadow-card hover:shadow-card-hover hover:border-[#cdd8cc] transition-all flex items-center gap-3 active:scale-[0.98]"
+        >
+          <div className="w-10 h-10 rounded-xl bg-[#ebf4ee] text-[#163825] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <ScanLine className="w-5 h-5" />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <span className="text-xs sm:text-sm font-bold text-[#0f1713] truncate">
+              {lang === 'hi' ? 'पर्चा स्कैन' : 'Scan Rx'}
+            </span>
+            <span className="text-[11px] text-[#5f6c64] truncate">Photo OCR</span>
+          </div>
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setIsBatchModalOpen(true)}
+          className="group p-4 rounded-2xl bg-white border border-[#e6eae3] shadow-card hover:shadow-card-hover hover:border-[#cdd8cc] transition-all flex items-center gap-3 text-left active:scale-[0.98]"
+        >
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <ListPlus className="w-5 h-5" />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <span className="text-xs sm:text-sm font-bold text-[#0f1713] truncate">
+              {lang === 'hi' ? 'बैच सूची' : 'Batch Paste'}
+            </span>
+            <span className="text-[11px] text-[#5f6c64] truncate">Multi-med</span>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setIsAuditorOpen(true)}
+          className="group p-4 rounded-2xl bg-white border border-[#e6eae3] shadow-card hover:shadow-card-hover hover:border-[#cdd8cc] transition-all flex items-center gap-3 text-left active:scale-[0.98]"
+        >
+          <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <ReceiptText className="w-5 h-5" />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <span className="text-xs sm:text-sm font-bold text-[#0f1713] truncate">
+              {lang === 'hi' ? 'बिल जांचें' : 'Audit Bill'}
+            </span>
+            <span className="text-[11px] text-[#5f6c64] truncate">DPCO caps</span>
+          </div>
+        </button>
+
+        <Link
+          to="/stores"
+          className="group p-4 rounded-2xl bg-white border border-[#e6eae3] shadow-card hover:shadow-card-hover hover:border-[#cdd8cc] transition-all flex items-center gap-3 active:scale-[0.98]"
+        >
+          <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <MapPin className="w-5 h-5" />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <span className="text-xs sm:text-sm font-bold text-[#0f1713] truncate">
+              {lang === 'hi' ? 'जन औषधि केंद्र' : 'Kendras'}
+            </span>
+            <span className="text-[11px] text-[#5f6c64] truncate">21,663 live</span>
+          </div>
+        </Link>
+      </section>
+
+      {/* Browse by Condition */}
+      <section className="flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm sm:text-base font-bold text-[#0f1713] tracking-tight">
+            {lang === 'hi' ? 'बीमारी के अनुसार खोजें' : 'Browse by Condition'}
+          </h2>
+          <Link
+            to="/medicines"
+            className="text-xs font-bold text-[#163825] hover:underline inline-flex items-center gap-0.5"
+          >
+            {lang === 'hi' ? 'सभी देखें' : 'View catalog'} <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
+          {CONDITIONS.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <Link
+                key={cat.key}
+                to={`/medicines?category=${encodeURIComponent(cat.key)}`}
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white border border-[#e6eae3] hover:border-[#163825]/30 hover:bg-[#ebf4ee]/60 text-xs font-semibold text-[#0f1713] shadow-card transition-all shrink-0 active:scale-95"
+              >
+                <Icon className="w-3.5 h-3.5 text-[#245238]" />
+                <span>{lang === 'hi' ? cat.labelHi : cat.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* High-Impact Salt Switches with Visual Price-Ratio Bars */}
+      <section className="flex flex-col gap-3.5">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h2 className="text-base sm:text-xl font-bold text-[#0f1713] tracking-tight">
+              {lang === 'hi' ? 'प्रमुख बचत उदाहरण' : 'Highest-Impact Switches'}
+            </h2>
+            <p className="text-[11px] sm:text-xs text-[#5f6c64]">
+              {lang === 'hi' ? 'समान सक्रिय साल्ट, ब्रांडेड कीमत से काफी कम' : 'Identical active salt, fraction of the branded MRP'}
+            </p>
+          </div>
+          <Link
+            to="/medicines"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#163825] hover:underline shrink-0"
+          >
+            {lang === 'hi' ? '150+ दवाइयां' : 'All 150+'} <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="flex md:grid md:grid-cols-3 gap-3.5 sm:gap-4 overflow-x-auto md:overflow-visible no-scrollbar snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-1">
+          {FEATURED_SWITCHES.map((item, idx) => {
+            const genWidth = Math.max(8, Math.round((item.genericPrice / item.brandPrice) * 100));
+            return (
               <button
+                key={idx}
                 type="button"
                 onClick={() => handleInspectSwitch(item.brand)}
-                className="w-full py-2.5 sm:py-2 rounded-full bg-[#eef5f1] md:bg-slate-100 hover:bg-[#183b28] hover:text-white text-xs font-bold text-[#183b28] md:text-slate-700 transition-colors active:scale-[0.98]"
+                className="min-w-[82vw] sm:min-w-[300px] md:min-w-0 snap-start text-left p-5 rounded-3xl bg-white border border-[#e6eae3] shadow-card hover:shadow-card-hover hover:border-[#cdd8cc] transition-all flex flex-col justify-between gap-4 group active:scale-[0.99]"
               >
-                {t.compare}
+                <div className="flex flex-col gap-3 w-full">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#5f6c64]">
+                      {item.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#ebf4ee] text-[#163825] text-[11px] font-extrabold num">
+                      <TrendingDown className="w-3 h-3" /> Save {item.savings}%
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="font-bold text-[#0f1713] text-base group-hover:text-[#163825] transition-colors">
+                      {item.brand}
+                    </h3>
+                    <p className="text-[11px] text-[#5f6c64] truncate mt-0.5">{item.salt}</p>
+                  </div>
+
+                  {/* Visual Price Ratio Bars */}
+                  <div className="p-3.5 rounded-2xl bg-[#f5f6f2] flex flex-col gap-2.5 num">
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-baseline justify-between text-[11px]">
+                        <span className="text-[#5f6c64]">Branded MRP</span>
+                        <span className="font-semibold text-slate-400 line-through">₹{item.brandPrice}</span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-[#e3e7e0] overflow-hidden">
+                        <div className="h-full w-full rounded-full bg-slate-300" />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-baseline justify-between text-xs">
+                        <span className="font-semibold text-[#163825] truncate pr-2">Jan Aushadhi</span>
+                        <span className="font-extrabold text-[#163825] text-sm">₹{item.genericPrice}</span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-[#e3e7e0] overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-[#245238]"
+                          style={{ width: `${genWidth}%` }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="w-full flex items-center justify-between text-xs font-bold text-[#163825] pt-0.5">
+                  <span>{t.compare}</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </div>
               </button>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

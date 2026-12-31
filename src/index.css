@@ -6,13 +6,13 @@
   html {
     scrollbar-gutter: stable;
     scroll-behavior: smooth;
-    background-color: #f8f9fa;
+    background-color: #f5f6f2;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background-color: #f8f9fa;
-    color: #0b111e;
+    background-color: #f5f6f2;
+    color: #0f1713;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -27,6 +27,12 @@
   }
   button, a, [role="button"] {
     touch-action: manipulation;
+  }
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
   }
 }
 
@@ -44,9 +50,12 @@
   .pt-safe {
     padding-top: env(safe-area-inset-top);
   }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-/* Native bottom-sheet & page entry animations */
+/* Native bottom-sheet, toast & page entry animations */
 @keyframes sheet-up {
   from {
     transform: translateY(28px);
@@ -60,12 +69,23 @@
 
 @keyframes page-fade {
   from {
-    opacity: 0.6;
-    transform: translateY(6px);
+    opacity: 0.72;
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
   }
 }
 
@@ -75,6 +95,18 @@
 
 .animate-page-enter {
   animation: page-fade 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-toast-in {
+  animation: toast-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Refined botanical surface sheen for hero cards */
+.bg-botanical {
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgba(110, 231, 183, 0.16) 0%, rgba(110, 231, 183, 0) 52%),
+    radial-gradient(90% 90% at 0% 100%, rgba(47, 111, 75, 0.38) 0%, rgba(47, 111, 75, 0) 55%),
+    linear-gradient(145deg, #163825 0%, #0f281a 100%);
 }
 
 /* In standalone PWA mode, prevent accidental chrome text selection on nav UI */
@@ -94,11 +126,11 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #e2e8f0;
+  background: #d5dbd2;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #cbd5e1;
+  background: #bcc5b8;
 }
 
 /* Print layout optimizations */

@@ -205,31 +205,53 @@ export const SavingsPage: React.FC = () => {
             </p>
           </div>
 
-          {/* High-Impact Scandinavian Metrics Banner */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 p-5 sm:p-10 rounded-3xl sm:rounded-[32px] bg-[#183b28] text-white shadow-xl">
-            <div className="flex flex-col gap-0.5 sm:gap-1">
-              <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.currentSpend}</span>
-              <span className="text-2xl sm:text-4xl font-extrabold tracking-tight">₹{summary.total_current_monthly.toFixed(0)}</span>
-              <span className="text-[10px] sm:text-[11px] text-emerald-200/60 font-medium">per month</span>
+          {/* High-Impact Botanical Metrics Banner */}
+          <div className="p-5 sm:p-8 rounded-3xl sm:rounded-[32px] bg-botanical text-white shadow-[0_14px_40px_rgba(15,40,26,0.22)] flex flex-col gap-5 sm:gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 num">
+              <div className="flex flex-col gap-0.5 sm:gap-1">
+                <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.currentSpend}</span>
+                <span className="text-2xl sm:text-4xl font-extrabold tracking-tight">₹{summary.total_current_monthly.toFixed(0)}</span>
+                <span className="text-[10px] sm:text-[11px] text-emerald-200/60 font-medium">per month</span>
+              </div>
+
+              <div className="flex flex-col gap-0.5 sm:gap-1">
+                <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.genericSpend}</span>
+                <span className="text-2xl sm:text-4xl font-extrabold text-emerald-300 tracking-tight">₹{summary.total_optimized_monthly.toFixed(0)}</span>
+                <span className="text-[10px] sm:text-[11px] text-emerald-200/60 font-medium">per month</span>
+              </div>
+
+              <div className="flex flex-col gap-0.5 sm:gap-1 pt-2 md:pt-0 border-t border-white/10 md:border-t-0">
+                <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.monthlySavings}</span>
+                <span className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">₹{summary.monthly_savings.toFixed(0)}</span>
+                <span className="text-[10px] sm:text-[11px] text-emerald-300 font-semibold">{summary.overall_savings_percentage}% saved</span>
+              </div>
+
+              <div className="flex flex-col gap-0.5 sm:gap-1 pt-2 md:pt-0 border-t border-white/10 md:border-t-0">
+                <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.annualSavings}</span>
+                <span className="text-2xl sm:text-4xl font-extrabold text-amber-300 tracking-tight">₹{summary.annual_savings.toFixed(0)}</span>
+                <span className="text-[10px] sm:text-[11px] text-amber-200/80 font-medium">per year</span>
+              </div>
             </div>
 
-            <div className="flex flex-col gap-0.5 sm:gap-1">
-              <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.genericSpend}</span>
-              <span className="text-2xl sm:text-4xl font-extrabold text-emerald-300 tracking-tight">₹{summary.total_optimized_monthly.toFixed(0)}</span>
-              <span className="text-[10px] sm:text-[11px] text-emerald-200/60 font-medium">per month</span>
-            </div>
-
-            <div className="flex flex-col gap-0.5 sm:gap-1 pt-2 md:pt-0 border-t border-white/10 md:border-t-0">
-              <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.monthlySavings}</span>
-              <span className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">₹{summary.monthly_savings.toFixed(0)}</span>
-              <span className="text-[10px] sm:text-[11px] text-emerald-300 font-semibold">{summary.overall_savings_percentage}% saved</span>
-            </div>
-
-            <div className="flex flex-col gap-0.5 sm:gap-1 pt-2 md:pt-0 border-t border-white/10 md:border-t-0">
-              <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.annualSavings}</span>
-              <span className="text-2xl sm:text-4xl font-extrabold text-amber-300 tracking-tight">₹{summary.annual_savings.toFixed(0)}</span>
-              <span className="text-[10px] sm:text-[11px] text-amber-200/80 font-medium">per year</span>
-            </div>
+            {/* Visual Cost Comparison Bar */}
+            {summary.total_current_monthly > 0 && (
+              <div className="pt-4 border-t border-white/12 flex flex-col gap-2 text-[11px] num">
+                <div className="flex items-center justify-between text-emerald-100/80 font-medium">
+                  <span>Generic vs Branded monthly spend</span>
+                  <span className="text-emerald-300 font-bold">
+                    Paying {Math.max(1, Math.round((summary.total_optimized_monthly / summary.total_current_monthly) * 100))}% of branded MRP
+                  </span>
+                </div>
+                <div className="h-2.5 w-full rounded-full bg-white/15 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-emerald-400 transition-all duration-500"
+                    style={{
+                      width: `${Math.max(6, Math.round((summary.total_optimized_monthly / summary.total_current_monthly) * 100))}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Narrow Therapeutic Index (NTI) Safety Alert */}
