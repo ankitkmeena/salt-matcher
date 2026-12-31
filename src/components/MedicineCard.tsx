@@ -142,24 +142,13 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
 
       {/* Pricing & Actions Footer */}
       <div className="flex items-center justify-between gap-3 pt-4 mt-1 border-t border-[#f2f4ef]">
-        <div className="flex flex-col gap-1 min-w-0 num">
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-lg font-extrabold text-[#0f1713] tracking-tight leading-none">
-              ₹{currentMedicine.price_inr.toFixed(0)}
-            </span>
-            <span className="text-[11px] text-[#8c9790] font-medium truncate">
-              /{currentMedicine.package_size}s
-            </span>
-          </div>
-          {savingsInfo ? (
-            <span className="text-[11px] font-bold text-[#245238] leading-tight truncate">
-              Generic from ₹{savingsInfo.cheapestPrice.toFixed(0)}
-            </span>
-          ) : isJanAushadhi ? (
-            <span className="text-[11px] font-semibold text-[#245238] leading-tight">
-              Lowest govt rate
-            </span>
-          ) : null}
+        <div className="flex items-baseline gap-1.5 min-w-0 num">
+          <span className="text-lg font-extrabold text-[#0f1713] tracking-tight leading-none">
+            ₹{currentMedicine.price_inr.toFixed(0)}
+          </span>
+          <span className="text-[11px] text-[#8c9790] font-medium truncate">
+            /{currentMedicine.package_size}s
+          </span>
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">

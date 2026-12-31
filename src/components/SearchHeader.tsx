@@ -15,16 +15,6 @@ interface SearchHeaderProps {
   onToggleOnlyGenerics: () => void;
 }
 
-const POPULAR_QUERIES = [
-  'Augmentin 625',
-  'Glycomet-GP 2',
-  'Telma 40',
-  'Atorva 20',
-  'Pantocid 40',
-  'Thyronorm 50',
-  'Zerodol-SP',
-];
-
 export const SearchHeader: React.FC<SearchHeaderProps> = ({
   query,
   onQueryChange,
@@ -142,22 +132,8 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
           })}
         </div>
 
-        {/* Quick Suggestions or Active Filter Summary */}
-        {!hasActiveFilters ? (
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 text-xs">
-            <span className="text-[#8c9790] font-medium shrink-0 mr-1">Popular:</span>
-            {POPULAR_QUERIES.map((q) => (
-              <button
-                key={q}
-                type="button"
-                onClick={() => onQueryChange(q)}
-                className="px-3.5 py-1.5 rounded-full bg-[#eef0ea]/80 hover:bg-[#ebf4ee] text-[#3f4b44] hover:text-[#163825] font-medium transition-colors shrink-0 active:scale-95"
-              >
-                {q}
-              </button>
-            ))}
-          </div>
-        ) : (
+        {/* Active Filter Reset */}
+        {hasActiveFilters && (
           <div className="flex items-center gap-2.5 text-xs flex-wrap">
             {query.trim() && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-semibold bg-white text-[#0f1713] border border-[#edf0ea]">
@@ -174,9 +150,9 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
                 onCategorySelect('All');
                 if (onlyGenerics) onToggleOnlyGenerics();
               }}
-              className="font-bold text-rose-600 hover:text-rose-700 underline ml-1"
+              className="font-semibold text-[#5f6c64] hover:text-[#0f1713] underline ml-1"
             >
-              Reset filters
+              Reset
             </button>
           </div>
         )}

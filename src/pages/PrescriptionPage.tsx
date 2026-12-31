@@ -138,54 +138,25 @@ export const PrescriptionPage: React.FC = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-16 flex flex-col gap-9 sm:gap-14">
-      {/* Quiet Editorial Header */}
-      <div className="md:text-center max-w-2xl md:mx-auto flex flex-col md:items-center gap-3.5 sm:gap-4">
+      {/* Minimal Header */}
+      <div className="md:text-center max-w-xl md:mx-auto flex flex-col md:items-center gap-3">
         <h1 className="text-2xl sm:text-4xl font-bold text-[#0f1713] tracking-tight">
-          Prescription Molecule Scanner
+          Scan Prescription
         </h1>
-        <p className="text-[#5f6c64] text-sm sm:text-base leading-relaxed">
-          Upload your doctor&apos;s slip or paste text to match exact bioequivalent generic equivalents.
-        </p>
-
-        <div className="inline-flex items-center gap-2 text-xs text-[#5f6c64] bg-white px-3.5 py-1.5 rounded-full shadow-card border border-[#edf0ea] w-fit mt-1">
-          <Lock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-          <span>100% On-Device OCR • Photos never uploaded</span>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setAuditorModalOpen(true)}
-          className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition-all border border-amber-200/60 shadow-card w-full sm:w-auto active:scale-[0.98]"
-        >
-          <ReceiptText className="w-4 h-4 text-amber-700 shrink-0" />
-          <span>Audit Pharmacy Bill vs NPPA Caps</span>
-        </button>
-
-        {/* Visual 3-Step Flow Indicator */}
-        <div className="grid grid-cols-3 gap-3 w-full max-w-md mt-3">
-          {[
-            { num: '1', label: 'Capture Rx', active: true },
-            { num: '2', label: 'Match Salts', active: hasParsed },
-            { num: '3', label: 'Save Slip', active: addedAll },
-          ].map((step) => (
-            <div
-              key={step.num}
-              className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-full text-[11px] font-bold transition-colors border ${
-                step.active
-                  ? 'bg-[#ebf4ee] text-[#163825] border-[#dfeae2]'
-                  : 'bg-white text-[#8c9790] border-[#edf0ea]'
-              }`}
-            >
-              <span
-                className={`w-4 h-4 rounded-full text-[10px] font-black flex items-center justify-center ${
-                  step.active ? 'bg-[#163825] text-white' : 'bg-[#eef0ea] text-[#8c9790]'
-                }`}
-              >
-                {step.num}
-              </span>
-              <span className="truncate">{step.label}</span>
-            </div>
-          ))}
+        <div className="flex items-center gap-3 flex-wrap md:justify-center">
+          <span className="inline-flex items-center gap-1.5 text-xs text-[#5f6c64]">
+            <Lock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            On-device only
+          </span>
+          <span className="text-[#d5ddd2]">•</span>
+          <button
+            type="button"
+            onClick={() => setAuditorModalOpen(true)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#163825] hover:underline"
+          >
+            <ReceiptText className="w-3.5 h-3.5" />
+            <span>Audit bill</span>
+          </button>
         </div>
       </div>
 

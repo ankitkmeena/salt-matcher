@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Printer, Download, ShoppingBag, Trash2, Plus, Minus, ShieldCheck, AlertCircle, ArrowLeft, Share2, MapPin, ShieldAlert, BookmarkPlus, History } from 'lucide-react';
+import { Printer, Download, ShoppingBag, Trash2, Plus, Minus, ShieldCheck, AlertCircle, Share2, MapPin, ShieldAlert, BookmarkPlus, History } from 'lucide-react';
 import { useBasket } from '../context/BasketContext';
 import { SEED_MEDICINES } from '../data/seedData';
 import { calculateBasketSummary } from '../utils/matcher';
@@ -48,22 +48,10 @@ export const SavingsPage: React.FC = () => {
     <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-16 flex flex-col gap-9 sm:gap-14">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 print:hidden">
-        <div className="flex flex-col gap-2.5">
-          <Link
-            to="/medicines"
-            className="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 mb-1"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Medicine Catalog
-          </Link>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#163825] bg-[#ebf4ee] px-4 py-1.5 rounded-full border border-[#dfeae2] w-fit">
-            {t.familyLedger}
-          </span>
-          <h1 className="text-2xl sm:text-5xl font-bold text-[#0f1713] tracking-tight">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-2xl sm:text-4xl font-bold text-[#0f1713] tracking-tight">
             {t.slipTitle}
           </h1>
-          <p className="text-[#5f6c64] text-sm sm:text-base max-w-[56ch] leading-relaxed">
-            Review your monthly prescription costs versus verified Jan Aushadhi generic equivalents, and print a consultation slip for your doctor.
-          </p>
         </div>
 
         {basket.length > 0 && (
