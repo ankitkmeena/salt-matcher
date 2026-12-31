@@ -138,21 +138,21 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
           <button
             type="button"
             onClick={() => onAddToBasket(currentMedicine)}
-            className={`w-8 h-8 rounded-full transition-all flex items-center justify-center ${
+            className={`w-9 h-9 sm:w-8 sm:h-8 rounded-full transition-all flex items-center justify-center active:scale-90 ${
               isInBasket
                 ? 'bg-[#eef5f1] text-[#183b28]'
-                : 'bg-[#f4f4f2] text-slate-600 hover:text-[#183b28] hover:bg-[#eef5f1] active:scale-95'
+                : 'bg-[#f4f4f2] text-slate-600 hover:text-[#183b28] hover:bg-[#eef5f1]'
             }`}
             aria-label={`${t.addToBasket} ${currentMedicine.name}`}
             title={isInBasket ? t.inBasket : t.addToBasket}
           >
-            {isInBasket ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Plus className="w-3.5 h-3.5" />}
+            {isInBasket ? <Check className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-emerald-700" /> : <Plus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />}
           </button>
 
           <button
             type="button"
             onClick={() => onSelect(currentMedicine)}
-            className="inline-flex items-center gap-1 px-3 h-8 text-[11px] font-bold text-white bg-[#183b28] hover:bg-[#122e1f] active:scale-95 rounded-full transition-all"
+            className="inline-flex items-center gap-1 px-3.5 sm:px-3 h-9 sm:h-8 text-xs sm:text-[11px] font-bold text-white bg-[#183b28] hover:bg-[#122e1f] active:scale-95 rounded-full transition-all"
           >
             <span>{t.compare}</span>
             <ArrowRight className="w-3 h-3" />

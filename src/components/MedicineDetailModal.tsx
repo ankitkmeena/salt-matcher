@@ -20,11 +20,15 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
   if (!isOpen || !medicine) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div 
-        className="relative w-full max-w-2xl bg-white rounded-[32px] p-6 sm:p-8 shadow-2xl flex flex-col gap-6 max-h-[90vh] overflow-y-auto border border-slate-100"
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-900/55 backdrop-blur-xs"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-2xl bg-white rounded-t-[28px] sm:rounded-[32px] p-5 sm:p-8 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-8 shadow-2xl flex flex-col gap-5 max-h-[90dvh] overflow-y-auto overscroll-contain border border-slate-100 animate-sheet-up"
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="w-10 h-1 rounded-full bg-slate-200 mx-auto -mt-1 sm:hidden shrink-0" />
         {/* Top Header */}
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-1.5">
@@ -61,12 +65,12 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
         </div>
 
         {/* Pricing & Units Banner */}
-        <div className="p-5 rounded-2xl bg-[#183b28] text-white flex items-center justify-between">
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#183b28] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-col">
             <span className="text-xs text-emerald-200/80">Retail MRP</span>
-            <div className="text-2xl sm:text-3xl font-black text-white">
-              ₹{medicine.price_inr.toFixed(2)}
-              <span className="text-xs text-emerald-300 font-medium ml-2">
+            <div className="text-2xl sm:text-3xl font-black text-white flex items-baseline flex-wrap gap-x-2">
+              <span>₹{medicine.price_inr.toFixed(2)}</span>
+              <span className="text-xs text-emerald-300 font-medium">
                 /{medicine.package_size} {medicine.dosage_form}s (₹{medicine.price_per_unit.toFixed(2)}/unit)
               </span>
             </div>
@@ -75,10 +79,10 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
           <button
             type="button"
             onClick={() => onAddToBasket(medicine)}
-            className={`px-5 py-2.5 rounded-full font-bold text-xs transition-all ${
+            className={`w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-full font-bold text-xs transition-all active:scale-95 ${
               isInBasket
                 ? 'bg-emerald-400 text-slate-950'
-                : 'bg-white text-slate-900 hover:bg-emerald-50 active:scale-95'
+                : 'bg-white text-slate-900 hover:bg-emerald-50'
             }`}
           >
             {isInBasket ? '✓ Added to Slip' : '+ Add to Savings Slip'}

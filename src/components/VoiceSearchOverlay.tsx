@@ -26,13 +26,14 @@ export const VoiceSearchOverlay: React.FC<VoiceSearchOverlayProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="voice-search-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-900/55 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col items-center text-center gap-5 relative border border-slate-100"
+        className="w-full max-w-md bg-white rounded-t-[28px] sm:rounded-3xl p-6 pb-[calc(1.75rem+env(safe-area-inset-bottom))] sm:p-8 shadow-2xl flex flex-col items-center text-center gap-5 relative border border-slate-100 animate-sheet-up"
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="w-10 h-1 rounded-full bg-slate-200 mx-auto -mt-2 sm:hidden" />
         <button
           type="button"
           onClick={onClose}

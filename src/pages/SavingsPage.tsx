@@ -45,78 +45,78 @@ export const SavingsPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-16 flex flex-col gap-12 sm:gap-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-5 sm:py-16 flex flex-col gap-6 sm:gap-14">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 print:hidden">
-        <div className="flex flex-col gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 print:hidden">
+        <div className="flex flex-col gap-1.5 sm:gap-2">
           <Link
             to="/medicines"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 mb-1"
+            className="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 mb-1"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Medicine Catalog
           </Link>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#183b28] bg-[#eef5f1] px-4 py-1.5 rounded-full shadow-2xs w-fit">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-[#183b28] bg-[#eef5f1] px-3 sm:px-4 py-1 sm:py-1.5 rounded-full shadow-2xs w-fit">
             {t.familyLedger}
           </span>
-          <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-5xl font-bold text-slate-900 tracking-tight">
             {t.slipTitle}
           </h1>
-          <p className="text-slate-500 text-sm sm:text-base max-w-[56ch] leading-relaxed">
+          <p className="text-slate-500 text-xs sm:text-base max-w-[56ch] leading-relaxed">
             Review your monthly prescription costs versus verified Jan Aushadhi generic equivalents, and print a consultation slip for your doctor.
           </p>
         </div>
 
         {basket.length > 0 && (
-          <div className="flex items-center gap-3 shrink-0 flex-wrap">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 overflow-x-auto no-scrollbar sm:flex-wrap -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0">
+            <button
+              type="button"
+              onClick={handleDownloadPDF}
+              className="px-4 sm:px-6 py-2.5 rounded-full bg-[#183b28] hover:bg-[#122e1f] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 shrink-0 active:scale-95"
+            >
+              <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-300" />
+              {t.downloadPdf}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShareModalOpen(true)}
+              className="px-4 sm:px-5 py-2.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#183b28] text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 shrink-0 active:scale-95"
+            >
+              <Share2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#27583d]" />
+              {t.shareSavings}
+            </button>
             <button
               type="button"
               onClick={handleSaveSlip}
-              className="px-4 py-2.5 rounded-full bg-white hover:bg-slate-50 text-[#183b28] text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 border border-slate-200"
+              className="px-4 py-2.5 rounded-full bg-white hover:bg-slate-50 text-[#183b28] text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 border border-slate-200 shrink-0 active:scale-95"
               title="Save this prescription slip for later"
             >
-              <BookmarkPlus className="w-4 h-4 text-emerald-700" />
+              <BookmarkPlus className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700" />
               {savedSuccess ? 'Saved!' : t.saveSlip}
             </button>
             {savedSlips.length > 0 && (
               <button
                 type="button"
                 onClick={() => setHistoryOpen(!historyOpen)}
-                className="px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 active:scale-95"
               >
-                <History className="w-4 h-4 text-slate-500" />
+                <History className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-500" />
                 {t.savedSlips} ({savedSlips.length})
               </button>
             )}
             <button
               type="button"
-              onClick={clearBasket}
-              className="px-4 py-2.5 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-bold transition-colors"
-            >
-              {t.clearSlip}
-            </button>
-            <button
-              type="button"
-              onClick={() => setShareModalOpen(true)}
-              className="px-5 py-2.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#183b28] text-xs font-bold transition-all shadow-xs flex items-center gap-2"
-            >
-              <Share2 className="w-4 h-4 text-[#27583d]" />
-              {t.shareSavings}
-            </button>
-            <button
-              type="button"
               onClick={handlePrint}
-              className="px-5 py-2.5 rounded-full bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold transition-all shadow-xs flex items-center gap-2 border border-slate-200"
+              className="px-4 sm:px-5 py-2.5 rounded-full bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 border border-slate-200 shrink-0 active:scale-95"
             >
-              <Printer className="w-4 h-4 text-slate-600" />
+              <Printer className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-600" />
               {t.printSlip}
             </button>
             <button
               type="button"
-              onClick={handleDownloadPDF}
-              className="px-6 py-2.5 rounded-full bg-[#183b28] hover:bg-[#122e1f] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2"
+              onClick={clearBasket}
+              className="px-4 py-2.5 rounded-full bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-bold transition-colors shrink-0 active:scale-95"
             >
-              <Download className="w-4 h-4 text-emerald-300" />
-              {t.downloadPdf}
+              {t.clearSlip}
             </button>
           </div>
         )}
@@ -167,26 +167,26 @@ export const SavingsPage: React.FC = () => {
       )}
 
       {basket.length === 0 ? (
-        <div className="p-16 sm:p-24 rounded-[32px] bg-white shadow-[0_4px_30px_rgb(0,0,0,0.02)] text-center flex flex-col items-center justify-center gap-5">
-          <div className="w-20 h-20 rounded-3xl bg-[#f8f9fa] text-slate-400 flex items-center justify-center">
-            <ShoppingBag className="w-10 h-10" />
+        <div className="p-8 sm:p-20 rounded-3xl sm:rounded-[32px] bg-white shadow-[0_4px_30px_rgb(0,0,0,0.02)] border border-slate-100 text-center flex flex-col items-center justify-center gap-4 sm:gap-5">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl sm:rounded-3xl bg-[#eef5f1] text-[#183b28] flex items-center justify-center">
+            <ShoppingBag className="w-8 h-8 sm:w-10 sm:h-10" />
           </div>
-          <div className="flex flex-col gap-2 max-w-md">
-            <h3 className="text-2xl font-bold text-slate-900 tracking-tight">Your Savings Slip is Empty</h3>
-            <p className="text-sm text-slate-500 leading-relaxed">
+          <div className="flex flex-col gap-1.5 sm:gap-2 max-w-md">
+            <h3 className="text-lg sm:text-2xl font-bold text-slate-900 tracking-tight">Your Savings Slip is Empty</h3>
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
               Add your regular monthly medications from our catalog or paste an e-prescription to calculate your family&apos;s annual savings.
             </p>
           </div>
-          <div className="flex items-center gap-3 pt-2">
+          <div className="flex items-center gap-2.5 pt-1 w-full sm:w-auto justify-center">
             <Link
               to="/medicines"
-              className="px-6 py-3 rounded-full bg-[#183b28] text-white font-bold text-xs hover:bg-[#122e1f] transition-all"
+              className="flex-1 sm:flex-none px-5 sm:px-6 py-3 rounded-full bg-[#183b28] text-white font-bold text-xs hover:bg-[#122e1f] transition-all active:scale-95 text-center"
             >
               Browse Medicines
             </Link>
             <Link
               to="/prescription"
-              className="px-6 py-3 rounded-full bg-slate-100 text-slate-800 font-bold text-xs hover:bg-slate-200 transition-colors"
+              className="flex-1 sm:flex-none px-5 sm:px-6 py-3 rounded-full bg-slate-100 text-slate-800 font-bold text-xs hover:bg-slate-200 transition-colors active:scale-95 text-center"
             >
               Scan Prescription
             </Link>
@@ -206,29 +206,29 @@ export const SavingsPage: React.FC = () => {
           </div>
 
           {/* High-Impact Scandinavian Metrics Banner */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 p-8 sm:p-10 rounded-[32px] bg-[#183b28] text-white shadow-xl">
-            <div className="flex flex-col gap-1">
-              <span className="text-emerald-300/80 text-xs font-semibold uppercase tracking-wider">{t.currentSpend}</span>
-              <span className="text-3xl sm:text-4xl font-extrabold tracking-tight">₹{summary.total_current_monthly.toFixed(0)}</span>
-              <span className="text-[11px] text-emerald-200/60 font-medium">per month</span>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 p-5 sm:p-10 rounded-3xl sm:rounded-[32px] bg-[#183b28] text-white shadow-xl">
+            <div className="flex flex-col gap-0.5 sm:gap-1">
+              <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.currentSpend}</span>
+              <span className="text-2xl sm:text-4xl font-extrabold tracking-tight">₹{summary.total_current_monthly.toFixed(0)}</span>
+              <span className="text-[10px] sm:text-[11px] text-emerald-200/60 font-medium">per month</span>
             </div>
 
-            <div className="flex flex-col gap-1">
-              <span className="text-emerald-300/80 text-xs font-semibold uppercase tracking-wider">{t.genericSpend}</span>
-              <span className="text-3xl sm:text-4xl font-extrabold text-emerald-300 tracking-tight">₹{summary.total_optimized_monthly.toFixed(0)}</span>
-              <span className="text-[11px] text-emerald-200/60 font-medium">per month</span>
+            <div className="flex flex-col gap-0.5 sm:gap-1">
+              <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.genericSpend}</span>
+              <span className="text-2xl sm:text-4xl font-extrabold text-emerald-300 tracking-tight">₹{summary.total_optimized_monthly.toFixed(0)}</span>
+              <span className="text-[10px] sm:text-[11px] text-emerald-200/60 font-medium">per month</span>
             </div>
 
-            <div className="flex flex-col gap-1">
-              <span className="text-emerald-300/80 text-xs font-semibold uppercase tracking-wider">{t.monthlySavings}</span>
-              <span className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">₹{summary.monthly_savings.toFixed(0)}</span>
-              <span className="text-[11px] text-emerald-300 font-semibold">{summary.overall_savings_percentage}% saved</span>
+            <div className="flex flex-col gap-0.5 sm:gap-1 pt-2 md:pt-0 border-t border-white/10 md:border-t-0">
+              <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.monthlySavings}</span>
+              <span className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">₹{summary.monthly_savings.toFixed(0)}</span>
+              <span className="text-[10px] sm:text-[11px] text-emerald-300 font-semibold">{summary.overall_savings_percentage}% saved</span>
             </div>
 
-            <div className="flex flex-col gap-1">
-              <span className="text-emerald-300/80 text-xs font-semibold uppercase tracking-wider">{t.annualSavings}</span>
-              <span className="text-3xl sm:text-4xl font-extrabold text-amber-300 tracking-tight">₹{summary.annual_savings.toFixed(0)}</span>
-              <span className="text-[11px] text-amber-200/80 font-medium">per year</span>
+            <div className="flex flex-col gap-0.5 sm:gap-1 pt-2 md:pt-0 border-t border-white/10 md:border-t-0">
+              <span className="text-emerald-300/80 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">{t.annualSavings}</span>
+              <span className="text-2xl sm:text-4xl font-extrabold text-amber-300 tracking-tight">₹{summary.annual_savings.toFixed(0)}</span>
+              <span className="text-[10px] sm:text-[11px] text-amber-200/80 font-medium">per year</span>
             </div>
           </div>
 
@@ -299,58 +299,58 @@ export const SavingsPage: React.FC = () => {
           )}
 
           {/* Detailed Item List */}
-          <div className="p-8 sm:p-10 rounded-[32px] bg-white shadow-[0_4px_30px_rgb(0,0,0,0.02)] flex flex-col gap-8">
-            <h3 className="text-xl font-bold text-slate-900 tracking-tight">
-              Medication Comparison & Strip Quantities
+          <div className="p-5 sm:p-10 rounded-3xl sm:rounded-[32px] bg-white shadow-[0_4px_30px_rgb(0,0,0,0.02)] border border-slate-100 flex flex-col gap-5 sm:gap-8">
+            <h3 className="text-base sm:text-xl font-bold text-slate-900 tracking-tight">
+              Medication Comparison &amp; Strip Quantities
             </h3>
 
             <div className="flex flex-col divide-y divide-slate-100">
               {summary.breakdown.map((row) => (
-                <div key={row.medicine.id} className="py-6 first:pt-0 last:pb-0 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div key={row.medicine.id} className="py-5 first:pt-0 last:pb-0 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
                   {/* Left: Medicine Details */}
-                  <div className="flex flex-col gap-2 max-w-xl">
+                  <div className="flex flex-col gap-1.5 sm:gap-2 max-w-xl">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="font-bold text-slate-900 text-base">{row.medicine.name}</h4>
-                      <span className="text-xs text-slate-400 font-medium">({row.medicine.manufacturer})</span>
+                      <h4 className="font-bold text-slate-900 text-sm sm:text-base">{row.medicine.name}</h4>
+                      <span className="text-[11px] sm:text-xs text-slate-400 font-medium">({row.medicine.manufacturer})</span>
                       {row.is_nti && (
                         <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
                           NTI Caution
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-500 font-mono">{row.medicine.composition_summary}</p>
+                    <p className="text-[11px] sm:text-xs text-slate-500 font-mono">{row.medicine.composition_summary}</p>
 
                     {/* Generic equivalent box */}
-                    <div className="mt-1 p-3 rounded-2xl bg-[#eef5f1] flex items-center justify-between text-xs text-emerald-900">
-                      <div className="flex items-center gap-2">
+                    <div className="mt-1 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-[#eef5f1] flex items-center justify-between gap-2 text-xs text-emerald-900">
+                      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                         <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
-                        <span className="font-semibold">Substituted with: {row.alternative.name}</span>
+                        <span className="font-semibold truncate">{row.alternative.name}</span>
                       </div>
-                      <span className="text-emerald-700 font-bold">
-                        ₹{row.alternative.price_inr.toFixed(2)} / pack
+                      <span className="text-emerald-700 font-bold shrink-0">
+                        ₹{row.alternative.price_inr.toFixed(0)}/pack
                       </span>
                     </div>
                   </div>
 
                   {/* Right: Quantity & Costs */}
-                  <div className="flex items-center justify-between md:justify-end gap-8 shrink-0">
+                  <div className="flex items-center justify-between md:justify-end gap-3 sm:gap-8 shrink-0">
                     {/* Quantity controls */}
-                    <div className="flex items-center gap-2.5 print:hidden">
+                    <div className="flex items-center gap-2 print:hidden">
                       <button
                         type="button"
                         onClick={() => updateStrips(row.medicine.id, -1)}
-                        className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors"
+                        className="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors active:scale-90"
                         title="Decrease strips per month"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="text-xs font-bold text-slate-900 w-12 text-center">
-                        {row.strips_per_month} strip{row.strips_per_month === 1 ? '' : 's'}/mo
+                      <span className="text-xs font-bold text-slate-900 w-14 text-center">
+                        {row.strips_per_month} /mo
                       </span>
                       <button
                         type="button"
                         onClick={() => updateStrips(row.medicine.id, 1)}
-                        className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors"
+                        className="w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors active:scale-90"
                         title="Increase strips per month"
                       >
                         <Plus className="w-3.5 h-3.5" />
@@ -358,8 +358,8 @@ export const SavingsPage: React.FC = () => {
                     </div>
 
                     {/* Price & Savings */}
-                    <div className="flex flex-col text-right min-w-[120px]">
-                      <div className="flex items-baseline justify-end gap-2">
+                    <div className="flex flex-col text-right min-w-[96px] sm:min-w-[120px]">
+                      <div className="flex items-baseline justify-end gap-1.5 sm:gap-2">
                         <span className="text-xs text-slate-400 line-through font-semibold">
                           ₹{row.current_cost.toFixed(0)}
                         </span>
@@ -376,7 +376,7 @@ export const SavingsPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => removeItem(row.medicine.id)}
-                      className="text-slate-300 hover:text-rose-500 transition-colors p-2 print:hidden"
+                      className="text-slate-300 hover:text-rose-500 transition-colors p-2 print:hidden active:scale-90"
                       title="Remove from slip"
                     >
                       <Trash2 className="w-4 h-4" />

@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router-dom';
 import { SearchHeader } from '../components/SearchHeader';
 import { MedicineCard } from '../components/MedicineCard';
 import { Pagination } from '../components/Pagination';
-import { AlternativeModal } from '../components/AlternativeModal';
 import { SEED_MEDICINES } from '../data/seedData';
 import { searchMedicines } from '../utils/matcher';
 import { Sparkles } from 'lucide-react';
@@ -44,9 +43,7 @@ export const MedicinesPage: React.FC = () => {
   const {
     addToBasket,
     isInBasket,
-    selectedComparison,
     openComparison,
-    closeComparison,
   } = useBasket();
 
   // Sync state when URL params change
@@ -130,7 +127,7 @@ export const MedicinesPage: React.FC = () => {
   }, [filteredMedicines, validatedPage]);
 
   return (
-    <div className="flex flex-col gap-6 sm:gap-8 pb-20">
+    <div className="flex flex-col gap-4 sm:gap-7 pb-8 sm:pb-20">
       {/* Search Header */}
       <SearchHeader
         query={query}
@@ -213,14 +210,6 @@ export const MedicinesPage: React.FC = () => {
           </>
         )}
       </section>
-
-      {/* Alternative Modal */}
-      <AlternativeModal
-        comparison={selectedComparison}
-        isOpen={selectedComparison !== null}
-        onClose={closeComparison}
-        onAddToBasket={addToBasket}
-      />
     </div>
   );
 };

@@ -95,11 +95,11 @@ export const BatchAddModal: React.FC<BatchAddModalProps> = ({ isOpen, onClose })
       role="dialog"
       aria-modal="true"
       aria-labelledby="batch-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-5 bg-slate-900/55 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl max-h-[92vh] bg-white rounded-[32px] shadow-2xl flex flex-col overflow-hidden border border-slate-100"
+        className="w-full max-w-3xl max-h-[92dvh] bg-white rounded-t-[28px] sm:rounded-[32px] shadow-2xl flex flex-col overflow-hidden border border-slate-100 animate-sheet-up pb-safe sm:pb-0"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

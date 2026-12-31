@@ -116,13 +116,13 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
             </div>
 
             {/* Dropdown Filters Container */}
-            <div className="flex items-center gap-2 self-end sm:self-center shrink-0 w-full sm:w-auto justify-end pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+            <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-start sm:justify-end pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-100 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
               {/* Category Dropdown Popover */}
-              <div className="relative" ref={dropdownRef}>
+              <div className="relative shrink-0" ref={dropdownRef}>
                 <button
                   type="button"
                   onClick={() => setIsCategoryOpen((prev) => !prev)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl sm:rounded-full text-xs font-semibold border transition-all ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all active:scale-95 ${
                     selectedCategory !== 'All'
                       ? 'bg-[#183b28] text-white border-[#183b28] shadow-xs'
                       : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/90'
@@ -140,7 +140,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
                 {/* Dropdown Menu List */}
                 {isCategoryOpen && (
                   <div
-                    className="absolute right-0 mt-2 w-56 sm:w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-40 animate-in fade-in zoom-in-95 duration-100"
+                    className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-56 sm:w-64 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 z-40 animate-in fade-in zoom-in-95 duration-100"
                     role="listbox"
                   >
                     <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
@@ -159,7 +159,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
                               onCategorySelect(cat);
                               setIsCategoryOpen(false);
                             }}
-                            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors text-left ${
+                            className={`w-full flex items-center justify-between px-3 py-2.5 sm:py-2 rounded-xl text-xs font-medium transition-colors text-left ${
                               isSelected
                                 ? 'bg-[#eef5f1] text-[#183b28] font-bold'
                                 : 'text-slate-700 hover:bg-slate-50'
@@ -179,7 +179,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
               <button
                 type="button"
                 onClick={onToggleOnlyGenerics}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl sm:rounded-full text-xs font-bold transition-all border shrink-0 ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all border shrink-0 active:scale-95 ${
                   onlyGenerics
                     ? 'bg-[#183b28] text-white border-[#183b28] shadow-xs'
                     : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200/90'
@@ -193,7 +193,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setIsBatchModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl sm:rounded-full text-xs font-bold transition-all border shrink-0 bg-emerald-50 hover:bg-emerald-100 text-[#183b28] border-emerald-200/60 shadow-2xs active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-all border shrink-0 bg-emerald-50 hover:bg-emerald-100 text-[#183b28] border-emerald-200/60 shadow-2xs active:scale-95"
                 title="Paste multi-medicine prescription list"
               >
                 <ListPlus className="w-3.5 h-3.5 text-emerald-700" />
@@ -203,14 +203,14 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
           </div>
 
           {/* Clean Dismissible Filter Chips & Quick Suggestions Row */}
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-2 text-xs">
+          <div className="mt-2.5 flex items-center gap-2 text-xs overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-2 pb-1">
             {hasActiveFilters ? (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-slate-400 text-[11px] font-medium">Active:</span>
+              <div className="flex items-center gap-1.5 shrink-0 sm:flex-wrap">
+                <span className="text-slate-400 text-[11px] font-medium shrink-0">Active:</span>
 
                 {selectedCategory !== 'All' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#eef5f1] text-[#183b28] border border-[#d2e7db]">
-                    <span>Category: {selectedCategory}</span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#eef5f1] text-[#183b28] border border-[#d2e7db] shrink-0">
+                    <span>{selectedCategory}</span>
                     <button
                       type="button"
                       onClick={() => onCategorySelect('All')}
@@ -223,7 +223,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
                 )}
 
                 {onlyGenerics && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#eef5f1] text-[#183b28] border border-[#d2e7db]">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#eef5f1] text-[#183b28] border border-[#d2e7db] shrink-0">
                     <span>Generics Only</span>
                     <button
                       type="button"
@@ -237,7 +237,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
                 )}
 
                 {query.trim() && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
                     <span>&ldquo;{query}&rdquo;</span>
                     <button
                       type="button"
@@ -257,20 +257,20 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
                     onCategorySelect('All');
                     if (onlyGenerics) onToggleOnlyGenerics();
                   }}
-                  className="text-[11px] font-semibold text-rose-600 hover:text-rose-700 underline ml-1 transition-colors"
+                  className="text-[11px] font-semibold text-rose-600 hover:text-rose-700 underline ml-1 transition-colors shrink-0"
                 >
                   Clear all
                 </button>
               </div>
             ) : (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-slate-400 text-[11px] font-medium">Quick search:</span>
+              <div className="flex items-center gap-1.5 shrink-0 sm:flex-wrap">
+                <span className="text-slate-400 text-[11px] font-medium shrink-0">Quick:</span>
                 {POPULAR_QUERIES.map((q) => (
                   <button
                     key={q}
                     type="button"
                     onClick={() => onQueryChange(q)}
-                    className="px-2.5 py-1 rounded-full bg-white hover:bg-[#eef5f1] hover:text-[#183b28] text-slate-600 font-medium transition-colors border border-slate-200/80 text-[11px] shadow-2xs"
+                    className="px-3 py-1 rounded-full bg-white hover:bg-[#eef5f1] hover:text-[#183b28] text-slate-600 font-medium transition-colors border border-slate-200/80 text-[11px] shadow-2xs shrink-0 active:scale-95"
                   >
                     {q}
                   </button>

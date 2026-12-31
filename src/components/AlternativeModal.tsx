@@ -58,11 +58,16 @@ export const AlternativeModal: React.FC<AlternativeModalProps> = ({
       ref={dialogRef}
       onCancel={onClose}
       onClick={handleBackdropClick}
-      className="backdrop:bg-slate-900/45 backdrop:backdrop-blur-xs p-0 rounded-3xl max-w-2xl w-[94vw] bg-white shadow-2xl outline-none overflow-hidden my-auto mx-auto border border-slate-100"
+      className="backdrop:bg-slate-900/50 backdrop:backdrop-blur-xs p-0 rounded-t-[28px] sm:rounded-3xl max-w-2xl w-full sm:w-[94vw] max-h-[92dvh] bg-white shadow-2xl outline-none overflow-hidden mt-auto mb-0 sm:my-auto mx-auto border border-slate-100 animate-sheet-up"
       aria-labelledby="comparison-modal-title"
     >
+      {/* Mobile grab handle */}
+      <div className="sm:hidden pt-2.5 pb-0.5 flex justify-center bg-white">
+        <div className="w-10 h-1 rounded-full bg-slate-200" />
+      </div>
+
       {/* Minimal Header */}
-      <div className="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4 bg-white">
+      <div className="px-5 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 flex items-center justify-between gap-4 bg-white">
         <div className="flex flex-col gap-1 min-w-0">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#183b28] bg-[#eef5f1] px-2.5 py-0.5 rounded-full truncate">
@@ -78,7 +83,7 @@ export const AlternativeModal: React.FC<AlternativeModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="p-2 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-full transition-colors shrink-0"
+          className="p-2 text-slate-400 hover:text-slate-800 bg-slate-100/80 hover:bg-slate-200 rounded-full transition-colors shrink-0 active:scale-95"
           aria-label="Close comparison window"
         >
           <X className="w-4 h-4" />
@@ -86,7 +91,7 @@ export const AlternativeModal: React.FC<AlternativeModalProps> = ({
       </div>
 
       {/* Scrollable Body */}
-      <div className="p-5 sm:p-6 max-h-[80vh] overflow-y-auto flex flex-col gap-5">
+      <div className="p-4 sm:p-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-6 max-h-[78dvh] overflow-y-auto flex flex-col gap-4 sm:gap-5 overscroll-contain">
         {/* Compact NTI Warning Banner if applicable */}
         {nti_alert && (
           <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200/70 text-amber-950 flex items-start gap-2.5 text-xs">

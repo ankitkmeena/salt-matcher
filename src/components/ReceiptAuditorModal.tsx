@@ -40,11 +40,15 @@ export const ReceiptAuditorModal: React.FC<ReceiptAuditorModalProps> = ({ isOpen
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div 
-        className="relative w-full max-w-2xl bg-white rounded-[32px] p-6 sm:p-8 shadow-2xl flex flex-col gap-6 max-h-[90vh] overflow-y-auto border border-slate-100"
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-900/55 backdrop-blur-xs"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-2xl bg-white rounded-t-[28px] sm:rounded-[32px] p-5 sm:p-8 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:pb-8 shadow-2xl flex flex-col gap-5 max-h-[90dvh] overflow-y-auto overscroll-contain border border-slate-100 animate-sheet-up"
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="w-10 h-1 rounded-full bg-slate-200 mx-auto -mt-1 sm:hidden shrink-0" />
         {/* Header */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">

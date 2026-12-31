@@ -7,6 +7,8 @@
     scrollbar-gutter: stable;
     scroll-behavior: smooth;
     background-color: #f8f9fa;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     background-color: #f8f9fa;
@@ -14,12 +16,72 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
   }
   h1, h2, h3, h4 {
     text-wrap: balance;
   }
   p {
     text-wrap: pretty;
+  }
+  button, a, [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* Native bottom-sheet & page entry animations */
+@keyframes sheet-up {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0.6;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-page-enter {
+  animation: page-fade 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* In standalone PWA mode, prevent accidental chrome text selection on nav UI */
+@media (display-mode: standalone) {
+  header, nav {
+    user-select: none;
+    -webkit-user-select: none;
   }
 }
 
