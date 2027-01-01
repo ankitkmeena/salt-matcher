@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Medicine } from '../types/medicine';
 import { ShieldCheck, ShieldAlert, Clock, Thermometer, Utensils, Info, X, Check, Plus } from 'lucide-react';
 
@@ -17,10 +18,30 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
   onAddToBasket,
   isInBasket = false,
 }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen || !medicine) return null;
 
-  return (
+  return createPortal(
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={medicine.name}
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-[#0f1713]/55 backdrop-blur-xs"
       onClick={onClose}
     >
@@ -165,6 +186,7 @@ export const MedicineDetailModal: React.FC<MedicineDetailModalProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
