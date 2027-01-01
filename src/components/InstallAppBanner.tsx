@@ -38,7 +38,7 @@ export const InstallAppBanner: React.FC = () => {
       {updateAvailable && (
         <div
           role="status"
-          className="fixed top-[calc(3.75rem+env(safe-area-inset-top))] md:top-[4.25rem] right-4 z-40 px-4 py-2.5 rounded-2xl bg-[#183b28] text-white text-xs font-semibold shadow-xl flex items-center gap-3"
+          className="fixed top-[calc(3.75rem+env(safe-area-inset-top))] md:top-[4.25rem] right-4 z-40 px-4 py-2.5 rounded-2xl bg-[#10b981] text-white text-xs font-semibold shadow-xl flex items-center gap-3"
         >
           <span>{lang === 'hi' ? 'नया अपडेट तैयार है' : 'New version ready'}</span>
           <button
@@ -163,7 +163,7 @@ export const InstallAppBanner: React.FC = () => {
             <button
               type="button"
               onClick={() => setIosGuideOpen(false)}
-              className="w-full py-3 rounded-full bg-[#183b28] text-white font-bold text-xs active:scale-[0.98] transition-transform"
+              className="w-full py-3 rounded-full bg-[#10b981] text-white font-bold text-xs active:scale-[0.98] transition-transform"
             >
               {lang === 'hi' ? 'समझ गया' : 'Got it'}
             </button>

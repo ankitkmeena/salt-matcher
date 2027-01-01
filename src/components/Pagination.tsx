@@ -90,7 +90,7 @@ export const Pagination: React.FC<PaginationProps> = ({
                 aria-current={isActive ? 'page' : undefined}
                 className={`w-9 h-9 rounded-full text-xs font-bold transition-all flex items-center justify-center ${
                   isActive
-                    ? 'bg-[#183b28] text-white shadow-xs scale-105'
+                    ? 'bg-[#10b981] text-white shadow-xs scale-105'
                     : 'bg-white hover:bg-slate-100 text-slate-700 shadow-2xs border border-slate-200/60'
                 }`}
               >

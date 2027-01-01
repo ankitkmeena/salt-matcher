@@ -48,7 +48,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
     <section className="pt-6 sm:pt-9 pb-2">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-5 sm:gap-6">
         {/* Search Input & Action Toolbar */}
-        <div className="bg-white rounded-2xl p-2 sm:p-2.5 shadow-card border border-[#edf0ea] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 focus-within:border-[#163825]/35 focus-within:ring-4 focus-within:ring-[#163825]/5 transition-all">
+        <div className="bg-white rounded-2xl p-2 sm:p-2.5 shadow-card border border-[#edf0ea] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 focus-within:border-[#10b981]/35 focus-within:ring-4 focus-within:ring-[#163825]/5 transition-all">
           <div className="relative flex-1 flex items-center pl-3.5 pr-2 gap-2">
             <Search className="w-4 h-4 text-[#5f6c64] shrink-0 pointer-events-none" />
             <input
@@ -91,7 +91,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
               onClick={onToggleOnlyGenerics}
               className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all border active:scale-95 ${
                 onlyGenerics
-                  ? 'bg-[#163825] text-white border-[#163825]'
+                  ? 'bg-[#10b981] text-white border-[#10b981]'
                   : 'bg-[#f5f6f2] hover:bg-[#ebf4ee] text-[#0f1713] border-transparent'
               }`}
             >
@@ -122,8 +122,8 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
                 onClick={() => onCategorySelect(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold transition-all shrink-0 active:scale-95 ${
                   isSelected
-                    ? 'bg-[#163825] text-white shadow-xs'
-                    : 'bg-white text-[#5f6c64] border border-[#edf0ea] hover:border-[#163825]/25 hover:text-[#163825]'
+                    ? 'bg-[#10b981] text-white shadow-xs'
+                    : 'bg-white text-[#5f6c64] border border-[#edf0ea] hover:border-[#10b981]/25 hover:text-[#163825]'
                 }`}
               >
                 {cat === 'All' ? (lang === 'hi' ? 'सभी' : 'All') : cat}

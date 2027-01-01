@@ -112,7 +112,7 @@ export const HomePage: React.FC = () => {
             onSubmit={handleSearchSubmit}
             className={`bg-white rounded-2xl p-2 border transition-all flex items-center gap-2 ${
               searchFocused
-                ? 'border-[#163825]/35 shadow-[0_12px_36px_rgba(22,56,37,0.1)] ring-4 ring-[#163825]/5'
+                ? 'border-[#10b981]/35 shadow-[0_12px_36px_rgba(22,56,37,0.1)] ring-4 ring-[#163825]/5'
                 : 'border-[#edf0ea] shadow-card'
             }`}
           >
@@ -158,7 +158,7 @@ export const HomePage: React.FC = () => {
 
             <button
               type="submit"
-              className="bg-[#163825] hover:bg-[#0f281a] text-white px-5 h-10 rounded-xl text-xs font-bold transition-all active:scale-95 shrink-0"
+              className="bg-[#10b981] hover:bg-[#059669] text-white px-5 h-10 rounded-xl text-xs font-bold transition-all active:scale-95 shrink-0"
             >
               {lang === 'hi' ? 'खोजें' : 'Go'}
             </button>
@@ -201,7 +201,7 @@ export const HomePage: React.FC = () => {
         <div className="flex items-center justify-center flex-wrap gap-3">
           <Link
             to="/prescription"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#edf0ea] shadow-card text-xs font-semibold text-[#0f1713] hover:border-[#163825]/25 transition-all active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#edf0ea] shadow-card text-xs font-semibold text-[#0f1713] hover:border-[#10b981]/25 transition-all active:scale-95"
           >
             <ScanLine className="w-3.5 h-3.5 text-[#163825]" />
             <span>{lang === 'hi' ? 'पर्चा स्कैन' : 'Scan Rx'}</span>
@@ -210,7 +210,7 @@ export const HomePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsBatchModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#edf0ea] shadow-card text-xs font-semibold text-[#0f1713] hover:border-[#163825]/25 transition-all active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#edf0ea] shadow-card text-xs font-semibold text-[#0f1713] hover:border-[#10b981]/25 transition-all active:scale-95"
           >
             <ListPlus className="w-3.5 h-3.5 text-[#163825]" />
             <span>{lang === 'hi' ? 'बैच सूची' : 'Batch'}</span>
@@ -219,7 +219,7 @@ export const HomePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsAuditorOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#edf0ea] shadow-card text-xs font-semibold text-[#0f1713] hover:border-[#163825]/25 transition-all active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#edf0ea] shadow-card text-xs font-semibold text-[#0f1713] hover:border-[#10b981]/25 transition-all active:scale-95"
           >
             <ReceiptText className="w-3.5 h-3.5 text-[#163825]" />
             <span>{lang === 'hi' ? 'बिल जांच' : 'Audit Bill'}</span>
@@ -227,7 +227,7 @@ export const HomePage: React.FC = () => {
 
           <Link
             to="/stores"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#edf0ea] shadow-card text-xs font-semibold text-[#0f1713] hover:border-[#163825]/25 transition-all active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#edf0ea] shadow-card text-xs font-semibold text-[#0f1713] hover:border-[#10b981]/25 transition-all active:scale-95"
           >
             <MapPin className="w-3.5 h-3.5 text-[#163825]" />
             <span>{lang === 'hi' ? 'केंद्र' : 'Stores'}</span>

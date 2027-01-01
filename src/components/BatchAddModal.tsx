@@ -103,7 +103,7 @@ export const BatchAddModal: React.FC<BatchAddModalProps> = ({ isOpen, onClose })
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 sm:px-8 py-5 bg-[#183b28] text-white flex items-center justify-between shrink-0">
+        <div className="px-6 sm:px-8 py-5 bg-[#10b981] text-white flex items-center justify-between shrink-0">
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
               <span className="px-3 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-white backdrop-blur-xs flex items-center gap-1">
@@ -270,7 +270,7 @@ export const BatchAddModal: React.FC<BatchAddModalProps> = ({ isOpen, onClose })
               <button
                 type="button"
                 onClick={handleAddAllGenerics}
-                className="flex-1 sm:flex-none py-2.5 px-6 rounded-full text-xs font-bold text-white bg-[#183b28] hover:bg-[#122e1f] transition-all shadow-md active:scale-95 flex items-center justify-center gap-1.5"
+                className="flex-1 sm:flex-none py-2.5 px-6 rounded-full text-xs font-bold text-white bg-[#10b981] hover:bg-[#059669] transition-all shadow-md active:scale-95 flex items-center justify-center gap-1.5"
               >
                 <Sparkles className="w-4 h-4 text-emerald-300" />
                 <span>

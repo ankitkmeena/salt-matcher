@@ -216,7 +216,7 @@ export const StoresPage: React.FC = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder={t.pincodePlaceholder}
-            className="w-full pl-11 sm:pl-12 pr-4 py-3.5 rounded-2xl bg-[#f5f6f2] border border-transparent focus:border-[#163825]/30 focus:bg-white text-[#0f1713] text-sm font-medium outline-none transition-all"
+            className="w-full pl-11 sm:pl-12 pr-4 py-3.5 rounded-2xl bg-[#f5f6f2] border border-transparent focus:border-[#10b981]/30 focus:bg-white text-[#0f1713] text-sm font-medium outline-none transition-all"
           />
         </div>
 
@@ -225,7 +225,7 @@ export const StoresPage: React.FC = () => {
           <select
             value={selectedState}
             onChange={(e) => setSelectedState(e.target.value)}
-            className="flex-1 md:flex-none px-4 py-3.5 rounded-2xl bg-[#f5f6f2] border border-transparent focus:border-[#163825]/30 text-[#0f1713] text-xs font-bold outline-none cursor-pointer min-w-0 md:min-w-[160px]"
+            className="flex-1 md:flex-none px-4 py-3.5 rounded-2xl bg-[#f5f6f2] border border-transparent focus:border-[#10b981]/30 text-[#0f1713] text-xs font-bold outline-none cursor-pointer min-w-0 md:min-w-[160px]"
           >
             {ALL_INDIAN_STATES.map((st) => (
               <option key={st} value={st}>
@@ -237,7 +237,7 @@ export const StoresPage: React.FC = () => {
           <button
             type="button"
             onClick={handleUseLocation}
-            className="px-5 py-3.5 rounded-2xl bg-[#163825] hover:bg-[#0f281a] text-white text-xs font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap active:scale-95 shadow-sm shrink-0"
+            className="px-5 py-3.5 rounded-2xl bg-[#10b981] hover:bg-[#059669] text-white text-xs font-bold transition-all flex items-center justify-center gap-2 whitespace-nowrap active:scale-95 shadow-sm shrink-0"
           >
             <Navigation className="w-3.5 h-3.5 text-emerald-300" />
             {t.nearMe}
@@ -363,7 +363,7 @@ export const StoresPage: React.FC = () => {
                       href={mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full py-2.5 px-4 rounded-xl bg-[#183b28] hover:bg-[#122e1f] text-white text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-xs"
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-xs"
                     >
                       <Navigation className="w-3.5 h-3.5 text-emerald-300" />
                       {t.getDirections}

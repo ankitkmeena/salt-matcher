@@ -59,7 +59,7 @@ export const SavingsPage: React.FC = () => {
             <button
               type="button"
               onClick={handleDownloadPDF}
-              className="px-4 sm:px-6 py-2.5 rounded-full bg-[#183b28] hover:bg-[#122e1f] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 shrink-0 active:scale-95"
+              className="px-4 sm:px-6 py-2.5 rounded-full bg-[#10b981] hover:bg-[#059669] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 shrink-0 active:scale-95"
             >
               <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-300" />
               {t.downloadPdf}
@@ -168,7 +168,7 @@ export const SavingsPage: React.FC = () => {
           <div className="flex items-center gap-2.5 pt-1 w-full sm:w-auto justify-center">
             <Link
               to="/medicines"
-              className="flex-1 sm:flex-none px-5 sm:px-6 py-3 rounded-full bg-[#183b28] text-white font-bold text-xs hover:bg-[#122e1f] transition-all active:scale-95 text-center"
+              className="flex-1 sm:flex-none px-5 sm:px-6 py-3 rounded-full bg-[#10b981] text-white font-bold text-xs hover:bg-[#122e1f] transition-all active:scale-95 text-center"
             >
               Browse Medicines
             </Link>
@@ -410,7 +410,7 @@ export const SavingsPage: React.FC = () => {
 
             <Link
               to="/stores"
-              className="px-6 py-3 rounded-full bg-[#183b28] hover:bg-[#122e1f] text-white text-xs font-bold transition-all shadow-sm flex items-center gap-2 whitespace-nowrap shrink-0"
+              className="px-6 py-3 rounded-full bg-[#10b981] hover:bg-[#059669] text-white text-xs font-bold transition-all shadow-sm flex items-center gap-2 whitespace-nowrap shrink-0"
             >
               <MapPin className="w-4 h-4 text-emerald-300" />
               Locate Jan Aushadhi Kendras

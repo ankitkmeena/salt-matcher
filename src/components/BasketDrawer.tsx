@@ -71,7 +71,7 @@ export const BasketDrawer: React.FC<BasketDrawerProps> = ({
         aria-labelledby="basket-modal-title"
       >
         {/* Header */}
-        <div className="px-8 py-6 bg-[#183b28] text-white flex items-center justify-between">
+        <div className="px-8 py-6 bg-[#10b981] text-white flex items-center justify-between">
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center font-black text-sm text-emerald-200">
               Rx
@@ -123,7 +123,7 @@ export const BasketDrawer: React.FC<BasketDrawerProps> = ({
           ) : (
             <>
               {/* Grand Total Savings Callout Banner */}
-              <div className="p-8 sm:p-9 rounded-[32px] bg-[#183b28] text-white shadow-xl shadow-[#183b28]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="p-8 sm:p-9 rounded-[32px] bg-[#10b981] text-white shadow-xl shadow-[#183b28]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div className="flex flex-col gap-1.5">
                   <span className="text-[10px] uppercase tracking-widest font-extrabold text-emerald-200">
                     Total Household Impact
@@ -268,7 +268,7 @@ export const BasketDrawer: React.FC<BasketDrawerProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#183b28] hover:bg-[#0f271a] active:scale-95 text-white font-bold text-xs sm:text-sm shadow-md shadow-[#183b28]/15 transition-all min-h-[44px]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#10b981] hover:bg-[#059669] active:scale-95 text-white font-bold text-xs sm:text-sm shadow-md shadow-[#183b28]/15 transition-all min-h-[44px]"
                 >
                   <span>Continue Browsing</span>
                   <ArrowRight className="w-4 h-4" />

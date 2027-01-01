@@ -67,12 +67,12 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
               {currentMedicine.therapeutic_category || currentMedicine.dosage_form}
             </span>
             {isJanAushadhi ? (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ebf4ee] text-[#163825] shrink-0">
-                <CheckCircle2 className="w-2.5 h-2.5 text-[#245238]" /> Jan Aushadhi
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ecfdf5] text-[#047857] shrink-0">
+                <CheckCircle2 className="w-2.5 h-2.5 text-[#10b981]" /> Jan Aushadhi
               </span>
             ) : savingsInfo ? (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ebf4ee] text-[#163825] num shrink-0">
-                <TrendingDown className="w-2.5 h-2.5" /> -{savingsInfo.pct}%
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#d1fae5] text-[#065f46] num shrink-0">
+                <TrendingDown className="w-2.5 h-2.5 text-[#059669]" /> -{savingsInfo.pct}%
               </span>
             ) : null}
             {currentMedicine.is_nti === 1 && (
@@ -127,7 +127,7 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
                   onClick={() => handleSwitchStrength(st)}
                   className={`px-2.5 py-1 rounded-full text-[10px] font-semibold transition-all num ${
                     isCurrent
-                      ? 'bg-[#163825] text-white'
+                      ? 'bg-[#10b981] text-white'
                       : 'bg-[#f5f6f2] text-[#5f6c64] hover:bg-[#ebf4ee] hover:text-[#163825]'
                   }`}
                   title={`Switch to ${st}`}
@@ -169,7 +169,7 @@ export const MedicineCard: React.FC<MedicineCardProps> = ({
           <button
             type="button"
             onClick={() => onSelect(currentMedicine)}
-            className="inline-flex items-center gap-1 px-3.5 sm:px-3 h-9 sm:h-8 text-xs sm:text-[11px] font-bold text-white bg-[#163825] hover:bg-[#0f281a] active:scale-95 rounded-full transition-all"
+            className="inline-flex items-center gap-1 px-3.5 sm:px-3 h-9 sm:h-8 text-xs sm:text-[11px] font-bold text-white bg-[#10b981] hover:bg-[#059669] active:scale-95 rounded-full transition-all shadow-xs"
           >
             <span>{t.compare}</span>
             <ArrowRight className="w-3 h-3" />

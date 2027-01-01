@@ -64,7 +64,7 @@ export const BottomNav: React.FC = () => {
                   className={`-mt-5 w-12 h-12 rounded-2xl flex items-center justify-center shadow-[0_8px_20px_rgba(22,56,37,0.3)] transition-all active:scale-90 ${
                     tab.isActive
                       ? 'bg-[#0f281a] text-emerald-300 ring-4 ring-[#ebf4ee]'
-                      : 'bg-[#163825] text-white'
+                      : 'bg-[#10b981] text-white'
                   }`}
                 >
                   <Icon className="w-5 h-5" strokeWidth={2.2} />

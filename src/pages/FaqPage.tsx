@@ -74,7 +74,7 @@ export const FaqPage: React.FC = () => {
         </p>
 
         {/* Search input */}
-        <div className="w-full max-w-xl mt-2 bg-white rounded-2xl p-2 pl-4 pr-3 shadow-card border border-[#e0e5dd] flex items-center gap-2.5 focus-within:border-[#163825]/40 focus-within:ring-4 focus-within:ring-[#163825]/5">
+        <div className="w-full max-w-xl mt-2 bg-white rounded-2xl p-2 pl-4 pr-3 shadow-card border border-[#e0e5dd] flex items-center gap-2.5 focus-within:border-[#10b981]/40 focus-within:ring-4 focus-within:ring-[#163825]/5">
           <Search className="w-4 h-4 text-[#5f6c64] shrink-0" />
           <input
             type="search"
@@ -94,7 +94,7 @@ export const FaqPage: React.FC = () => {
               onClick={() => setSelectedCategory(cat)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all shrink-0 active:scale-95 ${
                 selectedCategory === cat
-                  ? 'bg-[#163825] text-white shadow-xs'
+                  ? 'bg-[#10b981] text-white shadow-xs'
                   : 'bg-white hover:bg-[#ebf4ee] text-[#5f6c64] border border-[#e6eae3]'
               }`}
             >
@@ -180,7 +180,7 @@ export const FaqPage: React.FC = () => {
         <h4 className="font-bold text-slate-900 text-lg">Have a specific prescription slip?</h4>
         <Link
           to="/prescription"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#183b28] text-white text-xs font-bold hover:bg-[#122e1f] transition-all"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#10b981] text-white text-xs font-bold hover:bg-[#122e1f] transition-all"
         >
           Try the Prescription Parser <ArrowRight className="w-4 h-4" />
         </Link>

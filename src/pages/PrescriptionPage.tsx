@@ -271,7 +271,7 @@ export const PrescriptionPage: React.FC = () => {
                     </div>
                     <div className="w-full h-1.5 rounded-full bg-emerald-100 overflow-hidden">
                       <div
-                        className="h-full bg-[#183b28] transition-all duration-300"
+                        className="h-full bg-[#10b981] transition-all duration-300"
                         style={{ width: `${ocrProgress?.progress || 10}%` }}
                       />
                     </div>
@@ -321,7 +321,7 @@ export const PrescriptionPage: React.FC = () => {
                   type="button"
                   onClick={() => handleParse()}
                   disabled={!text.trim() || isOcrProcessing}
-                  className="w-full py-3 rounded-full bg-[#183b28] hover:bg-[#122e1f] disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-xs transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-full bg-[#10b981] hover:bg-[#059669] disabled:bg-slate-200 disabled:text-slate-400 text-white font-bold text-xs transition-all flex items-center justify-center gap-2"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
                   Extract & Match Formulations
@@ -426,7 +426,7 @@ export const PrescriptionPage: React.FC = () => {
                   type="button"
                   onClick={handleAddAll}
                   disabled={addedAll}
-                  className="w-full py-3 rounded-full bg-[#183b28] hover:bg-[#122e1f] disabled:bg-[#eef5f1] disabled:text-[#183b28] text-white font-bold text-xs transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-full bg-[#10b981] hover:bg-[#059669] disabled:bg-[#eef5f1] disabled:text-[#183b28] text-white font-bold text-xs transition-all flex items-center justify-center gap-2"
                 >
                   {addedAll ? (
                     <>

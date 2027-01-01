@@ -87,7 +87,7 @@ export const PrescriptionParserModal: React.FC<PrescriptionParserModalProps> = (
       aria-labelledby="parser-modal-title"
     >
       {/* Header */}
-      <div className="px-8 py-6 bg-[#183b28] text-white flex items-center justify-between">
+      <div className="px-8 py-6 bg-[#10b981] text-white flex items-center justify-between">
         <div className="flex items-center gap-3">
           <FileText className="w-5 h-5 text-emerald-200" />
           <h2 id="parser-modal-title" className="text-xl font-bold tracking-tight">
@@ -170,7 +170,7 @@ export const PrescriptionParserModal: React.FC<PrescriptionParserModalProps> = (
             <button
               type="button"
               onClick={handleImport}
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#183b28] hover:bg-[#0f271a] active:scale-95 text-white font-bold text-sm shadow-md shadow-[#183b28]/15 transition-all min-h-[44px]"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#10b981] hover:bg-[#059669] active:scale-95 text-white font-bold text-sm shadow-md shadow-[#183b28]/15 transition-all min-h-[44px]"
             >
               <PlusCircle className="w-4 h-4" />
               <span>Import All to Rx Savings Basket</span>

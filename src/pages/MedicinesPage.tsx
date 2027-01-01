@@ -206,7 +206,7 @@ export const MedicinesPage: React.FC = () => {
                 setCurrentPage(1);
                 setSearchParams({});
               }}
-              className="mt-2 text-xs font-bold text-white bg-[#163825] hover:bg-[#0f281a] px-6 py-3 rounded-full transition-colors"
+              className="mt-2 text-xs font-bold text-white bg-[#10b981] hover:bg-[#059669] px-6 py-3 rounded-full transition-colors"
             >
               {t.resetFilters}
             </button>

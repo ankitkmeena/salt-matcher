@@ -160,7 +160,7 @@ export const AlternativeModal: React.FC<AlternativeModalProps> = ({
             <div className="flex flex-col gap-1.5">
               <div className="h-1.5 rounded-full bg-[#e2e7df] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-[#163825] transition-all duration-500"
+                  className="h-full rounded-full bg-[#10b981] transition-all duration-500"
                   style={{ width: `${genericBarWidth}%` }}
                 />
               </div>
@@ -173,7 +173,7 @@ export const AlternativeModal: React.FC<AlternativeModalProps> = ({
             {/* Savings Summary + CTA (No Yearly Savings) */}
             <div className="flex items-center justify-between gap-3 pt-1 border-t border-[#e6eae3]">
               <div className="flex flex-col num">
-                <span className="text-xs font-extrabold text-[#163825]">
+                <span className="text-xs font-extrabold text-[#047857]">
                   {lang === 'hi'
                     ? `₹${unitSavings.toFixed(2)}/यूनिट की बचत`
                     : `Save ₹${unitSavings.toFixed(2)}/unit`}
@@ -194,7 +194,7 @@ export const AlternativeModal: React.FC<AlternativeModalProps> = ({
                   );
                   onClose();
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#163825] hover:bg-[#0f281a] text-white font-bold text-xs rounded-full active:scale-95 transition-all shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs rounded-full active:scale-95 transition-all shrink-0 shadow-xs"
               >
                 <BookmarkPlus className="w-3.5 h-3.5" />
                 <span>{lang === 'hi' ? 'बचत ट्रैक करें' : 'Track Savings'}</span>
@@ -218,7 +218,7 @@ export const AlternativeModal: React.FC<AlternativeModalProps> = ({
                 onAddToBasket(target);
                 onClose();
               }}
-              className="px-4 py-2 rounded-full bg-[#163825] hover:bg-[#0f281a] text-white text-xs font-bold shrink-0 active:scale-95 transition-all"
+              className="px-4 py-2 rounded-full bg-[#10b981] hover:bg-[#059669] text-white text-xs font-bold shrink-0 active:scale-95 transition-all"
             >
               + {lang === 'hi' ? 'जोड़ें' : 'Add'}
             </button>
@@ -264,7 +264,7 @@ export const AlternativeModal: React.FC<AlternativeModalProps> = ({
                           {alt.medicine.name}
                         </span>
                         {isJan && (
-                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#163825] text-white shrink-0">
+                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#10b981] text-white shrink-0">
                             <CheckCircle2 className="w-2.5 h-2.5 text-emerald-300" /> Jan Aushadhi
                           </span>
                         )}
@@ -306,7 +306,7 @@ export const AlternativeModal: React.FC<AlternativeModalProps> = ({
                           );
                           onClose();
                         }}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] font-bold text-[#163825] bg-[#f5f6f2] hover:bg-[#163825] hover:text-white rounded-full transition-colors active:scale-95"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] font-bold text-[#163825] bg-[#f5f6f2] hover:bg-[#059669] hover:text-white rounded-full transition-colors active:scale-95"
                         title={alt.percentage_savings > 0 ? 'Track savings in slip' : 'Add to slip'}
                       >
                         <Plus className="w-3 h-3" />

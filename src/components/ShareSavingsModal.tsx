@@ -64,7 +64,7 @@ https://salt-matcher.pages.dev/medicines`;
         </div>
 
         {/* Visual Shareable Card (Ready for Screenshot or Direct WhatsApp Copy) */}
-        <div className="rounded-[24px] bg-[#183b28] text-white p-6 sm:p-7 flex flex-col gap-5 shadow-[0_15px_40px_rgba(24,59,40,0.25)] relative overflow-hidden">
+        <div className="rounded-[24px] bg-[#10b981] text-white p-6 sm:p-7 flex flex-col gap-5 shadow-[0_15px_40px_rgba(24,59,40,0.25)] relative overflow-hidden">
           {/* Subtle decorative circles */}
           <div className="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-emerald-500/10 blur-xl pointer-events-none" />
           <div className="absolute -bottom-10 -left-10 w-36 h-36 rounded-full bg-emerald-400/10 blur-xl pointer-events-none" />

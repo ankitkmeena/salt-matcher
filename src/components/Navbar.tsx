@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ basket, onOpenBasket, onOpenPars
             <button
               type="button"
               onClick={onOpenBasket}
-              className="relative inline-flex items-center gap-2.5 px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#183b28] hover:bg-[#0f271a] active:scale-95 rounded-full shadow-md shadow-[#183b28]/15 transition-all min-h-[44px]"
+              className="relative inline-flex items-center gap-2.5 px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-[#10b981] hover:bg-[#059669] active:scale-95 rounded-full shadow-md shadow-[#183b28]/15 transition-all min-h-[44px]"
               aria-label={`View monthly prescription basket, ${totalItems} items`}
             >
               <ShoppingBag className="w-4 h-4 text-emerald-200" />

@@ -21,6 +21,9 @@ export default {
           ink: '#0f1713',
           muted: '#5f6c64',
           amber: '#fef3c7',
+          accent: '#10b981',
+          accentDark: '#059669',
+          accentSoft: '#ecfdf5',
         },
       },
       fontFamily: {

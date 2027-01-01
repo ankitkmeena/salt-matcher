@@ -188,7 +188,7 @@ export const Navbar: React.FC = () => {
             {/* Desktop Slip Button (mobile uses BottomNav) */}
             <Link
               to="/savings"
-              className="hidden md:flex items-center gap-2 bg-[#183b28] hover:bg-[#122e1f] text-white px-4 py-1.5 rounded-full text-xs font-bold tracking-tight transition-all active:scale-95 h-9"
+              className="hidden md:flex items-center gap-2 bg-[#10b981] hover:bg-[#059669] text-white px-4 py-1.5 rounded-full text-xs font-bold tracking-tight transition-all active:scale-95 h-9"
               title="Open Savings Slip"
             >
               <ShoppingBag className="w-3.5 h-3.5 text-emerald-300" />
@@ -279,7 +279,7 @@ export const Navbar: React.FC = () => {
                     setMoreSheetOpen(false);
                     await promptInstall();
                   }}
-                  className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#183b28] text-white text-left active:scale-[0.99] transition-transform mt-1"
+                  className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#10b981] text-white text-left active:scale-[0.99] transition-transform mt-1"
                 >
                   <div className="w-10 h-10 rounded-xl bg-emerald-400/20 flex items-center justify-center text-emerald-300 shrink-0">
                     <Download className="w-5 h-5" />

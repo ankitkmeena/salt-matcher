@@ -96,7 +96,7 @@ export const ReceiptAuditorModal: React.FC<ReceiptAuditorModalProps> = ({ isOpen
             type="button"
             onClick={handleAudit}
             disabled={isProcessing || !inputText.trim()}
-            className="w-full py-3 px-5 rounded-full bg-[#183b28] hover:bg-[#122e1f] text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-3 px-5 rounded-full bg-[#10b981] hover:bg-[#059669] text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {isProcessing ? 'Analyzing Receipt OCR...' : 'Audit Receipt Against DPCO Ceilings'}
             <ArrowRight className="w-3.5 h-3.5" />

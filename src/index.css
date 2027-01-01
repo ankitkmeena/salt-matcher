@@ -107,9 +107,9 @@
 /* Refined botanical surface sheen for hero cards */
 .bg-botanical {
   background:
-    radial-gradient(120% 100% at 100% 0%, rgba(110, 231, 183, 0.16) 0%, rgba(110, 231, 183, 0) 52%),
-    radial-gradient(90% 90% at 0% 100%, rgba(47, 111, 75, 0.38) 0%, rgba(47, 111, 75, 0) 55%),
-    linear-gradient(145deg, #163825 0%, #0f281a 100%);
+    radial-gradient(120% 100% at 100% 0%, rgba(16, 185, 129, 0.34) 0%, rgba(16, 185, 129, 0) 56%),
+    radial-gradient(90% 90% at 0% 100%, rgba(52, 211, 153, 0.24) 0%, rgba(52, 211, 153, 0) 58%),
+    linear-gradient(145deg, #065f46 0%, #163825 100%);
 }
 
 /* In standalone PWA mode, prevent accidental chrome text selection on nav UI */

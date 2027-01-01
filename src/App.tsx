@@ -79,7 +79,7 @@ const AppLayout: React.FC = () => {
         >
           <Link
             to="/savings"
-            className="flex items-center gap-3.5 p-2 pl-3 pr-5 bg-[#0f281a]/95 backdrop-blur-md text-white rounded-full shadow-float border border-white/10 hover:bg-[#163825] active:scale-95 transition-all min-h-[52px]"
+            className="flex items-center gap-3.5 p-2 pl-3 pr-5 bg-[#0f281a]/95 backdrop-blur-md text-white rounded-full shadow-float border border-white/10 hover:bg-[#059669] active:scale-95 transition-all min-h-[52px]"
           >
             <div className="w-8 h-8 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center font-black text-xs num">
               {totalItemsCount}
