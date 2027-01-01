@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Database, Cloud, GitBranch, ArrowUpRight } from 'lucide-react';
+import { Database, Cloud, GitBranch, ArrowUpRight } from 'lucide-react';
+import { SaltMatchLogo } from '../SaltMatchLogo';
 
 export const Footer: React.FC = () => {
   return (
@@ -10,7 +11,7 @@ export const Footer: React.FC = () => {
         <div className="p-3.5 rounded-2xl bg-white border border-slate-200/70 text-[11px] text-slate-500 leading-relaxed flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 font-bold text-slate-700">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#183b28]" />
+              <SaltMatchLogo className="w-4 h-4 rounded-sm shrink-0" />
               SaltMatch PWA
             </span>
             <div className="flex items-center gap-3 text-[11px] font-semibold text-[#183b28]">
@@ -32,9 +33,7 @@ export const Footer: React.FC = () => {
             {/* Brand Info */}
             <div className="md:col-span-2 flex flex-col gap-4 max-w-md">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-2xl bg-[#183b28] flex items-center justify-center text-emerald-300">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
+                <SaltMatchLogo className="w-9 h-9 shrink-0" />
                 <span className="font-bold text-xl tracking-tight text-white">SaltMatch</span>
               </div>
               <p className="text-slate-400 text-sm leading-relaxed">

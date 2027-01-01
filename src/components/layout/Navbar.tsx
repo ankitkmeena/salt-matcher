@@ -17,6 +17,7 @@ import {
 import { useBasket } from '../../context/BasketContext';
 import { useTranslation } from '../../utils/i18n';
 import { usePwaInstall } from '../../utils/usePwaInstall';
+import { SaltMatchLogo } from '../SaltMatchLogo';
 
 export const Navbar: React.FC = () => {
   const { totalItemsCount } = useBasket();
@@ -85,9 +86,7 @@ export const Navbar: React.FC = () => {
                 to="/"
                 className="flex items-center gap-2.5 group cursor-pointer transition-opacity hover:opacity-85 shrink-0"
               >
-                <div className="w-8 h-8 rounded-xl bg-[#163825] flex items-center justify-center text-emerald-300 shadow-xs">
-                  <ShieldCheck className="w-4 h-4" />
-                </div>
+                <SaltMatchLogo className="w-8 h-8 shadow-xs rounded-xl shrink-0" />
                 <span className="font-bold tracking-tight text-[#0f1713] text-base">
                   {mobilePageTitle ? (
                     <>
