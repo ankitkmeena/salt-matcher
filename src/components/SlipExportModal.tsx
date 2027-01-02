@@ -63,7 +63,7 @@ export const SlipExportModal: React.FC<SlipExportModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-6xl max-h-[94dvh] lg:max-h-[90vh] bg-[#f5f6f2] rounded-t-[28px] lg:rounded-[32px] shadow-2xl overflow-hidden flex flex-col animate-sheet-up print:shadow-none print:rounded-none print:max-h-none print:overflow-visible print:bg-white"
+        className="w-full max-w-6xl max-h-[94dvh] lg:max-h-[90vh] bg-[#f5f6f2] rounded-t-[28px] lg:rounded-[32px] shadow-2xl overflow-hidden flex flex-col animate-sheet-up print:static print:transform-none print:animate-none print:shadow-none print:rounded-none print:max-h-none print:overflow-visible print:bg-white"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}

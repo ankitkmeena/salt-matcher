@@ -164,8 +164,8 @@ export const PrintableSlipPreview: React.FC<PrintableSlipPreviewProps> = ({
       )}
 
       {/* Medications Comparison Table */}
-      <div className="border border-[#e4e8e0] rounded-xl overflow-hidden">
-        <table className="w-full text-left border-collapse text-[11px]">
+      <div className="border border-[#e4e8e0] rounded-xl overflow-x-auto print:overflow-visible">
+        <table className="w-full min-w-[560px] print:min-w-0 text-left border-collapse text-[11px]">
           <thead>
             <tr className="bg-slate-100 text-slate-700 border-b border-[#e4e8e0] print-exact">
               <th className="py-2.5 px-3 font-bold uppercase tracking-wider text-[9px] w-[26%]">

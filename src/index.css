@@ -9,6 +9,7 @@
     background-color: #f5f6f2;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
   body {
     background-color: #f5f6f2;
@@ -19,6 +20,7 @@
     -moz-osx-font-smoothing: grayscale;
     min-height: 100dvh;
     overscroll-behavior-y: none;
+    overflow-x: clip;
   }
   h1, h2, h3, h4 {
     text-wrap: balance;
@@ -145,7 +147,24 @@
 @media print {
   html,
   body {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
     background: white !important;
+  }
+  header,
+  footer,
+  nav,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  .animate-sheet-up,
+  .animate-page-enter {
+    animation: none !important;
+    transform: none !important;
   }
   body * {
     visibility: hidden;
@@ -159,8 +178,8 @@
     left: 0;
     top: 0;
     width: 100%;
-    margin: 0;
-    padding: 0;
+    margin: 0 !important;
+    padding: 0 !important;
     background: white !important;
     color: #0f1713 !important;
     box-shadow: none !important;
@@ -169,8 +188,5 @@
   .print-exact {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-  }
-  .no-print {
-    display: none !important;
   }
 }

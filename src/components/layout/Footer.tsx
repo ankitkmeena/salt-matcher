@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Database, Cloud, GitBranch, ArrowUpRight } from 'lucide-react';
+import { Database, Cloud, GitBranch, ArrowUpRight, Monitor, Smartphone } from 'lucide-react';
 import { SaltMatchLogo } from '../SaltMatchLogo';
+import { useViewMode } from '../../utils/useViewMode';
 
 export const Footer: React.FC = () => {
+  const { viewMode, toggleViewMode } = useViewMode();
+
   return (
     <>
       {/* Compact mobile legal notice (app-like feel above bottom tab bar) */}
@@ -15,6 +18,21 @@ export const Footer: React.FC = () => {
               SaltMatch PWA
             </span>
             <div className="flex items-center gap-3 text-[11px] font-semibold text-[#183b28]">
+              <button
+                type="button"
+                onClick={toggleViewMode}
+                className="inline-flex items-center gap-1 text-[#183b28] hover:underline"
+              >
+                {viewMode === 'desktop' ? (
+                  <>
+                    <Smartphone className="w-3 h-3" /> Mobile
+                  </>
+                ) : (
+                  <>
+                    <Monitor className="w-3 h-3" /> PC View
+                  </>
+                )}
+              </button>
               <Link to="/pricing">Pricing</Link>
               <Link to="/education">Science</Link>
               <Link to="/faq">FAQ</Link>

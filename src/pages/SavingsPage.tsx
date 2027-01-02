@@ -46,7 +46,7 @@ export const SavingsPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-16 flex flex-col gap-9 sm:gap-14">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-16 flex flex-col gap-9 sm:gap-14 print:p-0 print:m-0 print:gap-0">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 print:hidden">
         <div className="flex flex-col gap-2">

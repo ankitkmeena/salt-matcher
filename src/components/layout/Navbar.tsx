@@ -14,10 +14,13 @@ import {
   MoreHorizontal,
   Download,
   Tag,
+  Monitor,
+  Smartphone,
 } from 'lucide-react';
 import { useBasket } from '../../context/BasketContext';
 import { useTranslation } from '../../utils/i18n';
 import { usePwaInstall } from '../../utils/usePwaInstall';
+import { useViewMode } from '../../utils/useViewMode';
 import { SaltMatchLogo } from '../SaltMatchLogo';
 
 export const Navbar: React.FC = () => {
@@ -27,6 +30,7 @@ export const Navbar: React.FC = () => {
   const exploreRef = useRef<HTMLDivElement>(null);
   const { lang, t, setLanguage } = useTranslation();
   const { canInstallNative, promptInstall } = usePwaInstall();
+  const { viewMode, toggleViewMode } = useViewMode();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -195,6 +199,26 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
+              onClick={toggleViewMode}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 text-[11px] sm:text-xs font-semibold transition-all border border-slate-200/70 h-8 sm:h-9 active:scale-95"
+              title={viewMode === 'desktop' ? 'Switch to Mobile View' : 'Switch to Desktop View'}
+              aria-label={viewMode === 'desktop' ? 'Switch to Mobile View' : 'Switch to Desktop View'}
+            >
+              {viewMode === 'desktop' ? (
+                <>
+                  <Smartphone className="w-3.5 h-3.5 text-[#183b28]" />
+                  <span className="hidden lg:inline">{lang === 'hi' ? 'मोबाइल' : 'Mobile'}</span>
+                </>
+              ) : (
+                <>
+                  <Monitor className="w-3.5 h-3.5 text-[#183b28]" />
+                  <span className="hidden lg:inline">{lang === 'hi' ? 'PC' : 'PC View'}</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={toggleLanguage}
               className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 text-slate-700 text-[11px] sm:text-xs font-semibold transition-all border border-slate-200/70 h-8 sm:h-9 active:scale-95"
               title="Switch Language / भाषा बदलें"
@@ -295,6 +319,43 @@ export const Navbar: React.FC = () => {
                   </Link>
                 );
               })}
+
+              <button
+                type="button"
+                onClick={() => {
+                  toggleViewMode();
+                  setMoreSheetOpen(false);
+                }}
+                className="flex items-center gap-3.5 p-3.5 rounded-2xl bg-[#f8f9fa] text-slate-800 text-left active:scale-[0.99] transition-colors"
+              >
+                <div className="w-10 h-10 rounded-xl bg-white shadow-2xs flex items-center justify-center text-[#183b28] shrink-0">
+                  {viewMode === 'desktop' ? (
+                    <Smartphone className="w-5 h-5" />
+                  ) : (
+                    <Monitor className="w-5 h-5" />
+                  )}
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="text-sm font-bold">
+                    {viewMode === 'desktop'
+                      ? lang === 'hi'
+                        ? 'मोबाइल व्यू पर जाएँ'
+                        : 'Switch to Mobile View'
+                      : lang === 'hi'
+                      ? 'डेस्कटॉप (PC) व्यू पर जाएँ'
+                      : 'Switch to Desktop View'}
+                  </span>
+                  <span className="text-[11px] text-slate-500 truncate">
+                    {viewMode === 'desktop'
+                      ? lang === 'hi'
+                        ? 'अभी डेस्कटॉप (1280px) मोड चालू है'
+                        : 'Currently using Desktop (1280px) layout'
+                      : lang === 'hi'
+                      ? 'अभी मोबाइल स्क्रीन-फ़िट मोड चालू है'
+                      : 'Currently using Mobile screen-fit layout'}
+                  </span>
+                </div>
+              </button>
 
               {canInstallNative && (
                 <button
