@@ -4,8 +4,8 @@ import { Printer, Download, ShoppingBag, Trash2, Plus, Minus, ShieldCheck, Alert
 import { useBasket } from '../context/BasketContext';
 import { SEED_MEDICINES } from '../data/seedData';
 import { calculateBasketSummary } from '../utils/matcher';
-import { generateTransitionSlipPDF } from '../utils/pdfGenerator';
 import { ShareSavingsModal } from '../components/ShareSavingsModal';
+import { SlipExportModal } from '../components/SlipExportModal';
 import { checkDrugInteractions, DetectedInteraction } from '../utils/ddiService';
 import { useTranslation } from '../utils/i18n';
 
@@ -13,6 +13,7 @@ export const SavingsPage: React.FC = () => {
   const { t } = useTranslation();
   const { basket, updateStrips, removeItem, clearBasket, savedSlips, saveCurrentSlip, loadSavedSlip, deleteSavedSlip } = useBasket();
   const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [exportModalOpen, setExportModalOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
 
@@ -37,11 +38,11 @@ export const SavingsPage: React.FC = () => {
   }, [summary]);
 
   const handlePrint = () => {
-    window.print();
+    setExportModalOpen(true);
   };
 
   const handleDownloadPDF = () => {
-    generateTransitionSlipPDF(summary);
+    setExportModalOpen(true);
   };
 
   return (
@@ -422,6 +423,14 @@ export const SavingsPage: React.FC = () => {
             summary={summary}
             isOpen={shareModalOpen}
             onClose={() => setShareModalOpen(false)}
+          />
+
+          {/* Print & PDF Slip Preview Modal */}
+          <SlipExportModal
+            isOpen={exportModalOpen}
+            onClose={() => setExportModalOpen(false)}
+            summary={summary}
+            ddiAlerts={ddiAlerts}
           />
         </div>
       )}

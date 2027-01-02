@@ -137,7 +137,16 @@
 }
 
 /* Print layout optimizations */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
 @media print {
+  html,
+  body {
+    background: white !important;
+  }
   body * {
     visibility: hidden;
   }
@@ -151,9 +160,15 @@
     top: 0;
     width: 100%;
     margin: 0;
-    padding: 32px;
+    padding: 0;
     background: white !important;
-    color: black !important;
+    color: #0f1713 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .print-exact {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   .no-print {
     display: none !important;
