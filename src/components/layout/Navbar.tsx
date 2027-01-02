@@ -13,6 +13,7 @@ import {
   HelpCircle,
   MoreHorizontal,
   Download,
+  Tag,
 } from 'lucide-react';
 import { useBasket } from '../../context/BasketContext';
 import { useTranslation } from '../../utils/i18n';
@@ -59,12 +60,16 @@ export const Navbar: React.FC = () => {
     '/prescription': lang === 'hi' ? 'पर्चा स्कैनर' : 'Scan Rx',
     '/savings': lang === 'hi' ? 'बचत पर्ची' : 'Savings Slip',
     '/stores': lang === 'hi' ? 'जन औषधि केंद्र' : 'Kendras',
+    '/pricing': lang === 'hi' ? 'प्लान व कीमत' : 'Pricing',
     '/education': lang === 'hi' ? 'जेनेरिक विज्ञान' : 'Bioequivalence',
     '/faq': lang === 'hi' ? 'सवाल-जवाब' : 'FAQ',
   };
 
   const mobilePageTitle = mobilePageTitleMap[location.pathname];
-  const isSecondaryRoute = location.pathname === '/education' || location.pathname === '/faq';
+  const isSecondaryRoute =
+    location.pathname === '/education' ||
+    location.pathname === '/faq' ||
+    location.pathname === '/pricing';
 
   return (
     <>
@@ -119,6 +124,19 @@ export const Navbar: React.FC = () => {
                 }
               >
                 {t.searchSalts}
+              </NavLink>
+
+              <NavLink
+                to="/pricing"
+                className={({ isActive }) =>
+                  `px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                    isActive
+                      ? 'bg-white text-slate-900 shadow-2xs font-bold'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+                  }`
+                }
+              >
+                {t.pricing}
               </NavLink>
 
               {/* Explore Dropdown for secondary tools */}
@@ -247,6 +265,12 @@ export const Navbar: React.FC = () => {
 
             <div className="grid grid-cols-1 gap-1.5 pt-1">
               {[
+                {
+                  label: lang === 'hi' ? 'प्लान व कीमत' : 'Pricing & Plans',
+                  path: '/pricing',
+                  icon: Tag,
+                  desc: lang === 'hi' ? 'परिवारों के लिए ₹0 · क्लिनिक व सपोर्टर' : '₹0 for families · Supporter & clinic plans',
+                },
                 { label: t.bioequivalence, path: '/education', icon: BookOpen, desc: lang === 'hi' ? 'जेनेरिक और ब्रांडेड दवा समानता' : 'How generic bioequivalence works' },
                 { label: t.faq, path: '/faq', icon: HelpCircle, desc: lang === 'hi' ? 'सामान्य सवाल व सुरक्षा जानकारी' : 'Safety, NTI rules & common questions' },
               ].map((item) => {

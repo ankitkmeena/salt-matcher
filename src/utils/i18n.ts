@@ -16,6 +16,7 @@ export const TRANSLATIONS = {
     findKendras: 'Find Kendras',
     bioequivalence: 'Bioequivalence',
     faq: 'FAQ',
+    pricing: 'Pricing',
     scanRx: 'Scan Rx',
 
     // Hero & Home
@@ -103,6 +104,7 @@ export const TRANSLATIONS = {
     findKendras: 'जन औषधि केंद्र खोजें',
     bioequivalence: 'जेनेरिक विज्ञान',
     faq: 'अक्सर पूछे जाने वाले सवाल',
+    pricing: 'प्लान व कीमत',
     scanRx: 'पर्चा स्कैन करें',
 
     // Hero & Home

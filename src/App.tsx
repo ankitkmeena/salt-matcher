@@ -13,6 +13,7 @@ import { SavingsPage } from './pages/SavingsPage';
 import { EducationPage } from './pages/EducationPage';
 import { FaqPage } from './pages/FaqPage';
 import { StoresPage } from './pages/StoresPage';
+import { PricingPage } from './pages/PricingPage';
 import { AlternativeModal } from './components/AlternativeModal';
 import { ShoppingBag, CheckCircle2, ArrowRight } from 'lucide-react';
 
@@ -40,6 +41,7 @@ const AppLayout: React.FC = () => {
           <Route path="/prescription" element={<PrescriptionPage />} />
           <Route path="/savings" element={<SavingsPage />} />
           <Route path="/stores" element={<StoresPage />} />
+          <Route path="/pricing" element={<PricingPage />} />
           <Route path="/education" element={<EducationPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />

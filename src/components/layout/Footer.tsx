@@ -15,6 +15,7 @@ export const Footer: React.FC = () => {
               SaltMatch PWA
             </span>
             <div className="flex items-center gap-3 text-[11px] font-semibold text-[#183b28]">
+              <Link to="/pricing">Pricing</Link>
               <Link to="/education">Science</Link>
               <Link to="/faq">FAQ</Link>
             </div>
@@ -71,6 +72,11 @@ export const Footer: React.FC = () => {
                 <li>
                   <Link to="/savings" className="hover:text-emerald-300 transition-colors">
                     Family Savings Slip
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/pricing" className="hover:text-emerald-300 transition-colors">
+                    Pricing &amp; Plans
                   </Link>
                 </li>
                 <li>
