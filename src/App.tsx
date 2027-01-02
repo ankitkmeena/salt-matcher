@@ -5,6 +5,7 @@ import { BottomNav } from './components/layout/BottomNav';
 import { Footer } from './components/layout/Footer';
 import { ScrollToTop } from './components/layout/ScrollToTop';
 import { InstallAppBanner } from './components/InstallAppBanner';
+import { DesktopSiteHintBanner } from './components/DesktopSiteHintBanner';
 import { BasketProvider, useBasket } from './context/BasketContext';
 import { HomePage } from './pages/HomePage';
 import { MedicinesPage } from './pages/MedicinesPage';
@@ -29,6 +30,9 @@ const AppLayout: React.FC = () => {
 
       {/* Top App Bar (compact on mobile, clean header on desktop) */}
       <Navbar />
+
+      {/* Hint when Chrome Desktop site is enabled on a phone */}
+      <DesktopSiteHintBanner />
 
       {/* Offline pill, update toast & install banner */}
       <InstallAppBanner />

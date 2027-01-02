@@ -37,3 +37,12 @@ test('Navbar and Footer expose Mobile / Desktop view toggle', () => {
   assert.match(footer, /useViewMode/);
   assert.match(footer, /toggleViewMode/);
 });
+
+test('DesktopSiteHintBanner detects phone in desktop mode and is mounted in App.tsx', () => {
+  const banner = readRepoFile('src/components/DesktopSiteHintBanner.tsx');
+  const app = readRepoFile('src/App.tsx');
+
+  assert.match(banner, /window\.screen\.width\s*<\s*600\s*&&\s*window\.innerWidth\s*>=\s*768/);
+  assert.match(banner, /Desktop site/);
+  assert.match(app, /DesktopSiteHintBanner/);
+});
