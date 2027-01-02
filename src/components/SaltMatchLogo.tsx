@@ -2,7 +2,7 @@ import React from 'react';
 
 interface SaltMatchLogoProps {
   className?: string;
-  /** Shows just the monogram strokes without the rounded square background. */
+  /** Shows just the paired capsules without the rounded square background. */
   bare?: boolean;
 }
 
@@ -18,18 +18,17 @@ export const SaltMatchLogo: React.FC<SaltMatchLogoProps> = ({
     aria-hidden="true"
   >
     {!bare && <rect width="64" height="64" rx="16" fill="#163825" />}
+    <path d="M16 21a7 7 0 0 1 14 0v11H16V21Z" fill={bare ? 'currentColor' : '#10b981'} />
     <path
-      d="M42 20H28a7 7 0 0 0 0 14h8"
-      stroke={bare ? 'currentColor' : '#6ee7b7'}
-      strokeWidth="7"
-      strokeLinecap="round"
+      d="M16 32h14v11a7 7 0 0 1-14 0V32Z"
+      fill={bare ? 'currentColor' : '#d1f2de'}
+      fillOpacity={bare ? 0.45 : 1}
     />
     <path
-      d="M22 44h14a7 7 0 0 0 0-14h-8"
-      stroke={bare ? 'currentColor' : '#d1f2de'}
-      strokeWidth="7"
-      strokeLinecap="round"
-      strokeOpacity={bare ? 0.72 : 1}
+      d="M34 21a7 7 0 0 1 14 0v11H34V21Z"
+      fill={bare ? 'currentColor' : '#d1f2de'}
+      fillOpacity={bare ? 0.45 : 1}
     />
+    <path d="M34 32h14v11a7 7 0 0 1-14 0V32Z" fill={bare ? 'currentColor' : '#10b981'} />
   </svg>
 );
